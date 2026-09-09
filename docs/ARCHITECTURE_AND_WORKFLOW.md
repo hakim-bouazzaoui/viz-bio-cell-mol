@@ -120,7 +120,48 @@ Exemples :
 - changement d'état moléculaire ;
 - compétition entre réactions.
 
-## 3. Workflow standard
+## 3. Choisir la représentation avant de construire
+
+Blender est l'outil de production, mais la 3D n'est pas une obligation.
+
+Pour chaque information à transmettre, choisir la représentation minimale suffisante :
+
+```text
+label / texte court
+        ↓
+schéma 2D ou vue orthographique
+        ↓
+objet 3D statique
+        ↓
+animation simple
+        ↓
+simulation ou animation complexe
+```
+
+Monter d'un niveau uniquement si le niveau précédent ne transmet pas correctement l'information.
+
+La 3D est particulièrement utile pour :
+
+- interfaces moléculaires ;
+- organisation volumique ;
+- topologie membranaire ;
+- relations spatiales ;
+- structure protéique ;
+- changements d'échelle ;
+- géométries nécessaires à MCell.
+
+Une vue 2D ou orthographique est souvent préférable pour :
+
+- séquences ADN/ARN ;
+- codons ;
+- exons/introns ;
+- schémas causaux simples ;
+- certaines voies de signalisation ;
+- comparaisons avant/après.
+
+Voir `VISUAL_COMMUNICATION_STYLE.md`.
+
+## 4. Workflow standard
 
 ### Étape A — définir l'objectif pédagogique
 
@@ -155,7 +196,21 @@ Exemple :
 10. conséquence
 ```
 
-### Étape C — classifier les représentations
+Chaque plan doit avoir une idée principale et une question pédagogique implicite.
+
+### Étape C — choisir le médium et le niveau de détail
+
+Pour chaque plan, décider :
+
+- 2D ou 3D ;
+- statique ou animé ;
+- caméra fixe ou mobile ;
+- niveau moléculaire global ou local ;
+- simulation réelle ou illustration.
+
+La complexité doit être justifiée par le contenu.
+
+### Étape D — classifier les représentations
 
 Pour chaque plan :
 
@@ -166,7 +221,7 @@ Pour chaque plan :
 | flèche de transition | ILLUSTRATION | narration |
 | trajectoire de diffusion | DATA si MCell | simulation documentée |
 
-### Étape D — choisir les assets existants
+### Étape E — choisir les assets existants
 
 Avant de créer un composant :
 
@@ -175,7 +230,7 @@ Avant de créer un composant :
 3. étendre un Node Group générique ;
 4. créer un nouvel asset seulement si nécessaire.
 
-### Étape E — construction
+### Étape F — construction
 
 Ordre recommandé :
 
@@ -189,7 +244,9 @@ Ordre recommandé :
 8. simulation MCell si nécessaire et scientifiquement définie ;
 9. compositing.
 
-### Étape F — intervention Astra/MCP
+Les effets décoratifs ne sont pas une étape obligatoire.
+
+### Étape G — intervention Astra/MCP
 
 Les demandes à Astra doivent être explicites.
 
@@ -199,18 +256,21 @@ Mauvais :
 
 Bon :
 
-> Dans la collection `SCENE_VARIANT`, conserve les objets existants. Ajoute un marqueur `ILLUS_` sur le nucléotide 1799, anime son apparition sur 12 frames, puis crée un plan caméra montrant la transition vers la représentation protéique. Ne modifie pas la structure `DATA_BRAF_*`.
+> Dans la collection `SCENE_VARIANT`, conserve les objets existants. Ajoute un marqueur `ILLUS_` sur le nucléotide 1799, anime son apparition sur 12 frames, puis crée un plan caméra montrant la transition vers la représentation protéique. Ne modifie pas la structure `DATA_BRAF_*`. N'ajoute aucun effet supplémentaire si celui-ci n'améliore pas la compréhension.
 
-### Étape G — validation
+### Étape H — audit scientifique et visuel
 
-Deux validations séparées :
+Avant le rendu final :
 
-1. **scientifique** ;
-2. **visuelle/pédagogique**.
+1. audit scientifique ;
+2. audit DATA / MODEL / ILLUSTRATION ;
+3. audit de surcharge visuelle ;
+4. validation pédagogique ;
+5. validation du rendu final.
 
-Voir `REVIEW_CHECKLIST.md`.
+Voir `REVIEW_CHECKLIST.md` et `PROMPT_LIBRARY.md`.
 
-## 4. Workflows par domaine
+## 5. Workflows par domaine
 
 ### Biologie cellulaire
 
@@ -221,7 +281,7 @@ composants réutilisables
     ↓
 protéines structurales si nécessaire
     ↓
-animation narrative
+animation narrative si nécessaire
     ↓
 MCell uniquement si simulation spatiale requise
 ```
@@ -246,6 +306,8 @@ fonction / phénotype cellulaire
 
 L'échelle peut changer fortement entre les plans. Ces transitions sont pédagogiques et doivent être assumées comme telles.
 
+Les séquences et changements de codons gagnent souvent à rester en 2D ou en vue orthographique plutôt qu'à être transformés en objets 3D complexes.
+
 ### Protéomique / biologie structurale
 
 ```text
@@ -259,7 +321,7 @@ sélection domaine/résidu/interface
     ↓
 annotation
     ↓
-animation caméra / comparaison
+vue ou animation caméra seulement si nécessaire
 ```
 
 ### Oncologie moléculaire
@@ -276,7 +338,7 @@ phénotype cellulaire
 
 Ne pas sauter directement de « mutation » à « activation » sans documenter l'étape mécanistique lorsque celle-ci est essentielle.
 
-## 5. Combiner Molecular Nodes et CellBlender
+## 6. Combiner Molecular Nodes et CellBlender
 
 Ils peuvent coexister dans la même production, mais ne constituent pas automatiquement un simulateur multiscalaire couplé.
 
@@ -291,7 +353,7 @@ Exemple :
 
 Il faut préciser quelle partie est simulée et quelle partie est illustrative.
 
-## 6. Reproductibilité
+## 7. Reproductibilité
 
 Pour chaque production importante, conserver un petit manifeste :
 
@@ -307,8 +369,11 @@ scientific_sources:
 assets_used:
 simulation_parameters:
 simplifications:
+visual_choices:
 exports:
 reviewed_by:
 ```
+
+`visual_choices` peut documenter les décisions importantes : choix 2D/3D, représentation moléculaire, animation, effets nécessaires et changements d'échelle.
 
 Un modèle est fourni dans `data/reference/manifests/scene_manifest_template.yaml`.
