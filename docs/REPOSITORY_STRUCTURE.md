@@ -10,6 +10,7 @@
 │   ├── HARDWARE_PROFILE_M2_8GB.md
 │   ├── ARCHITECTURE_AND_WORKFLOW.md
 │   ├── SCIENTIFIC_VISUALIZATION_RULES.md
+│   ├── VISUAL_COMMUNICATION_STYLE.md
 │   ├── ASSET_LIBRARY_SPEC.md
 │   ├── PROMPT_LIBRARY.md
 │   ├── REVIEW_CHECKLIST.md
@@ -56,11 +57,11 @@
 
 ### `docs/`
 
-Décisions, méthodes et références du projet.
+Décisions, méthodes et références du projet. `VISUAL_COMMUNICATION_STYLE.md` définit les règles de sobriété visuelle et d'usage fonctionnel de la 3D, de l'animation et des effets.
 
 ### `assets/`
 
-Composants réellement réutilisables et validés.
+Composants réellement réutilisables et validés. Un asset n'est pas considéré comme validé uniquement parce qu'il est visuellement abouti : son rôle pédagogique et sa signification scientifique doivent être définis.
 
 ### `data/reference/`
 
@@ -76,7 +77,7 @@ Automatisations stables. Tout script important produit par Astra/Codex doit fini
 
 ### `tests/`
 
-Contrôles de cohérence des assets, métadonnées, scènes et rendus.
+Contrôles de cohérence des assets, métadonnées, scènes et rendus. Les tests futurs pourront inclure des contrôles simples de conventions de nommage, provenance et paramètres de niveau de détail.
 
 ### `renders/`
 
