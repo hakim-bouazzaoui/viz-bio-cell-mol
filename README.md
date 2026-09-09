@@ -19,7 +19,17 @@ Construire une bibliothèque de scènes, composants et workflows réutilisables 
 - des mécanismes pathologiques et oncogéniques ;
 - des phénomènes de diffusion et de réaction dans des géométries cellulaires.
 
-Le projet privilégie la **fidélité scientifique**, la **réutilisabilité** et la **traçabilité**. L'IA assiste la production ; elle ne remplace pas la validation scientifique.
+Le projet privilégie la **fidélité scientifique**, la **clarté pédagogique**, la **réutilisabilité** et la **traçabilité**. L'IA assiste la production ; elle ne remplace pas la validation scientifique.
+
+## Principe de communication visuelle
+
+Le projet ne cherche pas à rendre chaque scène spectaculaire ou photoréaliste. Il cherche à rendre le mécanisme compréhensible.
+
+La 3D, l'animation, les mouvements de caméra, les matériaux, la lumière, les halos, les particules et la profondeur de champ ne sont utilisés que lorsqu'ils apportent une information ou améliorent clairement la lecture. Si une vue 2D, orthographique, un plan fixe, un label ou un changement de couleur suffit, cette solution est préférée.
+
+Un effet visuel ne doit jamais créer une conclusion biologique non voulue. Une trajectoire inventée ne doit pas ressembler à une simulation, un halo ne doit pas suggérer une activation ou une émission physique non démontrée, et le photoréalisme ne doit pas être confondu avec la précision scientifique.
+
+Voir [`docs/VISUAL_COMMUNICATION_STYLE.md`](docs/VISUAL_COMMUNICATION_STYLE.md).
 
 ## Stack principale
 
@@ -66,7 +76,10 @@ Objectifs d'apprentissage
         ↓
 Storyboard scientifique
         ↓
-Choix des représentations DATA / MODEL / ILLUSTRATION
+Choix de la représentation minimale suffisante
+2D / orthographique / 3D statique / animation / simulation
+        ↓
+Classification DATA / MODEL / ILLUSTRATION
         ↓
 Sources scientifiques + composants validés
         ↓
@@ -95,6 +108,7 @@ Exports
 - [`docs/HARDWARE_PROFILE_M2_8GB.md`](docs/HARDWARE_PROFILE_M2_8GB.md) — recommandations pour le MacBook Air M2 / 8 Go.
 - [`docs/ARCHITECTURE_AND_WORKFLOW.md`](docs/ARCHITECTURE_AND_WORKFLOW.md) — architecture détaillée et workflows.
 - [`docs/SCIENTIFIC_VISUALIZATION_RULES.md`](docs/SCIENTIFIC_VISUALIZATION_RULES.md) — règles de fidélité scientifique.
+- [`docs/VISUAL_COMMUNICATION_STYLE.md`](docs/VISUAL_COMMUNICATION_STYLE.md) — règles de sobriété, hiérarchie visuelle et usage des effets.
 - [`docs/ASSET_LIBRARY_SPEC.md`](docs/ASSET_LIBRARY_SPEC.md) — spécification de la bibliothèque de composants.
 - [`docs/PROMPT_LIBRARY.md`](docs/PROMPT_LIBRARY.md) — prompts de travail pour Astra/Codex.
 - [`docs/REVIEW_CHECKLIST.md`](docs/REVIEW_CHECKLIST.md) — contrôle avant export/publication.
@@ -120,7 +134,7 @@ ligand → récepteur → effecteurs → noyau → réponse cellulaire
 ### Protéomique / structure
 
 ```text
-séquence → domaine → structure 3D → interface → résidu → perturbation structurale
+séquence → domaine → structure 3D → interface → résidu → conséquence documentée
 ```
 
 ### Réaction-diffusion
