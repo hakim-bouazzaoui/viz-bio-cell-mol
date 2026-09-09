@@ -14,6 +14,28 @@ Un bon prompt contient :
 6. critères de validation ;
 7. export attendu.
 
+Le guide de référence pour le style est `VISUAL_COMMUNICATION_STYLE.md`.
+
+---
+
+## 0. Prompt permanent de style visuel
+
+À appliquer par défaut aux tâches de conception et de revue :
+
+```text
+Une visualisation maniérée remplace l'explication par l'effet. Au lieu d'indiquer une phosphorylation par un changement d'état clair et un label, elle ajoute un halo, des particules et un mouvement de caméra spectaculaire. Au lieu de montrer qu'une protéine change de localisation, elle multiplie les transitions, les effets de profondeur et les mouvements décoratifs. Ces choix existent pour rendre l'image impressionnante, pas pour transmettre le mécanisme, et ils augmentent la charge cognitive.
+
+Ils peuvent aussi être scientifiquement imprécis. Un halo peut suggérer une émission d'énergie ou une activation physique qui n'existe pas. Une trajectoire fluide peut être interprétée comme un mouvement biologique réel. Une déformation peut être prise pour un changement conformationnel. Un matériau photoréaliste peut donner une fausse impression de précision. Une caméra qui tourne autour d'un objet peut faire croire que le point de vue lui-même apporte une information.
+
+La règle est simple : montrer ce qui doit être compris. Quand une forme, une couleur, un label, un plan fixe, une vue orthographique ou un mouvement de caméra simple suffit, utiliser cette solution. Ajouter un effet uniquement s'il encode une information, révèle une relation spatiale, clarifie une séquence temporelle ou facilite la compréhension. Si un élément peut être retiré sans perte d'information ni de lisibilité, il est probablement superflu.
+```
+
+Version courte pour les tâches répétées :
+
+```text
+Do not add visual complexity for its own sake. Use 3D, motion, lighting, depth of field, particles, glow, materials and camera moves only when they convey scientific or pedagogical information. Prefer the simplest representation that communicates the mechanism correctly. Do not make invented motion look simulated, do not make stylization look like measured data, and do not let photorealism imply scientific precision. If an effect can be removed without losing information or clarity, remove it.
+```
+
 ---
 
 ## 1. Inspection d'une scène
@@ -29,6 +51,11 @@ Donne :
 - objets Molecular Nodes ;
 - dépendances externes visibles ;
 - éléments qui ne respectent pas les préfixes DATA_/MODEL_/ILLUS_.
+
+Indique aussi :
+- le message visuel principal apparent ;
+- les éléments décoratifs qui n'apportent pas d'information ;
+- les mouvements ou effets pouvant être interprétés comme des phénomènes biologiques.
 
 Ne supprime et ne renomme rien.
 ```
@@ -50,6 +77,8 @@ Crée une caméra 16:9.
 Laisse des zones libres pour les annotations.
 N'ajoute aucune structure moléculaire inventée.
 Organise les objets dans des collections explicites.
+
+Privilégie une vue claire et stable. N'ajoute ni particules, ni glow, ni profondeur de champ, ni mouvement décoratif sans justification pédagogique.
 ```
 
 ## 3. Structure protéique Molecular Nodes
@@ -66,6 +95,7 @@ Crée :
 
 Ne modifie pas les coordonnées atomiques.
 Crée une caméra de vue générale et une caméra de gros plan.
+N'affiche en atomistique que les régions pour lesquelles ce niveau de détail apporte une information.
 ```
 
 ## 4. Variant faux-sens
@@ -82,6 +112,7 @@ Construis une séquence en quatre plans :
 Les plans 1 à 3 sont MODEL/ILLUSTRATION.
 La structure protéique est DATA.
 Ne représente aucune déformation structurale du mutant sauf si une structure ou un modèle validé correspondant est fourni.
+N'utilise pas de vibration, cassure, explosion, halo ou autre effet pour suggérer une conséquence non démontrée.
 ```
 
 ## 5. Frameshift
@@ -97,6 +128,7 @@ Créer un modèle pédagogique montrant :
 - codon stop prématuré si celui-ci est défini dans le scénario.
 
 Ne pas extrapoler la conséquence biologique au-delà des informations fournies.
+Préférer le changement de séquence et de cadre à des effets de rupture ou d'explosion.
 ```
 
 ## 6. Voie de signalisation
@@ -113,9 +145,11 @@ Utilise des flèches ILLUS distinctes pour :
 
 Ne crée aucune interaction supplémentaire.
 Anime les événements dans l'ordre exact du storyboard.
+Chaque type de flèche, couleur ou changement d'état doit avoir une signification explicite et stable.
+N'utilise pas le glow comme substitut générique du mot « activé ».
 ```
 
-## 7. Reaction-diffusion avec MCell
+## 7. Réaction-diffusion avec MCell
 
 ```text
 Objectif : simuler la diffusion et la liaison d'un ligand à un récepteur membranaire.
@@ -133,6 +167,7 @@ Avant toute simulation, prépare un résumé des paramètres :
 
 Ne lance pas la simulation si un paramètre scientifique nécessaire manque.
 Une fois validés, configure CellBlender/MCell et conserve les paramètres dans le manifeste.
+Ne lisse pas ensuite les trajectoires de manière à faire apparaître la dynamique simulée plus régulière qu'elle ne l'est.
 ```
 
 ## 8. Transition multi-échelle
@@ -143,7 +178,8 @@ cellule → noyau → chromosome → chromatine → nucléosome → ADN.
 
 Cette transition est ILLUSTRATION/MODEL.
 Ne prétends pas conserver les échelles physiques entre les plans.
-Utilise la caméra et les transitions pour rendre le changement de niveau explicite.
+Utilise la caméra et des transitions simples pour rendre le changement de niveau explicite.
+Évite les mouvements complexes qui détournent l'attention du changement d'échelle.
 ```
 
 ## 9. Variante PowerPoint
@@ -157,6 +193,7 @@ Utilise la caméra et les transitions pour rendre le changement de niveau explic
 - espace de texte sur le tiers droit ;
 - pas de texte intégré si celui-ci doit être ajouté dans PowerPoint.
 
+Supprime les effets qui ne survivent pas bien à une image statique : profondeur de champ excessive, bloom, détails trop fins, contrastes locaux inutiles.
 Exporter un PNG transparent haute résolution.
 ```
 
@@ -176,4 +213,33 @@ Inspecte la scène et liste :
 - noms d'objets non conformes.
 
 Classe chaque point : BLOQUANT / À CORRIGER / COSMÉTIQUE.
+```
+
+## 11. Audit de surcharge visuelle
+
+```text
+N'effectue aucun changement.
+
+Analyse chaque plan selon le principe : « montrer ce qui doit être compris ».
+
+Pour chaque élément suivant, indique sa fonction pédagogique ou scientifique :
+- objet visible ;
+- couleur ;
+- matériau ;
+- lumière ;
+- profondeur de champ ;
+- mouvement de caméra ;
+- mouvement d'objet ;
+- halo/glow/bloom ;
+- particules ;
+- annotation.
+
+Signale :
+- les éléments sans fonction identifiable ;
+- les effets pouvant induire une interprétation biologique non voulue ;
+- les plans où la 3D n'apporte rien par rapport à une vue 2D/orthographique ;
+- les plans avec plusieurs messages concurrents ;
+- les détails moléculaires inutiles au niveau pédagogique visé.
+
+Pour chaque point, propose la simplification minimale. Ne modifie rien avant validation.
 ```
