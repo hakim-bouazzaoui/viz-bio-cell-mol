@@ -32,6 +32,15 @@ L'agent peut :
 
 L'agent ne doit pas décider seul qu'une représentation est scientifiquement correcte.
 
+Avant une création importante, l'agent doit pouvoir formuler :
+
+- l'objectif pédagogique ;
+- le public cible ;
+- le message principal ;
+- la représentation minimale suffisante ;
+- les éléments DATA / MODEL / ILLUSTRATION ;
+- les points qui nécessitent une validation scientifique humaine.
+
 ## 3. DATA / MODEL / ILLUSTRATION
 
 Toute représentation importante doit être explicitement classable.
@@ -78,7 +87,28 @@ Documenter les simplifications importantes.
 
 Ne jamais présenter une illustration comme une donnée ou une simulation.
 
-## 4. Règles scientifiques
+## 4. Style de communication visuelle
+
+Lire et appliquer `docs/VISUAL_COMMUNICATION_STYLE.md`.
+
+Règle permanente :
+
+```text
+Do not add visual complexity for its own sake. Use 3D, motion, lighting, depth of field, particles, glow, materials and camera moves only when they convey scientific or pedagogical information. Prefer the simplest representation that communicates the mechanism correctly. Do not make invented motion look simulated, do not make stylization look like measured data, and do not let photorealism imply scientific precision. If an effect can be removed without losing information or clarity, remove it.
+```
+
+Conséquences pratiques :
+
+- ne pas utiliser la 3D si une vue 2D ou orthographique explique mieux ;
+- ne pas ajouter de mouvement pour rendre une scène artificiellement dynamique ;
+- ne pas ajouter glow, bloom, particules, profondeur de champ ou caméra cinématique sans fonction explicite ;
+- préférer un label direct à une métaphore visuelle ambiguë ;
+- ne pas confondre photoréalisme et exactitude scientifique ;
+- viser une idée principale par plan ;
+- utiliser la couleur comme code informatif, pas comme décoration ;
+- masquer les éléments non nécessaires plutôt que de surcharger la scène.
+
+## 5. Règles scientifiques
 
 Avant de représenter un mécanisme :
 
@@ -98,7 +128,7 @@ Pour un variant :
 - ne pas déduire automatiquement un effet structural d'un simple changement d'acide aminé ;
 - ne pas représenter une perte/gain de fonction sans base scientifique adaptée au contexte.
 
-## 5. Molecular Nodes
+## 6. Molecular Nodes
 
 Préférer Molecular Nodes quand l'objet doit dériver de données de biologie structurale.
 
@@ -110,7 +140,14 @@ Pour une structure prédite :
 - conserver l'information de confiance lorsqu'elle est pertinente ;
 - éviter de faire apparaître une région de faible confiance comme une structure établie.
 
-## 6. CellBlender / MCell
+Pour une grosse structure :
+
+- commencer par la représentation la plus simple utile ;
+- masquer les chaînes ou régions non pertinentes ;
+- réserver l'atomistique aux sélections locales quand elle apporte une information ;
+- ne pas afficher tous les atomes uniquement pour donner une impression de précision.
+
+## 7. CellBlender / MCell
 
 Utiliser MCell quand l'objectif nécessite une véritable simulation spatiale de réaction-diffusion.
 
@@ -127,7 +164,7 @@ Documenter au minimum :
 - nombre d'itérations / durée simulée ;
 - graine aléatoire si la reproductibilité l'exige.
 
-## 7. Geometry Nodes
+## 8. Geometry Nodes
 
 Privilégier des Node Groups paramétriques et réutilisables.
 
@@ -145,7 +182,9 @@ Les composants génériques doivent exposer des paramètres clairs, par exemple 
 
 Éviter les graphes inutilement complexes.
 
-## 8. Nommage Blender
+Pour les assets complexes, prévoir lorsque pertinent des niveaux de détail compatibles avec `PREVIEW_LOW`, `TEACHING` et `FINAL_HIGH`.
+
+## 9. Nommage Blender
 
 Préfixes recommandés :
 
@@ -168,7 +207,7 @@ GN_DNA_DOUBLE_HELIX
 CAM_MAIN_16x9
 ```
 
-## 9. Modifications par MCP
+## 10. Modifications par MCP
 
 Avant une modification complexe ou destructive :
 
@@ -180,13 +219,15 @@ Avant une modification complexe ou destructive :
 
 Les scripts importants doivent être enregistrés dans `scripts/` au lieu de rester uniquement dans l'historique de conversation.
 
-## 10. Exports
+## 11. Exports
 
 Un export pédagogique final doit être contrôlé selon `docs/REVIEW_CHECKLIST.md`.
 
 Les rendus générés vont dans `renders/` et ne sont pas commités par défaut.
 
-## 11. Ressources externes
+Le rendu doit être évalué dans son contexte final : PowerPoint, image statique, vidéo ou autre support. Un effet lisible dans le viewport peut être inutile ou illisible sur une diapositive.
+
+## 12. Ressources externes
 
 Ne pas versionner aveuglément de gros fichiers PDB, AlphaFold ou MD.
 
@@ -200,7 +241,7 @@ Préférer un manifeste comportant :
 - licence/citation si nécessaire ;
 - rôle dans la scène.
 
-## 12. Données sensibles
+## 13. Données sensibles
 
 Aucune donnée patient identifiable ne doit être introduite dans les scènes, prompts, scripts, textures, noms de fichiers ou métadonnées.
 
