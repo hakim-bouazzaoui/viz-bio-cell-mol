@@ -2,7 +2,7 @@
 
 **Vérifiées le 2026-09-09.**
 
-Ce document privilégie les documentations officielles et les bases scientifiques de référence.
+Ce document privilégie les documentations officielles, les bases curatées et les ressources scientifiques de référence.
 
 ## 1. Blender
 
@@ -156,7 +156,66 @@ Règle du projet : une structure AlphaFold doit être identifiée comme prédite
 
 ---
 
-## 6. Séquences et annotations protéiques
+## 6. Séquences, transcrits et nomenclature génomique
+
+Ces ressources font partie du socle du projet dès qu'une visualisation montre un gène, un transcript, un exon, un variant ou une conséquence codante.
+
+### MANE — NCBI / EMBL-EBI
+
+https://www.ncbi.nlm.nih.gov/refseq/MANE/
+
+MANE fournit des couples de transcrits RefSeq/Ensembl appariés. `MANE Select` constitue un point de départ standard pour représenter un transcript humain, et `MANE Plus Clinical` ajoute des transcrits nécessaires à certains variants cliniquement pertinents.
+
+Usage dans le projet :
+
+- choix du transcript de référence ;
+- cohérence des numéros d'exons et positions codantes ;
+- liaison entre identifiants RefSeq et Ensembl ;
+- documentation des variants ADN/ARN/protéine.
+
+Ne pas supposer qu'un transcript canonique UniProt est automatiquement le meilleur transcript pour une nomenclature de variant.
+
+### HGNC
+
+https://www.genenames.org/
+
+Ressource de référence pour les symboles et noms approuvés des gènes humains.
+
+Usage :
+
+- symboles de gènes ;
+- noms approuvés ;
+- identifiants HGNC ;
+- contrôle d'anciens symboles et synonymes.
+
+### Ensembl
+
+https://www.ensembl.org/
+
+Usage :
+
+- contexte génomique ;
+- transcripts ;
+- exons ;
+- annotations ;
+- coordonnées ;
+- visualisation de locus.
+
+### NCBI Gene / RefSeq
+
+https://www.ncbi.nlm.nih.gov/gene/
+
+https://www.ncbi.nlm.nih.gov/refseq/
+
+Usage :
+
+- séquences et annotations de référence ;
+- correspondances entre gènes, transcripts et protéines ;
+- contexte documentaire.
+
+---
+
+## 7. Séquences et annotations protéiques
 
 ### UniProt
 
@@ -168,7 +227,7 @@ https://www.uniprot.org/help/sequence_annotation
 
 Usage :
 
-- séquence canonique ;
+- séquence protéique ;
 - domaines ;
 - sites ;
 - PTM ;
@@ -179,9 +238,45 @@ Usage :
 
 Pour les mécanismes pédagogiques importants, préférer les annotations revues et vérifier les références primaires lorsque nécessaire.
 
+### InterPro
+
+https://www.ebi.ac.uk/interpro/
+
+Usage :
+
+- familles protéiques ;
+- domaines ;
+- répétitions ;
+- sites conservés, actifs ou de liaison ;
+- architecture de domaine.
+
+InterPro est particulièrement utile pour décider quelles régions d'une protéine doivent être mises en évidence dans une scène Molecular Nodes.
+
 ---
 
-## 7. Variants
+## 8. Voies et mécanismes biologiques
+
+### Reactome
+
+https://reactome.org/
+
+Reactome est une base curatée et revue par les pairs de voies et réactions biologiques humaines.
+
+Usage dans le projet :
+
+- ordre et nature des événements d'une voie ;
+- liaison ;
+- activation ;
+- translocation ;
+- dégradation ;
+- catalyse ;
+- organisation hiérarchique des pathways.
+
+Reactome est une source privilégiée pour construire le storyboard d'une voie de signalisation, mais la visualisation finale doit être simplifiée au niveau pédagogique visé plutôt que reproduire intégralement la complexité de la base.
+
+---
+
+## 9. Variants
 
 ### ClinVar
 
@@ -193,29 +288,32 @@ https://www.ncbi.nlm.nih.gov/clinvar/docs/clinsig/
 
 ClinVar peut servir de ressource pour certains exemples pédagogiques de variants, mais une classification de base ne suffit pas à justifier une animation mécanistique précise.
 
+Pour un exemple de variant, distinguer :
+
+1. nomenclature correcte ;
+2. classification clinique ;
+3. mécanisme moléculaire ;
+4. effet structural éventuel.
+
+Ces quatre niveaux peuvent nécessiter des sources différentes.
+
 ---
 
-## 8. Sources à ajouter selon les besoins
+## 10. Ressources complémentaires à ajouter selon les besoins
 
-À évaluer lors des premiers cas d'usage :
-
-- Ensembl / MANE pour les références transcriptomiques ;
-- NCBI Gene ;
-- HGNC ;
-- Reactome pour les voies ;
 - Gene Ontology ;
-- InterPro ;
-- Pfam ;
+- Pfam lorsque son utilisation directe apporte quelque chose par rapport à InterPro ;
 - EMDB pour les cartes de densité ;
 - BioModels ;
 - BioNetGen ;
-- ressources de dynamique moléculaire adaptées.
+- ressources de dynamique moléculaire adaptées ;
+- publications primaires mécanistiques.
 
 Ces ressources ne doivent être ajoutées au workflow que si elles répondent à un besoin précis.
 
 ---
 
-## 9. Hiérarchie de preuve proposée
+## 11. Hiérarchie de preuve proposée
 
 Pour une visualisation scientifique :
 
@@ -224,7 +322,7 @@ publication primaire / consensus
         ↓
 base de référence curatée
         ↓
-donnée structurale ou séquence de référence
+donnée structurale / séquence / transcript de référence
         ↓
 modèle pédagogique explicite
         ↓
@@ -232,3 +330,21 @@ illustration narrative
 ```
 
 Une ressource visuelle trouvée sur Internet n'est pas une source scientifique par défaut.
+
+## 12. Principe de croisement des sources
+
+Une seule base ne répond généralement pas à toutes les questions.
+
+Exemple pour un variant oncogénique :
+
+```text
+HGNC                → symbole du gène
+MANE / RefSeq       → transcript et nomenclature
+ClinVar / littérature → classification et contexte
+UniProt / InterPro  → domaine et fonction
+RCSB PDB / AlphaFold → structure
+Reactome            → voie de signalisation
+publication primaire → mécanisme précis si nécessaire
+```
+
+Le storyboard doit être construit à partir de cette hiérarchie de preuves avant la mise en scène Blender.
