@@ -5,6 +5,7 @@
 - [ ] Le public cible est défini.
 - [ ] L'objectif d'apprentissage est formulé.
 - [ ] Le message principal est identifiable sans commentaire oral supplémentaire.
+- [ ] Chaque plan a une idée principale identifiable.
 - [ ] Les détails non nécessaires ont été retirés.
 
 ## B. Exactitude scientifique
@@ -39,6 +40,7 @@
 - [ ] Structure expérimentale/prédite identifiée.
 - [ ] Sélections de domaines/résidus vérifiées.
 - [ ] Aucune modification atomique arbitraire présentée comme scientifique.
+- [ ] Le niveau de représentation atomistique est justifié par l'objectif pédagogique.
 
 ## F. MCell / CellBlender
 
@@ -49,6 +51,7 @@
 - [ ] Réactions vérifiées.
 - [ ] La graine est enregistrée si nécessaire.
 - [ ] Les résultats sont présentés comme simulation.
+- [ ] La visualisation post-simulation ne donne pas une dynamique plus régulière ou plus déterministe que les résultats réels.
 
 ## G. Blender
 
@@ -69,7 +72,22 @@
 - [ ] Les plans laissent le temps de comprendre l'information.
 - [ ] Les annotations n'obstruent pas les structures importantes.
 
-## I. Export
+## I. Discipline visuelle
+
+- [ ] La 3D apporte une information utile ; sinon une vue 2D/orthographique a été préférée.
+- [ ] Chaque mouvement de caméra a une fonction pédagogique identifiable.
+- [ ] Chaque mouvement d'objet est DATA, MODEL ou ILLUSTRATION de manière explicite.
+- [ ] Aucun mouvement décoratif ne ressemble à une dynamique biologique réelle.
+- [ ] Glow, bloom, halos, particules ou émissions lumineuses ne sont utilisés que s'ils ont une signification définie.
+- [ ] La profondeur de champ ne masque pas une information nécessaire.
+- [ ] Les matériaux n'ajoutent pas de pseudo-réalisme ou de précision fictive.
+- [ ] La couleur encode une information stable ou améliore clairement la hiérarchie visuelle.
+- [ ] Aucun effet esthétique ne produit une conclusion scientifique non voulue.
+- [ ] Le test de suppression a été appliqué : tout élément qui peut être retiré sans perte d'information ni de lisibilité a été supprimé ou justifié.
+
+Voir `VISUAL_COMMUNICATION_STYLE.md`.
+
+## J. Export
 
 - [ ] Résolution vérifiée.
 - [ ] Ratio vérifié.
@@ -77,9 +95,10 @@
 - [ ] Codec/format correct.
 - [ ] Aucun artefact de rendu.
 - [ ] Test d'intégration PowerPoint si destination PowerPoint.
+- [ ] Le rendu reste lisible à la taille réelle d'affichage.
 - [ ] Fichier source et manifeste conservés.
 
-## J. Validation finale
+## K. Validation finale
 
 - [ ] Revue scientifique terminée.
 - [ ] Revue pédagogique terminée.
