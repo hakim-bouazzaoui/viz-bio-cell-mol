@@ -6,6 +6,10 @@ Une visualisation pédagogique peut simplifier, mais elle ne doit pas modifier l
 
 Le niveau de détail dépend du public. La nature des faits ne dépend pas du public.
 
+La qualité visuelle ne se mesure pas au réalisme, au nombre d'effets ou à la complexité de la scène. Une représentation plus simple est préférable lorsqu'elle transmet plus clairement l'information.
+
+Voir aussi `VISUAL_COMMUNICATION_STYLE.md`.
+
 ## 2. Catégories
 
 ### DATA
@@ -92,6 +96,13 @@ Pour AlphaFold ou autre prédiction :
 - tenir compte de la confiance ;
 - ne pas présenter les régions de faible confiance comme des conformations établies.
 
+Le niveau de détail doit être choisi selon l'objectif pédagogique :
+
+- cartoon/ribbon pour l'architecture globale ;
+- surface pour les interfaces ou poches lorsque nécessaire ;
+- atomistique pour les interactions locales ;
+- ne pas afficher tous les atomes uniquement pour donner une impression de précision.
+
 ## 5. Mutations et variants
 
 Séparer les niveaux :
@@ -121,6 +132,8 @@ Représentations acceptables selon les données :
 - comparaison de structures réellement disponibles ;
 - illustration séparée d'un mécanisme fonctionnel documenté.
 
+Ne pas suggérer une conséquence non démontrée par une vibration, une cassure, une explosion, une déformation, un halo ou un changement de forme arbitraire.
+
 ## 6. ADN, chromatine et chromosomes
 
 Une représentation pédagogique de la chromatine ne doit pas être présentée comme une reconstruction physique exacte sauf si elle dérive réellement de données adaptées.
@@ -138,6 +151,8 @@ Une membrane peut être :
 - représentation moléculaire détaillée.
 
 Ne pas mélanger les niveaux sans signaler le changement d'échelle.
+
+Ne pas ajouter de mouvement lipidique arbitraire uniquement pour rendre la membrane « vivante ».
 
 ## 8. Signalisation
 
@@ -157,6 +172,8 @@ Distinguer autant que nécessaire :
 
 Éviter les diagrammes donnant une causalité directe lorsqu'une relation est en réalité intermédiaire ou contextuelle.
 
+Un glow ou un halo ne doit pas être le code générique d'« activation » s'il peut être remplacé par un état, un symbole ou un label plus précis.
+
 ## 9. MCell
 
 Une animation MCell doit être identifiable comme une simulation.
@@ -165,6 +182,8 @@ Les paramètres scientifiques déterminent la dynamique ; la dynamique ne doit p
 
 Si une vitesse est accélérée ou ralentie pour l'enseignement, l'indiquer.
 
+Ne pas lisser ou modifier la dynamique simulée de façon à la rendre plus régulière, dirigée ou déterministe qu'elle ne l'est réellement sans le signaler comme traitement illustratif.
+
 ## 10. Couleurs
 
 Les couleurs servent à distinguer des catégories, états ou niveaux.
@@ -172,6 +191,8 @@ Les couleurs servent à distinguer des catégories, états ou niveaux.
 Créer progressivement une charte stable, mais ne pas donner une signification biologique implicite à une couleur sans légende.
 
 Une couleur de variant ne signifie pas automatiquement « pathogène ».
+
+Ne pas multiplier les couleurs sans fonction informative ou hiérarchique.
 
 ## 11. Texte et annotations
 
@@ -184,7 +205,43 @@ Priorités :
 
 Les annotations scientifiques doivent rester vérifiables.
 
-## 12. Validation avant diffusion
+Préférer un label explicite à une métaphore visuelle ambiguë.
+
+## 12. Réalisme, mouvement et effets
+
+Le photoréalisme peut donner une impression de précision qui dépasse les données disponibles. Il ne constitue donc pas un objectif scientifique.
+
+### Mouvement
+
+Tout mouvement doit être interprétable comme :
+
+- DATA : dérivé d'une donnée ;
+- MODEL : comportement simplifié explicitement modélisé ;
+- ILLUSTRATION : mouvement narratif.
+
+Ne pas ajouter de mouvement aléatoire aux protéines, organites, membranes ou acides nucléiques uniquement pour éviter une scène statique.
+
+### Caméra
+
+Un mouvement de caméra doit :
+
+- révéler une relation spatiale ;
+- effectuer un changement d'échelle ;
+- montrer une structure cachée ;
+- suivre une séquence causale ;
+- orienter l'attention.
+
+Sinon, préférer une caméra fixe.
+
+### Effets
+
+Glow, bloom, halos, particules, lens flares, profondeur de champ et émissions lumineuses ne sont pas interdits. Ils doivent avoir une fonction explicite et ne pas produire une interprétation biologique non voulue.
+
+### 3D
+
+Ne pas utiliser la 3D par principe. Une vue 2D ou orthographique est préférable si elle transmet mieux l'information.
+
+## 13. Validation avant diffusion
 
 Toute production destinée à l'enseignement doit passer par :
 
@@ -194,6 +251,7 @@ Toute production destinée à l'enseignement doit passer par :
 - contrôle des sources ;
 - contrôle des échelles ;
 - contrôle des annotations ;
+- contrôle de la surcharge visuelle ;
 - contrôle du rendu.
 
 Voir `REVIEW_CHECKLIST.md`.
