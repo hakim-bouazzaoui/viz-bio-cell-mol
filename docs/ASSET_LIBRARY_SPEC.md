@@ -4,6 +4,8 @@
 
 Construire une bibliothèque de composants scientifiques validés et réutilisables afin d'éviter de reconstruire chaque cours à partir de zéro.
 
+Un asset n'est pas validé uniquement parce qu'il est techniquement propre ou visuellement réussi. Il doit avoir une fonction pédagogique définie et ne pas induire de lecture scientifique non voulue.
+
 ## 1. Organisation
 
 ```text
@@ -108,6 +110,14 @@ show_lipids
 surface_material
 ```
 
+Les assets complexes devraient, lorsque pertinent, accepter des niveaux de détail cohérents avec :
+
+- `PREVIEW_LOW` ;
+- `TEACHING` ;
+- `FINAL_HIGH`.
+
+Le niveau `TEACHING` doit être optimisé pour la compréhension, pas pour le maximum de détails.
+
 ## 4. Métadonnées
 
 Chaque asset validé doit avoir une fiche Markdown ou YAML :
@@ -117,14 +127,47 @@ asset_id: GN_DNA_DOUBLE_HELIX
 version: 0.1.0
 category: MODEL
 domain: genomics
-scientific_scope:
-simplifications:
-parameters:
-dependencies:
-blender_version:
-review_status:
-review_date:
+pedagogical_role: ""
+scientific_scope: ""
+simplifications: []
+recommended_representation: ""
+recommended_views: []
+level_of_detail_modes:
+  - PREVIEW_LOW
+  - TEACHING
+  - FINAL_HIGH
+parameters: []
+dependencies: []
+blender_version: ""
+visual_risks: []
+# Exemples :
+# - "ne pas interpréter le rayon de l'hélice comme étant à l'échelle avec la cellule"
+# - "animation éventuelle illustrative, pas dynamique moléculaire"
+review_status: DRAFT
+review_date: ""
 ```
+
+### `pedagogical_role`
+
+Décrit ce que l'asset doit aider à comprendre.
+
+Exemple :
+
+> Montrer l'organisation en double hélice et permettre la mise en évidence locale d'une paire de bases.
+
+### `visual_risks`
+
+Liste les interprétations erronées plausibles créées par la représentation.
+
+Exemples :
+
+- taille non à l'échelle ;
+- nombre de molécules arbitraire ;
+- mouvement illustratif pouvant être confondu avec une dynamique réelle ;
+- surface simplifiée ;
+- couleur sans signification biologique intrinsèque.
+
+Ce champ doit guider les prompts Astra et la revue finale.
 
 ## 5. Versionnement
 
@@ -133,6 +176,8 @@ Utiliser un versionnement simple :
 - patch : correction visuelle sans changement scientifique ;
 - minor : nouveaux paramètres ou amélioration compatible ;
 - major : changement de sens, convention ou structure nécessitant une revue.
+
+Un changement d'apparence qui modifie l'interprétation scientifique n'est pas une simple correction cosmétique.
 
 ## 6. Templates de scène
 
@@ -154,6 +199,8 @@ Les templates doivent standardiser :
 - compositing ;
 - paramètres d'export.
 
+Ils ne doivent pas imposer des effets décoratifs. Glow, profondeur de champ, bloom ou mouvements de caméra restent désactivés par défaut sauf justification.
+
 ## 7. Assets Molecular Nodes
 
 Ne pas stocker uniquement le résultat visuel.
@@ -167,15 +214,20 @@ Conserver :
 - fichier source uniquement si sa licence et son poids rendent cela pertinent ;
 - sinon un manifeste de récupération.
 
+Un asset Molecular Nodes doit préciser le niveau de représentation recommandé : cartoon, surface, ball-and-stick ou atomistique local.
+
 ## 8. Critères « validé »
 
 Un asset est `VALIDATED` lorsque :
 
 - sa finalité est définie ;
+- son rôle pédagogique est défini ;
 - sa simplification est comprise ;
+- ses risques d'interprétation sont documentés ;
 - ses paramètres sont documentés ;
 - son comportement est testé ;
 - son rendu est lisible ;
-- sa signification scientifique a été revue.
+- sa signification scientifique a été revue ;
+- il respecte `VISUAL_COMMUNICATION_STYLE.md`.
 
 Avant cela : `DRAFT`.
