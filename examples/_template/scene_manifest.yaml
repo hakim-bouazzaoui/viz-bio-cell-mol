@@ -1,0 +1,49 @@
+title: ""
+scene_id: ""
+date: ""
+status: DRAFT
+
+learning:
+  audience: ""
+  objective: ""
+  prerequisites: []
+  take_home_message: ""
+
+software:
+  blender: ""
+  molecular_nodes: ""
+  mcell_cellblender: ""
+  codex_client: ""
+  model: ""
+
+scientific_sources: []
+
+representations: []
+
+simulation:
+  used: false
+  engine: ""
+  geometry: ""
+  species: []
+  diffusion_coefficients: {}
+  reactions: []
+  initial_conditions: {}
+  random_seed: null
+  notes: ""
+
+assets_used: []
+simplifications: []
+
+exports:
+  - format: ""
+    path: ""
+    resolution: ""
+    transparent: false
+
+review:
+  scientific: false
+  pedagogical: false
+  visual: false
+  reviewer: ""
+  date: ""
+  notes: ""

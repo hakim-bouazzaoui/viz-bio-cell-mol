@@ -1,0 +1,199 @@
+# Règles de visualisation scientifique
+
+## 1. Principe
+
+Une visualisation pédagogique peut simplifier, mais elle ne doit pas modifier le sens scientifique du mécanisme.
+
+Le niveau de détail dépend du public. La nature des faits ne dépend pas du public.
+
+## 2. Catégories
+
+### DATA
+
+Représentation liée à une donnée scientifique.
+
+Exemples :
+
+- coordonnées atomiques PDB/mmCIF ;
+- structure AlphaFold ;
+- trajectoire MD ;
+- séquence de référence ;
+- résultat MCell.
+
+Exigences :
+
+- source identifiable ;
+- identifiant conservé ;
+- statut expérimental/prédit explicite ;
+- transformations géométriques documentées si elles changent la lecture.
+
+### MODEL
+
+Représentation pédagogique simplifiée.
+
+Exemples :
+
+- chromosome condensé ;
+- bicouche lipidique simplifiée ;
+- noyau ;
+- organite ;
+- fibre de chromatine ;
+- ribosome stylisé.
+
+Exigences :
+
+- cohérence biologique ;
+- simplification assumée ;
+- pas de précision visuelle fictive.
+
+### ILLUSTRATION
+
+Élément de narration.
+
+Exemples :
+
+- flèches ;
+- halos ;
+- trajectoires guidées ;
+- changement de couleur ;
+- séparation artificielle des objets pour les rendre lisibles ;
+- transition entre échelles.
+
+Exigence principale :
+
+- ne jamais laisser entendre qu'il s'agit d'une mesure ou d'une simulation.
+
+## 3. Échelles
+
+Les transitions entre niveaux doivent être explicites.
+
+Exemple :
+
+```text
+cellule → noyau → chromosome → chromatine → nucléosome → ADN → nucléotide
+```
+
+Ne pas conserver implicitement les tailles relatives d'un plan à l'autre si elles rendent le contenu illisible.
+
+Lorsque plusieurs objets de tailles incompatibles sont montrés ensemble, utiliser une mention pédagogique ou une convention graphique indiquant que l'échelle n'est pas respectée.
+
+## 4. Structures moléculaires
+
+Ordre de préférence :
+
+1. structure expérimentale adaptée au mécanisme étudié ;
+2. structure expérimentale d'un homologue pertinent si justifié ;
+3. structure prédite correctement identifiée ;
+4. modèle pédagogique lorsque la structure réelle n'est pas nécessaire.
+
+Pour AlphaFold ou autre prédiction :
+
+- montrer le statut « predicted » dans les métadonnées ou la légende ;
+- tenir compte de la confiance ;
+- ne pas présenter les régions de faible confiance comme des conformations établies.
+
+## 5. Mutations et variants
+
+Séparer les niveaux :
+
+```text
+ADN : c.
+ARN : r.
+protéine : p.
+```
+
+Avant création :
+
+- confirmer transcript/référence si la précision nomenclaturale est nécessaire ;
+- confirmer position du résidu ;
+- confirmer domaine ;
+- confirmer mécanisme allégué ;
+- confirmer conséquence fonctionnelle.
+
+Une substitution d'acide aminé n'implique pas automatiquement une modification visible de la structure globale.
+
+Représentations acceptables selon les données :
+
+- mise en évidence du résidu ;
+- environnement local ;
+- contacts atomiques ;
+- domaine concerné ;
+- comparaison de structures réellement disponibles ;
+- illustration séparée d'un mécanisme fonctionnel documenté.
+
+## 6. ADN, chromatine et chromosomes
+
+Une représentation pédagogique de la chromatine ne doit pas être présentée comme une reconstruction physique exacte sauf si elle dérive réellement de données adaptées.
+
+La « fibre de 30 nm » ne doit pas être utilisée comme représentation universelle de la chromatine sans contexte.
+
+Préférer des formulations et visuels compatibles avec l'organisation dynamique et hétérogène de la chromatine.
+
+## 7. Membranes
+
+Une membrane peut être :
+
+- modèle continu simplifié ;
+- bicouche lipidique stylisée ;
+- représentation moléculaire détaillée.
+
+Ne pas mélanger les niveaux sans signaler le changement d'échelle.
+
+## 8. Signalisation
+
+Une flèche signifie uniquement ce qui est défini dans le storyboard.
+
+Distinguer autant que nécessaire :
+
+- liaison ;
+- activation ;
+- phosphorylation ;
+- translocation ;
+- transcription ;
+- inhibition ;
+- dégradation ;
+- association ;
+- causalité indirecte.
+
+Éviter les diagrammes donnant une causalité directe lorsqu'une relation est en réalité intermédiaire ou contextuelle.
+
+## 9. MCell
+
+Une animation MCell doit être identifiable comme une simulation.
+
+Les paramètres scientifiques déterminent la dynamique ; la dynamique ne doit pas être choisie uniquement pour son aspect visuel.
+
+Si une vitesse est accélérée ou ralentie pour l'enseignement, l'indiquer.
+
+## 10. Couleurs
+
+Les couleurs servent à distinguer des catégories, états ou niveaux.
+
+Créer progressivement une charte stable, mais ne pas donner une signification biologique implicite à une couleur sans légende.
+
+Une couleur de variant ne signifie pas automatiquement « pathogène ».
+
+## 11. Texte et annotations
+
+Priorités :
+
+1. lisible ;
+2. court ;
+3. placé hors des zones structurelles importantes ;
+4. cohérent avec le vocabulaire du cours.
+
+Les annotations scientifiques doivent rester vérifiables.
+
+## 12. Validation avant diffusion
+
+Toute production destinée à l'enseignement doit passer par :
+
+- contrôle des faits ;
+- contrôle des simplifications ;
+- contrôle de la distinction DATA/MODEL/ILLUSTRATION ;
+- contrôle des sources ;
+- contrôle des échelles ;
+- contrôle des annotations ;
+- contrôle du rendu.
+
+Voir `REVIEW_CHECKLIST.md`.

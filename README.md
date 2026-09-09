@@ -92,6 +92,7 @@ Exports
 ## Documents du projet
 
 - [`docs/INSTALLATION_BASELINE.md`](docs/INSTALLATION_BASELINE.md) — versions et compatibilités vérifiées.
+- [`docs/HARDWARE_PROFILE_M2_8GB.md`](docs/HARDWARE_PROFILE_M2_8GB.md) — recommandations pour le MacBook Air M2 / 8 Go.
 - [`docs/ARCHITECTURE_AND_WORKFLOW.md`](docs/ARCHITECTURE_AND_WORKFLOW.md) — architecture détaillée et workflows.
 - [`docs/SCIENTIFIC_VISUALIZATION_RULES.md`](docs/SCIENTIFIC_VISUALIZATION_RULES.md) — règles de fidélité scientifique.
 - [`docs/ASSET_LIBRARY_SPEC.md`](docs/ASSET_LIBRARY_SPEC.md) — spécification de la bibliothèque de composants.
@@ -99,6 +100,7 @@ Exports
 - [`docs/REVIEW_CHECKLIST.md`](docs/REVIEW_CHECKLIST.md) — contrôle avant export/publication.
 - [`docs/RESOURCES.md`](docs/RESOURCES.md) — ressources officielles et scientifiques.
 - [`docs/DECISIONS.md`](docs/DECISIONS.md) — journal daté des décisions et des choix encore ouverts.
+- [`docs/ROADMAP.md`](docs/ROADMAP.md) — séquence de mise en place et premiers démonstrateurs.
 - [`AGENTS.md`](AGENTS.md) — règles de fonctionnement pour Codex/Astra.
 
 ## Exemples pédagogiques visés

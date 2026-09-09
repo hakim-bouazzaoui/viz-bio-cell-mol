@@ -1,0 +1,66 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Secrets / local MCP configs
+.codex/config.toml
+*.key
+*.pem
+secrets/
+
+# Blender autosaves / backups
+*.blend1
+*.blend2
+*.blend@
+*.blend~
+
+# Molecular Nodes session/cache files
+*.MNSession
+*.mnsession
+
+# Render outputs
+renders/*
+!renders/.gitkeep
+*.mp4
+*.mov
+*.avi
+*.webm
+
+# Image sequences / temporary render files
+*.exr
+*.tmp
+
+# Large scientific data: commit manifests, not bulk data by default
+data/reference/pdb/*
+!data/reference/pdb/.gitkeep
+data/reference/alphafold/*
+!data/reference/alphafold/.gitkeep
+data/reference/sequences/*
+!data/reference/sequences/.gitkeep
+data/reference/trajectories/*
+!data/reference/trajectories/.gitkeep
+
+# Common MD trajectories/topologies
+*.xtc
+*.trr
+*.dcd
+*.nc
+*.netcdf
+
+# Logs/caches
+logs/
+cache/
+tmp/
