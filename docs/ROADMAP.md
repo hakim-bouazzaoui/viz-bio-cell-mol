@@ -4,6 +4,7 @@
 
 - [x] Créer le dépôt GitHub.
 - [x] Ajouter l'arborescence documentaire initiale.
+- [x] Définir les principes de communication visuelle et le prompt permanent Astra/Codex.
 - [ ] Choisir une licence.
 - [ ] Installer Blender 5.1+.
 - [ ] Installer/configurer Blender MCP Server.
@@ -23,17 +24,37 @@ Créer quatre tests indépendants :
 
 Puis seulement construire un exemple combiné.
 
+Chaque test doit aussi vérifier qu'Astra peut respecter :
+
+- les conventions DATA / MODEL / ILLUSTRATION ;
+- le nommage des objets ;
+- les limites de modification ;
+- la règle de représentation minimale suffisante.
+
 ## Phase 2 — charte visuelle
 
-Définir :
+### Déjà défini
 
-- typographie ;
-- fond clair/sombre ;
-- matériaux ;
-- codes visuels ;
-- style d'annotation ;
-- règles d'animation ;
-- niveaux de détail.
+- [x] priorité à l'explication sur l'effet ;
+- [x] une idée principale par plan ;
+- [x] 3D uniquement lorsqu'elle apporte une information ;
+- [x] mouvements et effets uniquement lorsqu'ils ont une fonction ;
+- [x] photoréalisme non assimilé à l'exactitude ;
+- [x] audit de surcharge visuelle avant validation.
+
+### À définir après les premiers tests
+
+- [ ] typographie ;
+- [ ] fond clair/sombre ;
+- [ ] palette et codes visuels ;
+- [ ] matériaux de base ;
+- [ ] style d'annotation ;
+- [ ] règles précises d'animation ;
+- [ ] niveaux de détail ;
+- [ ] paramètres de caméra par type de scène ;
+- [ ] conventions pour PowerPoint et vidéo.
+
+La charte devra décliner `VISUAL_COMMUNICATION_STYLE.md`, pas le remplacer.
 
 ## Phase 3 — bibliothèque MVP
 
@@ -51,23 +72,33 @@ Créer et valider :
 - ligand ;
 - flèche activation/inhibition.
 
+Chaque asset doit préciser son rôle pédagogique, son niveau de détail et les interprétations erronées qu'il faut éviter.
+
 ## Phase 4 — quatre démonstrateurs
 
 ### Démonstrateur A — génétique
 
 Variant codant → codon → acide aminé → structure.
 
+Objectif supplémentaire : tester le passage contrôlé 2D → 3D sans ajouter d'effet structural non démontré.
+
 ### Démonstrateur B — biologie cellulaire
 
 Ligand → récepteur → signalisation → noyau.
+
+Objectif supplémentaire : tester les conventions de causalité, activation, phosphorylation et translocation.
 
 ### Démonstrateur C — biologie structurale
 
 Protéine réelle → domaine → résidu → interaction.
 
+Objectif supplémentaire : tester le choix cartoon/surface/atomistique selon l'information à transmettre.
+
 ### Démonstrateur D — MCell
 
 Diffusion et liaison ligand-récepteur.
+
+Objectif supplémentaire : rendre la distinction entre simulation et illustration immédiatement compréhensible.
 
 ## Phase 5 — workflow pédagogique reproductible
 
@@ -78,9 +109,13 @@ storyboard Markdown
         ↓
 manifest YAML
         ↓
+choix 2D / 3D / animation / simulation
+        ↓
 Astra/Codex
         ↓
 Blender
+        ↓
+audit scientifique + audit visuel
         ↓
 QC
         ↓
@@ -100,5 +135,6 @@ Créer progressivement des fonctions/scripts stables :
 - `create_annotation`
 - `render_slide`
 - `render_animation`
+- `audit_visual_complexity`
 
 Ne pas développer une surcouche MCP spécifique avant d'avoir identifié les opérations réellement répétitives.
