@@ -8,6 +8,7 @@ learning:
   objective: ""
   prerequisites: []
   take_home_message: ""
+  main_message_per_shot: true
 
 software:
   blender: ""
@@ -33,9 +34,26 @@ representations: []
 # - object: "MODEL_MEMBRANE"
 #   class: "MODEL"
 #   simplification: ""
+#   visual_risks: []
 # - object: "ILLUS_ARROW"
 #   class: "ILLUSTRATION"
 #   meaning: ""
+#   could_be_confused_with_simulation: false
+
+visual_design:
+  representation_choice: ""
+  # Suggested values: 2D, ORTHOGRAPHIC_3D, STATIC_3D, ANIMATION, SIMULATION
+  why_3d_if_used: ""
+  camera_motion_required: false
+  camera_motion_purpose: ""
+  depth_of_field_required: false
+  depth_of_field_purpose: ""
+  glow_bloom_particles_required: false
+  effect_purpose: ""
+  color_semantics: {}
+  known_visual_risks: []
+  removal_test_completed: false
+  notes: ""
 
 simulation:
   used: false
@@ -57,11 +75,15 @@ exports:
     path: ""
     resolution: ""
     transparent: false
+    target_context: ""
+    # Example: PowerPoint, video, still image
 
 review:
   scientific: false
   pedagogical: false
   visual: false
+  visual_overload_audit: false
+  data_model_illustration_checked: false
   reviewer: ""
   date: ""
   notes: ""
