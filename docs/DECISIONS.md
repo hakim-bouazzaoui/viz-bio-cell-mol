@@ -15,6 +15,12 @@
 9. Les productions importantes doivent être reproductibles à partir des scènes/scripts, versions, sources et paramètres.
 10. L'environnement Blender/MCP est isolé des données patient identifiables.
 11. **EEVEE est le moteur de rendu par défaut** pour le workflow pédagogique et les animations sur la machine initiale (MacBook Air M2, 8 Go). **Cycles reste optionnel** pour les rendus finaux qui bénéficient réellement du path tracing.
+12. **La représentation minimale suffisante est préférée.** La 3D n'est utilisée que si elle apporte une information supplémentaire par rapport à une vue 2D ou orthographique.
+13. **Un effet visuel doit avoir une fonction identifiable.** Mouvements de caméra, glow, bloom, particules, profondeur de champ, matériaux complexes et mouvements d'objets ne sont pas ajoutés par défaut.
+14. **Le photoréalisme n'est pas assimilé à l'exactitude scientifique.** Une représentation stylisée et claire est préférable si elle transmet mieux le mécanisme.
+15. **Un mouvement illustratif ne doit pas ressembler à une simulation.** Toute dynamique doit rester interprétable comme DATA, MODEL ou ILLUSTRATION.
+16. **Une idée principale par plan** est la règle de base de la mise en scène pédagogique.
+17. Le guide `VISUAL_COMMUNICATION_STYLE.md` et son prompt permanent s'appliquent aux tâches Astra/Codex de conception et de revue.
 
 ### Décisions volontairement non prises
 
@@ -23,5 +29,7 @@
 - format de distribution des gros assets ;
 - développement d'un MCP scientifique personnalisé ;
 - choix définitif d'une nomenclature de couleurs.
+
+La charte graphique future devra respecter les règles de communication visuelle déjà fixées ; elle définira l'apparence sans modifier ces principes.
 
 Ces choix seront faits après les premiers démonstrateurs techniques.
