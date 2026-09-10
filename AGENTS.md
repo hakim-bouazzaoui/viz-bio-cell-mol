@@ -2,6 +2,12 @@
 
 Instructions permanentes pour tout agent de code ou agent MCP travaillant dans ce dépôt.
 
+## 0. Workflow de travail
+
+- La réflexion scientifique, la préparation des cours, les storyboards et la documentation des visualisations se font d'abord directement dans le dépôt GitHub.
+- L'application Codex intervient ensuite lorsque le projet est prêt pour la création ou la modification des visualisations dans Blender.
+- Avant toute production Blender, respecter ce fichier, les manifestes scientifiques et les checklists du dépôt.
+
 ## 1. Finalité
 
 Ce dépôt produit des supports pédagogiques scientifiques. La priorité est :
