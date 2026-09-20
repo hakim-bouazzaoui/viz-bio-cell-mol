@@ -1,0 +1,27 @@
+asset_id: GN_LIPID_ENVELOPE
+version: 0.1.0
+category: MODEL
+audience: PASS/LAS and first-year health-science students
+pedagogical_role: Show a curved bilayer enclosing a lumen.
+source_blend: ../../assets/geometry_nodes/gn_lipid_envelope-0.1.0.blend
+accepted_checkpoint: blender/components/lipid-envelope-02/gn_lipid_envelope-0.1.0.blend
+previous_checkpoint: blender/components/lipid-envelope-01/gn_lipid_envelope-0.1.0.blend
+build_arguments: --run-id lipid-envelope-02 --radius 3.5
+outer_head_radius: 3.5
+inner_head_radius: 3.12
+leaflet_separation: 0.38
+lipid_scale: 0.22
+generator: scripts/build_lipid_envelope.py
+dependencies:
+  - GN_PHOSPHOLIPID_BILAYER_BIOLOGICAL 0.1.0 lipid variants and materials
+parameters: [Radius]
+recommended_views: [closed, cutaway]
+simplifications:
+  - Lipid dimensions and membrane thickness are exaggerated.
+  - Packing is procedural. It is not a molecular simulation.
+  - Composition is generic. Proteins, cholesterol and glycans are omitted.
+  - The spherical envelope is not a reconstruction of a specific cell.
+  - The removed cap is an illustrative cutaway, not a biological pore.
+review_status: VALIDATED
+review_date: '2026-09-20'
+human_scientific_review: 'User approved this generic teaching component: mais c bien comme composanr de base je valide.'

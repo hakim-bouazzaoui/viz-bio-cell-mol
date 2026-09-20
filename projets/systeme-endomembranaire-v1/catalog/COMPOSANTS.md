@@ -13,6 +13,7 @@ L'index global des composants validés est [`assets/COMPOSANTS.md`](../../../ass
 | 1 | `GN_PHOSPHOLIPID_BILAYER` | REVIEW_READY | Bicouche plane avec trois niveaux de détail ; extension courbe à valider ensuite | 2, 3, 5–21 |
 | 1b | `GN_PHOSPHOLIPID_BILAYER_BIOLOGICAL` | VALIDATED | Variante organique détaillée ; feuillets indépendants, ondulation faible et formes lipidiques variées | 2, 3, 5–21 |
 | 2 | `GN_MEMBRANE_SHELL` | REVIEW_READY | Enveloppe continue simplifiée ; vues fermée et en coupe | 0–5, 10–21 |
+| 2b | `GN_LIPID_ENVELOPE` | VALIDATED | Enveloppe détaillée agrandie ; base réutilisable, vues fermée et en coupe | 2–5, 10–21 |
 | 3 | `MODEL_VESICLE_GENERIC` | DRAFT | Vésicule fermée, lumière et orientation conservées | 2–4, 11, 13–21 |
 | 4 | `MODEL_PROTEIN_TM_GENERIC` | DRAFT | Protéine transmembranaire pédagogique | 2–4, 7, 11–18, 21 |
 | 5 | `MODEL_CARGO_SOLUBLE` | DRAFT | Cargo dans un espace luminal | 2, 3, 6, 11–21 |

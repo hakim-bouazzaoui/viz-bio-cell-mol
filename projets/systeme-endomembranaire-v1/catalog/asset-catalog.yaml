@@ -1,5 +1,11 @@
 version: 0.1.0
 assets:
+  - asset_id: GN_LIPID_ENVELOPE
+    version: 0.1.0
+    category: MODEL
+    source_blend: '../../assets/geometry_nodes/gn_lipid_envelope-0.1.0.blend'
+    metadata: catalog/components/GN_LIPID_ENVELOPE.yaml
+    review_status: VALIDATED
   - asset_id: GN_PHOSPHOLIPID_BILAYER
     version: 0.1.0
     category: MODEL

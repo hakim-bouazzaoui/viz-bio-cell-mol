@@ -28,6 +28,7 @@ DRAFT → REVIEW_READY → VALIDATED → DEPRECATED
 | `GN_MEMBRANE_SHELL` | 0.1.0 | REVIEW_READY | Enveloppe continue, fermée ou en coupe | — | [Fichier Blender](</Users/hakimbouazzaoui/Documents/visualisations pedagogiques biocell biomol/projets/systeme-endomembranaire-v1/blender/components/membrane-shell-01/gn_membrane_shell-0.1.0.blend>) | [`build_membrane_shell.py`](../projets/systeme-endomembranaire-v1/scripts/build_membrane_shell.py) |
 | `GN_ER_NETWORK` | 0.1.0 | PLANNED | Réseau continu de citernes et tubules | — | — | — |
 | `MODEL_MITOCHONDRION_GENERIC` | 0.1.0 | PLANNED | Mitochondrie générique à double membrane | — | — | — |
+| `GN_LIPID_ENVELOPE` | 0.1.0 | VALIDATED | Enveloppe courbe agrandie, cavité élargie | [GitHub](https://github.com/hakim-bouazzaoui/viz-bio-cell-mol/blob/main/assets/geometry_nodes/gn_lipid_envelope-0.1.0.blend) | [Fichier maître](</Users/hakimbouazzaoui/Documents/visualisations pedagogiques biocell biomol/assets/geometry_nodes/gn_lipid_envelope-0.1.0.blend>) | [Générateur](../projets/systeme-endomembranaire-v1/scripts/build_lipid_envelope.py) |
 
 Les liens GitHub sont ajoutés uniquement au passage en `VALIDATED`. Le lien local d'un brouillon peut pointer vers un fichier ignoré par Git.
 
