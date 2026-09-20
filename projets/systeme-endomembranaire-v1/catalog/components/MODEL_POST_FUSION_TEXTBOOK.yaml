@@ -1,0 +1,30 @@
+asset_id: MODEL_POST_FUSION_TEXTBOOK
+version: 0.1.0
+category: MODEL
+review_status: VALIDATED
+generator: scripts/build_post_fusion_textbook.py
+views:
+  frontal_2d:
+    blend_file: ../../../assets/cell_components/post-fusion-2d-0.1.0.blend
+    preview: renders/components/post-fusion-textbook-01/post-fusion-2d-white.png
+    transparent_export: renders/components/post-fusion-textbook-01/post-fusion-2d-transparent.png
+  section_3d:
+    blend_file: ../../../assets/cell_components/post-fusion-3d-0.1.0.blend
+    preview: renders/components/post-fusion-textbook-01/post-fusion-3d-white.png
+    transparent_export: renders/components/post-fusion-textbook-01/post-fusion-3d-transparent.png
+audience: First-year health-science students
+pedagogical_role: Show soluble cargo in the receiving lumen after full fusion.
+reuse:
+  - Planar membranes from the existing post-scission 2D and 3D scenes.
+  - MODEL_CARGO_SOLUBLE_TEXTBOOK, unchanged shape and color.
+representation:
+  cytosolic_side: Above the membrane
+  receiving_lumen: Below the membrane, containing the blue cargo
+  text: none
+simplifications:
+  - Static relaxed endpoint, not a simulation of fusion or cargo diffusion.
+  - The finite membrane patch is a display crop, not a complete compartment.
+  - Membrane area conservation is not quantified by this schematic endpoint.
+  - Molecular fusion machinery and other cargo are omitted.
+  - A support slide MUST supply context to distinguish the receiving lumen from extracellular space.
+human_scientific_review: User accepted the paired views with 'ok continue'.

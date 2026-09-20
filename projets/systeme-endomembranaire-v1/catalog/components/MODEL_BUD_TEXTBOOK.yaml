@@ -1,0 +1,22 @@
+asset_id: MODEL_BUD_TEXTBOOK
+version: 0.1.0
+category: MODEL
+review_status: VALIDATED
+blend_file: ../../../assets/cell_components/bud-section-textbook-0.1.0.blend
+generator: scripts/build_bud_textbook.py
+preview: renders/components/bud-textbook-01/bud-white.png
+transparent_export: renders/components/bud-textbook-01/bud-transparent.png
+audience: First-year health-science students
+pedagogical_role: Show that the bud lumen remains connected to the donor lumen before scission.
+representation:
+  geometry: Continuous two-leaflet membrane profile in a narrow 3D section slab
+  cytosolic_side: Above the donor membrane and outside the bud
+  luminal_side: Below the donor membrane and inside the bud
+  text: none
+simplifications:
+  - The slab is a display section, not a complete organelle surface.
+  - Neck dimensions, lipid spacing and shape are schematic.
+  - This static geometry does not simulate membrane mechanics or scission.
+  - Cargo, receptors and coat are omitted to isolate membrane continuity.
+  - The absence of a visible coat does not specify a coat-independent pathway.
+human_scientific_review: User explicitly accepted the displayed section with 'ok, je valide'.

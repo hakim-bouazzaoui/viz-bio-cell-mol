@@ -1,0 +1,26 @@
+asset_id: MODEL_COAT_GENERIC_TEXTBOOK
+version: 0.1.0
+category: MODEL
+review_status: VALIDATED
+blend_file: ../../../assets/cell_components/coat-textbook-0.1.0.blend
+context_blend: blender/components/coat-textbook-01/coated-vesicle-preview-0.1.0.blend
+generator: scripts/build_coat_textbook.py
+preview: renders/components/coat-textbook-01/coated-vesicle-white.png
+transparent_export: renders/components/coat-textbook-01/coat-transparent.png
+audience: First-year health-science students
+pedagogical_role: Locate a vesicle coat on the cytosolic face of the membrane.
+representation:
+  color: Purple fill and dark purple contours
+  membrane_reference: MODEL_VESICLE_TEXTBOOK_3D
+  organization: Separate collection and standalone Blender asset
+  text: none
+simplifications:
+  - Patches indicate coat coverage, not molecular subunits.
+  - This asset MUST NOT be identified as clathrin, COPI or COPII.
+  - Adaptors and cargo receptors are omitted. Cargo selection is not shown.
+  - The removed cap is a display cutaway, not an opening in a vesicle.
+  - Patch count, spacing and scale are illustrative.
+  - This static view does not imply that the coat persists during docking or fusion.
+reuse_rule: Keep the coat outside the outer leaflet. Use a specific reviewed model to teach a named coat architecture.
+human_scientific_review: User accepted the displayed generic representation with 'ok, suivant'.
+validation_scope: Generic coat location and visual representation only; no named molecular architecture.

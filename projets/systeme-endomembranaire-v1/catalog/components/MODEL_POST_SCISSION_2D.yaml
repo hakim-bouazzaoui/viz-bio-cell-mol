@@ -1,0 +1,17 @@
+asset_id: MODEL_POST_SCISSION_2D
+version: 0.1.0
+category: MODEL
+review_status: VALIDATED
+blend_file: ../../../assets/cell_components/scission-2d-textbook-0.1.0.blend
+generator: scripts/build_scission_2d_textbook.py
+preview: renders/components/scission-2d-textbook-01/scission-2d-white.png
+transparent_export: renders/components/scission-2d-textbook-01/scission-2d-transparent.png
+audience: First-year health-science students
+pedagogical_role: Show separate vesicle and donor compartments after scission.
+representation: Frontal 2D section rendered from editable Blender geometry, without text.
+simplifications:
+  - Lipid sizes, vesicle size and separation distance are schematic.
+  - A closed bilayer ring represents a section through the vesicle.
+  - No molecular scission mechanism or dynamics are shown.
+  - Coat, cargo and receptors are omitted.
+human_scientific_review: User accepted the displayed version with 'ok next'.

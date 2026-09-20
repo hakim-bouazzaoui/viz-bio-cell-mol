@@ -1,0 +1,19 @@
+asset_id: MODEL_POST_SCISSION_TEXTBOOK
+version: 0.1.0
+category: MODEL
+review_status: VALIDATED
+blend_file: ../../../assets/cell_components/scission-textbook-0.1.0.blend
+generator: scripts/build_scission_textbook.py
+preview: renders/components/scission-textbook-02/scission-white.png
+transparent_export: renders/components/scission-textbook-02/scission-transparent.png
+audience: First-year health-science students
+pedagogical_role: Show that vesicle and donor lumens are separate after scission.
+reused_component: MODEL_VESICLE_TEXTBOOK_3D
+simplifications:
+  - Static endpoint, not a simulation of the scission mechanism.
+  - Front cutaways are display conventions, not biological pores.
+  - The vesicle is scaled for composition. Lipid sizes are not comparable between components.
+  - Vesicle elevation is a layout choice to expose separation, not a measured distance.
+  - Coat, cargo and scission machinery are omitted to isolate membrane topology.
+  - Absence of a coat does not specify the timing of uncoating.
+human_scientific_review: User accepted the displayed version with 'ok bien, fais la version 2d'.

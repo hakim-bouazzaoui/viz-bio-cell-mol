@@ -1,0 +1,21 @@
+asset_id: MODEL_BUD_VOLUME_TEXTBOOK
+version: 0.1.0
+category: MODEL
+review_status: VALIDATED
+blend_file: ../../../assets/cell_components/bud-volume-textbook-0.1.0.blend
+generator: scripts/build_bud_volume_textbook.py
+preview: renders/components/bud-volume-textbook-01/bud-white.png
+transparent_export: renders/components/bud-volume-textbook-01/bud-transparent.png
+source_profile: MODEL_BUD_TEXTBOOK
+audience: First-year health-science students
+pedagogical_role: Show a hollow bud connected to the donor compartment by a neck.
+representation:
+  geometry: Surface of revolution with two lipid leaflets
+  section: A front angular sector is omitted to expose the lumen
+  text: none
+simplifications:
+  - The cutaway is an illustration, not a biological pore.
+  - Dimensions, lipid packing and neck curvature are schematic.
+  - This static shape is not a membrane mechanics simulation.
+  - Coat, receptors and cargo are hidden to isolate membrane topology.
+human_scientific_review: User accepted the displayed volume model with 'bien. next'.
