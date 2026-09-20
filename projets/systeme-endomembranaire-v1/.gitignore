@@ -1,0 +1,6 @@
+# Generated previews and Blender files stay local. Source scripts reproduce them.
+renders/
+blender/scenes/*.blend
+blender/scenes/*.blend1
+blender/modules/
+blender/components/

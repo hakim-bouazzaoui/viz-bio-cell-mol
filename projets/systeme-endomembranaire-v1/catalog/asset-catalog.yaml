@@ -1,0 +1,52 @@
+version: 0.1.0
+assets:
+  - asset_id: GN_PHOSPHOLIPID_BILAYER
+    version: 0.1.0
+    category: MODEL
+    pedagogical_role: "Montrer les deux feuillets et l'orientation amphiphile d'une bicouche générique."
+    source_blend: "blender/components/bilayer-draft-03/gn_phospholipid_bilayer-0.1.0.blend"
+    metadata: "catalog/components/GN_PHOSPHOLIPID_BILAYER.yaml"
+    review_status: REVIEW_READY
+  - asset_id: GN_PHOSPHOLIPID_BILAYER_BIOLOGICAL
+    version: 0.1.0
+    category: MODEL
+    pedagogical_role: "Montrer une bicouche générique avec un empaquetage organique et des formes lipidiques variées."
+    source_blend: "../../assets/geometry_nodes/gn_phospholipid_bilayer_biological-0.1.0.blend"
+    metadata: "catalog/components/GN_PHOSPHOLIPID_BILAYER_BIOLOGICAL.yaml"
+    review_status: VALIDATED
+  - asset_id: GN_MEMBRANE_SHELL
+    version: 0.1.0
+    category: MODEL
+    source_blend: "blender/components/membrane-shell-01/gn_membrane_shell-0.1.0.blend"
+    metadata: "catalog/components/GN_MEMBRANE_SHELL.yaml"
+    review_status: REVIEW_READY
+  - asset_id: GN_MEMBRANE_CUTAWAY
+    version: 0.1.0
+    category: MODEL
+    pedagogical_role: "Montrer deux côtés non interchangeables d'une bicouche en coupe."
+    review_status: DRAFT
+  - asset_id: GN_VESICLE_BUD_FUSE
+    version: 0.1.0
+    category: MODEL
+    pedagogical_role: "Montrer le bourgeonnement et la fusion sans inversion topologique."
+    review_status: DRAFT
+  - asset_id: GN_PROTEIN_TM
+    version: 0.1.0
+    category: MODEL
+    pedagogical_role: "Montrer une protéine transmembranaire et ses domaines cytosolique et luminal."
+    review_status: DRAFT
+  - asset_id: MODEL_CARGO_SOLUBLE
+    version: 0.1.0
+    category: MODEL
+    pedagogical_role: "Suivre un cargo soluble dans la lumière des compartiments."
+    review_status: DRAFT
+  - asset_id: MODEL_TRAFFIC_COMPONENTS_GENERIC
+    version: 0.1.0
+    category: MODEL
+    pedagogical_role: "Montrer un manteau, un adaptateur, une Rab, un effecteur et des SNARE sans attribuer une identité moléculaire précise."
+    review_status: DRAFT
+  - asset_id: ILLUS_TRAFFIC_ARROWS
+    version: 0.1.0
+    category: ILLUSTRATION
+    pedagogical_role: "Encoder le transport, le bourgeonnement et le recyclage avec une grammaire stable."
+    review_status: DRAFT

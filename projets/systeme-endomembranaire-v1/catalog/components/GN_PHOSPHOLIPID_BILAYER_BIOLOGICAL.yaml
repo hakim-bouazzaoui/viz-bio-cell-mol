@@ -1,0 +1,48 @@
+asset_id: GN_PHOSPHOLIPID_BILAYER_BIOLOGICAL
+version: 0.1.0
+category: MODEL
+domain: cell_biology
+pedagogical_role: >-
+  Montrer une bicouche biologique générique avec un empaquetage irrégulier,
+  des conformations lipidiques variées et une faible ondulation de surface.
+scientific_scope: >-
+  Modèle pédagogique générique. Chaque lipide possède une tête hydrophile et
+  deux queues hydrophobes. Les deux feuillets ont des orientations opposées.
+  Les variations de forme et de position ne représentent pas des espèces
+  lipidiques identifiées ni une dynamique moléculaire simulée.
+simplifications:
+  - Les lipides ne sont pas des structures atomistiques.
+  - Les trois formes sont des variantes graphiques génériques.
+  - La composition lipidique réelle n'est pas représentée.
+  - Le cholestérol et les glycolipides ne sont pas inclus par défaut.
+  - L'ondulation, l'inclinaison et l'empaquetage sont illustratifs.
+  - Les dimensions ne sont pas à l'échelle moléculaire réelle.
+recommended_representation: >-
+  Utiliser TEACHING pour les vues générales. Utiliser FINAL_HIGH seulement
+  lorsque les lipides individuels restent lisibles dans le support final.
+recommended_views:
+  - three_quarter
+  - cross_section
+level_of_detail_modes:
+  - PREVIEW_LOW
+  - TEACHING
+  - FINAL_HIGH
+parameters:
+  - Width
+  - Depth
+  - Leaflet Gap
+  - Detail Level
+  - Undulation
+  - Undulation Scale
+  - Seed
+dependencies: []
+blender_version: 5.2.1 LTS
+source_blend: ../../assets/geometry_nodes/gn_phospholipid_bilayer_biological-0.1.0.blend
+generator: scripts/build_biological_bilayer.py
+visual_risks:
+  - Les variations procédurales peuvent être prises à tort pour une simulation.
+  - Une densité forte peut masquer le cœur hydrophobe.
+  - L'ondulation peut exagérer la souplesse de la membrane.
+review_status: VALIDATED
+review_date: "2026-09-20"
+human_scientific_review: "User accepted the presented teaching model: ok next."

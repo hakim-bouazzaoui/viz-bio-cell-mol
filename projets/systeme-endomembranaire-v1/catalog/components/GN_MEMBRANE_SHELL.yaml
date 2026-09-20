@@ -1,0 +1,29 @@
+asset_id: GN_MEMBRANE_SHELL
+version: 0.1.0
+category: MODEL
+audience: PASS/LAS and first-year health-science students
+pedagogical_role: Show one continuous membrane around an empty lumen.
+scientific_scope: Generic continuous membrane for distant organelle views.
+simplifications:
+  - Individual lipids are omitted at this level of detail.
+  - Thickness is exaggerated for teaching.
+  - The spherical shape is generic and has no measured dimensions.
+  - The cutaway is an ILLUSTRATION. It does not represent a pore or rupture.
+parameters:
+  - Radius in the Geometry Nodes modifier
+  - Thickness in the Membrane thickness modifier
+reuse: Append either complete object to preserve the modifier stack.
+dependencies:
+  - GN_PHOSPHOLIPID_BILAYER_BIOLOGICAL materials, version 0.1.0
+source_blend: blender/components/membrane-shell-01/gn_membrane_shell-0.1.0.blend
+generator: scripts/build_membrane_shell.py
+recommended_views: [closed, cutaway]
+visual_risks:
+  - The cutaway can be mistaken for a biological opening.
+  - The two sides bound one membrane, not a double-membrane organelle.
+technical_checks:
+  nonmanifold_edges_closed: 0
+  nonmanifold_edges_cutaway: 0
+  text_objects: 0
+review_status: REVIEW_READY
+human_scientific_review: pending

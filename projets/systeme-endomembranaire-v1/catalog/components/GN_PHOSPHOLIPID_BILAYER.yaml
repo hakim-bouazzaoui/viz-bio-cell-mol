@@ -1,0 +1,47 @@
+asset_id: GN_PHOSPHOLIPID_BILAYER
+version: 0.1.0
+category: MODEL
+domain: cell_biology
+pedagogical_role: >-
+  Montrer l'organisation amphiphile d'une bicouche et fournir la base
+  membranaire commune des organites du cours.
+scientific_scope: >-
+  Modèle pédagogique générique. Chaque phospholipide possède une tête
+  hydrophile et deux queues hydrophobes. Les deux feuillets ont des
+  orientations opposées et les queues se font face.
+simplifications:
+  - Le phospholipide n'est pas une structure atomistique.
+  - La composition lipidique est uniforme.
+  - Les deux feuillets ont la même composition.
+  - La distribution et les rotations sont illustratives.
+  - Les dimensions ne sont pas à l'échelle moléculaire réelle.
+recommended_representation: >-
+  Utiliser TEACHING pour les vues de bicouche. Utiliser PREVIEW_LOW pour les
+  plans éloignés. Utiliser FINAL_HIGH uniquement si les lipides individuels
+  restent lisibles dans le support final.
+recommended_views:
+  - three_quarter
+  - cross_section
+level_of_detail_modes:
+  - PREVIEW_LOW
+  - TEACHING
+  - FINAL_HIGH
+parameters:
+  - Width
+  - Depth
+  - Leaflet Gap
+  - Detail Level
+  - Position Jitter
+  - Rotation Variation
+  - Seed
+dependencies: []
+blender_version: 5.2.1 LTS
+source_blend: blender/components/bilayer-draft-03/gn_phospholipid_bilayer-0.1.0.blend
+generator: scripts/build_phospholipid_bilayer.py
+visual_risks:
+  - Une distribution procédurale peut être prise à tort pour une simulation de fluidité.
+  - Une forte densité peut masquer les queues et l'organisation des deux feuillets.
+  - Une surface plane ne représente pas toutes les courbures membranaires.
+review_status: REVIEW_READY
+review_date: ""
+human_scientific_review: pending
