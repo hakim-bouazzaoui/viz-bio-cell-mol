@@ -91,6 +91,30 @@ Utilisations prévues :
 - cartes de densité ;
 - représentations atomiques, cartoon, surfaces, etc.
 
+### VMD → Blender
+
+Voie optionnelle pour une structure ou une trajectoire qui doit être préparée dans VMD avant son usage dans Blender.
+
+```text
+Source PDB/mmCIF ou trajectoire documentée
+        ↓
+VMD : chargement, sélection et représentation
+        ↓
+Export de géométrie et manifeste de transformation
+        ↓
+Blender : matériaux, annotations, cadrage et animation pédagogique
+```
+
+Utiliser cette voie lorsque VMD apporte une sélection ou une préparation utile. Préférer Molecular Nodes lorsqu'il importe directement la donnée avec une meilleure continuité de métadonnées dans Blender.
+
+Exigences :
+
+- le manifeste DOIT contenir l'identifiant de la source, la version de VMD, les sélections et la méthode d'export ;
+- la géométrie exportée reste `DATA` seulement si la transformation ne change pas son sens scientifique ;
+- les matériaux, les labels, les flèches et les mouvements ajoutés dans Blender doivent être classés séparément ;
+- une trajectoire exportée ne doit pas être accélérée, lissée ou présentée comme une simulation nouvelle sans le signaler ;
+- un export de maillage ne remplace pas la source PDB/mmCIF ou la trajectoire dans le manifeste.
+
 ### Geometry Nodes
 
 À utiliser pour des composants procéduraux :
@@ -230,6 +254,8 @@ Avant de créer un composant :
 3. étendre un Node Group générique ;
 4. créer un nouvel asset seulement si nécessaire.
 
+Consulter `assets/COMPOSANTS.md`. Un composant `VALIDATED` est la référence graphique commune. Un composant `DRAFT` peut servir à un prototype, mais il exige encore une revue avant sa réutilisation générale.
+
 ### Étape F — construction
 
 Ordre recommandé :
@@ -245,6 +271,18 @@ Ordre recommandé :
 9. compositing.
 
 Les effets décoratifs ne sont pas une étape obligatoire.
+
+### Étape F1 — composants statiques avant animation
+
+Pour un nouveau cours :
+
+1. découper le contenu en composants visuels statiques ;
+2. construire un composant à la fois ;
+3. valider la morphologie, la lisibilité et le style ;
+4. enregistrer le `.blend` dans `assets/` et mettre `assets/COMPOSANTS.md` à jour ;
+5. construire ensuite les plans animés en réutilisant ces composants.
+
+L'animation peut créer un composant spécifique si aucun asset validé ne couvre le besoin. Ce composant repasse alors par le même cycle de validation avant une réutilisation générale.
 
 ### Étape G — intervention Astra/MCP
 

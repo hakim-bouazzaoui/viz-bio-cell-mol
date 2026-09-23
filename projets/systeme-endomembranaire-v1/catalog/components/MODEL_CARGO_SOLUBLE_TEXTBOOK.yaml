@@ -1,0 +1,19 @@
+asset_id: MODEL_CARGO_SOLUBLE_TEXTBOOK
+version: 0.1.0
+category: MODEL
+review_status: REVIEW_READY
+published_review_assets:
+  volume_3d: ../../../assets/review_ready/cargo-soluble-3d-0.1.0.blend
+blend_file: blender/components/cargo-textbook-01/cargo-textbook-0.1.0.blend
+generator: scripts/build_cargo_textbook.py
+preview: renders/components/cargo-textbook-01/cargo-white.png
+transparent_export: renders/components/cargo-textbook-01/cargo-transparent.png
+audience: First-year health-science students
+pedagogical_role: Identify soluble cargo in vesicular transport diagrams.
+representation: Abstract blue volume with a dark contour, no text.
+reuse_rule: Place inside the lumen. Do not attach to or insert into a membrane without a separate mechanism.
+simplifications:
+  - The shape does not represent a measured molecular conformation.
+  - No sequence, structural domain or oligomeric state is implied.
+  - Size is a teaching convention, not a molecular scale.
+human_scientific_review: pending

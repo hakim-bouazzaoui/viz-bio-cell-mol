@@ -1,0 +1,40 @@
+asset_id: MODEL_MULTI_PASS_TEXTBOOK
+version: 0.1.1
+category: MODEL
+review_status: REVIEW_READY
+view_review_status:
+  frontal_2d: REVIEW_READY
+  volume_3d: VALIDATED
+validated_volume_master: ../../../assets/cell_components/multi-pass-3d-0.1.1.blend
+published_review_assets:
+  frontal_2d: ../../../assets/review_ready/multi-pass-2d-0.1.0.blend
+  preview_2d: ../../../assets/previews/2d/review_ready/MODEL_MULTI_PASS_2D-white.png
+volume_validation_basis: User accepted the corrected 3D view with "ok next" on 2026-09-20.
+generator: scripts/build_multi_pass_textbook.py
+volume_correction_generator: scripts/correct_multi_pass_volume.py
+views:
+  frontal_2d: blender/components/multi-pass-textbook-01/multi-pass-2d-0.1.0.blend
+  volume_3d: blender/components/multi-pass-textbook-02/multi-pass-3d-0.1.1.blend
+preview_directories:
+  frontal_2d: renders/components/multi-pass-textbook-01
+  volume_3d: renders/components/multi-pass-textbook-02
+revision_notes:
+  - The 2D view is unchanged.
+  - The revised 3D view has three separate cutaways and a shallower membrane patch.
+  - External loops have a small depth offset for readability.
+  - The previous 3D view was rejected. Its files remain available as a checkpoint.
+audience: First-year health-science students
+pedagogical_role: Show one chain crossing the bilayer three times, with alternating loops.
+representation:
+  hydrophobic_spans: Three green segments spanning the bilayer
+  extramembrane_regions: Blue
+  termini: Two free ends, on opposite sides
+  text: none
+simplifications:
+  - Three crossings are one example, not a universal multipass topology.
+  - No named structure, sequence or folded domain is asserted.
+  - Dimensions and helix turns are schematic.
+  - Front lipids are hidden in 3D for visibility; the cutaway is not a pore.
+  - Static topology only; no insertion or start-stop transfer mechanism is shown.
+course_reference: sources/SEM2026-27.pdf, pages 34-35; green hydrophobic-segment convention from page 31.
+human_scientific_review: pending

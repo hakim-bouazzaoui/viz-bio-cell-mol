@@ -1,0 +1,49 @@
+asset_id: MODEL_TRANSLOCON_GENERIC
+version: 0.1.0
+category: MODEL
+review_status: VALIDATED
+validation_basis: User explicitly accepted the paired views.
+master_assets:
+  section_2d: ../../../assets/cell_components/translocon-2d-0.1.0.blend
+  cutaway_3d: ../../../assets/cell_components/translocon-3d-0.1.0.blend
+audience: First-year health-science students
+pedagogical_role: Locate the Sec61 channel in the ER bilayer and distinguish a sealed channel from a permanent membrane hole.
+generator: scripts/build_translocon_teaching.py
+views:
+  section_2d: blender/components/translocon-02/translocon-2d-0.1.0.blend
+  cutaway_3d: blender/components/translocon-02/translocon-3d-0.1.0.blend
+preview_directory: renders/components/translocon-02
+state: Closed axial passage. No ribosome or nascent chain is shown.
+reuse:
+  - Validated post-fusion membrane geometry and lipid materials, loaded into a separate scene.
+  - Lipids that overlap the channel footprint are removed in this copy only.
+  - Leaflet separation is enlarged for teaching. Lipid heads keep their original dimensions.
+color_code:
+  teal: Phospholipid heads and tails.
+  blue: Abstract Sec61 body.
+  dark_blue: Plug domain within Sec61 alpha, not a separate protein or cargo.
+  green: Schematic lipid-contacting outer wall, visible only where not occluded by the membrane.
+orientation:
+  above: Cytosol.
+  below: ER lumen.
+constraints:
+  - The closed-state symbol MUST NOT show an unsealed axial passage.
+  - The front display cut MUST NOT be interpreted as an open lateral gate.
+  - Both views MUST represent the same closed state.
+  - The two section walls MUST NOT be described as two subunits.
+  - The scene MUST NOT contain educational text.
+simplifications:
+  - This is a smooth role symbol, not an experimental structure or a molecular simulation.
+  - Alpha helices, subunits beta and gamma, pore ring, and lateral gate are not resolved.
+  - The plug is enlarged and separately editable for later teaching states.
+  - The green region is not a residue-level hydrophobicity annotation.
+  - Geometry and lipid scale are schematic. No quantitative membrane thickness is asserted.
+  - The 3D front half is removed for display. A whole uncut channel is not included in this version.
+  - No translocation, signal-peptide engagement, or ribosome docking is asserted.
+sources:
+  - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4081569/
+    citation: Voorhees et al. Structure of the Mammalian Ribosome-Sec61 Complex to 3.4 angstrom Resolution. Cell (2014).
+    role: Channel topology, pore constriction, plug, and distinction between idle and translocating states.
+  - url: https://www.rcsb.org/structure/3J7Q
+    role: Reference for the idle mammalian complex. Coordinates are not used in this schematic.
+human_scientific_review: User acceptance recorded. No independent scientific review performed.

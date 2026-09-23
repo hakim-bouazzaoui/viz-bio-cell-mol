@@ -1,0 +1,24 @@
+asset_id: MODEL_ER_CONVENTIONAL_SECTION
+version: 0.1.0
+review_status: VALIDATED
+master_asset: ../../../assets/cell_components/er-conventional-section-2d-0.1.0.blend
+category: MODEL
+audience: First-year health-science students
+pedagogical_role: Show cisternal lumens, membrane boundaries, ribosomes and a connected tubular region in a textbook-style section.
+generator: scripts/build_er_conventional_section.py
+blender_file: blender/components/er-conventional-section-02/er-conventional-section-2d-0.1.0.blend
+preview_directory: renders/components/er-conventional-section-02
+paired_3d: MODEL_ER_PROVIDED 0.1.2, retained as the companion 3D view.
+simplifications:
+  - This is a schematic section, not an exact cut through the source mesh.
+  - Five curved cisternal profiles replace the irregular source surfaces.
+  - Pale teal shows the lumen. Dark teal marks the membrane boundary.
+  - Each dark contour represents a membrane, not one lipid leaflet.
+  - Ribosome counts, profile thickness and branch locations are schematic.
+  - Ribosome symbols remain outside the lumen, including on the innermost cisterna.
+  - No nucleus, Golgi, ER exit site or transport mechanism is added.
+scientific_correction: The inner ribosome-free draft in er-conventional-section-01 is DEPRECATED.
+sources:
+  - https://www.ncbi.nlm.nih.gov/books/NBK26841/
+  - https://www.ncbi.nlm.nih.gov/books/NBK26932/
+validation: User accepted the section and requested registration on 2026-09-21.

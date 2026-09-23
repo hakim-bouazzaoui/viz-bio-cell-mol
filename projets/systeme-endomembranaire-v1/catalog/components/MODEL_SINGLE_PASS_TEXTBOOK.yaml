@@ -1,0 +1,32 @@
+asset_id: MODEL_SINGLE_PASS_TEXTBOOK
+version: 0.1.0
+category: MODEL
+review_status: REVIEW_READY
+published_review_assets:
+  frontal_2d: ../../../assets/review_ready/single-pass-2d-0.1.0.blend
+  volume_3d: ../../../assets/review_ready/single-pass-3d-0.1.0.blend
+  preview_2d: ../../../assets/previews/2d/review_ready/MODEL_SINGLE_PASS_2D-white.png
+generator: scripts/build_single_pass_textbook.py
+views:
+  frontal_2d: blender/components/single-pass-textbook-03/single-pass-2d-0.1.0.blend
+  volume_3d: blender/components/single-pass-textbook-03/single-pass-3d-0.1.0.blend
+preview_directory: renders/components/single-pass-textbook-03
+style_reference: MODEL_SINGLE_PASS_2D
+audience: First-year health-science students
+pedagogical_role: Show one continuous polypeptide crossing the membrane once.
+representation:
+  membrane: Teal phospholipid bilayer
+  protein: Continuous blue chain with a green hydrophobic transmembrane segment
+  hydrophobic_segment: Green, between the two leaflet interfaces
+  course_reference: sources/SEM2026-27.pdf, pages 29-33; green color convention on page 31
+  upper_side: Cytosolic, by teaching convention
+  lower_side: Luminal, by teaching convention
+  text: none
+simplifications:
+  - Front lipids are hidden in the 3D view to reveal the chain. This cutaway is not a pore.
+  - Generic topology, not a named protein or measured molecular structure.
+  - Extramembrane bends do not specify folded domains.
+  - Dimensions and helix turns are schematic.
+  - No insertion, signal cleavage or activation mechanism is shown.
+  - Green marks the schematic hydrophobic span, not residue-specific hydropathy data.
+human_scientific_review: pending

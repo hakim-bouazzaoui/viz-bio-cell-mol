@@ -1,0 +1,33 @@
+asset_id: MODEL_FUSION_PORE_TEXTBOOK
+version: 0.1.0
+category: MODEL
+review_status: REVIEW_READY
+published_review_assets:
+  frontal_2d: ../../../assets/review_ready/fusion-pore-2d-0.1.0.blend
+  cutaway_3d: ../../../assets/review_ready/fusion-pore-3d-0.1.0.blend
+  preview_2d: ../../../assets/previews/2d/review_ready/MODEL_FUSION_PORE_TEXTBOOK-white.png
+generator: scripts/build_fusion_pore_textbook.py
+views:
+  frontal_2d:
+    blend_file: blender/components/fusion-pore-textbook-01/fusion-pore-2d-0.1.0.blend
+    preview: renders/components/fusion-pore-textbook-01/fusion-2d-white.png
+    transparent_export: renders/components/fusion-pore-textbook-01/fusion-2d-transparent.png
+  cutaway_3d:
+    blend_file: blender/components/fusion-pore-textbook-01/fusion-pore-3d-0.1.0.blend
+    preview: renders/components/fusion-pore-textbook-01/fusion-3d-white.png
+    transparent_export: renders/components/fusion-pore-textbook-01/fusion-3d-transparent.png
+audience: First-year health-science students
+pedagogical_role: Show the continuity between vesicle lumen and receiving compartment through an open fusion pore.
+reuse:
+  - Accepted MODEL_BUD_TEXTBOOK profile for the frontal view.
+  - Accepted MODEL_BUD_VOLUME_TEXTBOOK geometry for the volume view.
+  - MODEL_CARGO_SOLUBLE_TEXTBOOK as a static luminal marker.
+simplifications:
+  - Static connected topology only. Geometry alone does not specify budding or fusion direction.
+  - The teaching sequence MUST establish that these views represent fusion.
+  - No hemifusion intermediate, SNARE action or molecular mechanism is shown.
+  - Cutaways are display conventions, not biological openings beyond the fusion pore.
+  - Cargo position is illustrative. No motion, flux or diffusion is asserted.
+  - Pore dimensions and lipid packing are schematic.
+text: none
+human_scientific_review: pending

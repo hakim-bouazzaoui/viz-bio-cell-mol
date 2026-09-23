@@ -22,6 +22,22 @@ venv/
 secrets/
 
 # Blender autosaves / backups
+# Keep the supplied Golgi source and derivatives local until rights are known.
+projets/systeme-endomembranaire-v1/sources/golgi-provided/
+projets/systeme-endomembranaire-v1/blender/components/golgi-provided-01/
+# Keep course source material and external reference images local by default.
+projets/systeme-endomembranaire-v1/sources/SEM2026-27.pdf
+projets/systeme-endomembranaire-v1/sources/er-user-reference-2026-09-21.png
+# Keep the user-supplied ER asset local until its license is confirmed.
+projets/systeme-endomembranaire-v1/sources/er-provided/
+projets/systeme-endomembranaire-v1/blender/components/er-provided-01/
+projets/systeme-endomembranaire-v1/blender/components/er-provided-02/
+assets/cell_components/er-provided-2d-0.1.1.blend
+assets/cell_components/er-provided-3d-0.1.1.blend
+assets/cell_components/er-provided-2d-0.1.2.blend
+assets/cell_components/er-provided-3d-0.1.2.blend
+assets/cell_components/er-source-reference-0.1.0.blend
+projets/systeme-endomembranaire-v1/blender/components/er-provided-03/
 *.blend1
 *.blend2
 *.blend@

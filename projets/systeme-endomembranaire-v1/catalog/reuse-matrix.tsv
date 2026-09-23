@@ -1,0 +1,7 @@
+asset_id	module-02	module-03	mode	comment
+GN_MEMBRANE_CUTAWAY	used	used	COURS/ED_QUESTION/ED_CORRECTION	Coupe orthographique maîtresse
+GN_VESICLE_BUD_FUSE	used	used	COURS/ED_QUESTION/ED_CORRECTION	États séparés : donneuse, bourgeonnement, vésicule, fusion
+GN_PROTEIN_TM	used	used	COURS/ED_QUESTION/ED_CORRECTION	Marqueurs topologiques activables
+MODEL_CARGO_SOLUBLE	used	used	COURS/ED_QUESTION/ED_CORRECTION	Reste dans la lumière
+MODEL_TRAFFIC_COMPONENTS_GENERIC	unused	used	COURS/ED_QUESTION/ED_CORRECTION	Manteau, adaptateur, Rab, effecteur et SNARE
+ILLUS_TRAFFIC_ARROWS	used	used	COURS/ED_QUESTION/ED_CORRECTION	Flèches séparées de la géométrie

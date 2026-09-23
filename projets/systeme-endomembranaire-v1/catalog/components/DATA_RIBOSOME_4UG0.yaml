@@ -1,0 +1,27 @@
+asset_id: DATA_RIBOSOME_4UG0
+version: 0.2.0
+category: DATA
+review_status: VALIDATED
+validation_basis: User approved storage of the smooth and molecular pairs.
+master_assets:
+  frontal_projection: ../../../assets/cell_components/ribosome-molecular-2d-0.2.0.blend
+  volume_3d: ../../../assets/cell_components/ribosome-molecular-3d-0.2.0.blend
+generator: scripts/refine_ribosome.py
+pedagogical_role: Inspect the experimental human ribosome structure separately from its simplified teaching envelope.
+source_manifest: MODEL_RIBOSOME_GENERIC.yaml
+source_url: https://www.rcsb.org/structure/4UG0
+views:
+  volume_3d: blender/components/ribosome-02/ribosome-molecular-3d-0.2.0.blend
+  frontal_projection: blender/components/ribosome-02/ribosome-molecular-2d-0.2.0.blend
+representation:
+  - Molecular Nodes StyleSpheres, Point geometry, van der Waals radius scale 1.0.
+  - Atomic coordinates receive a common rigid transform only.
+  - No surface remeshing or coordinate smoothing is applied.
+  - Purple identifies 60S. Ochre identifies 40S.
+limitations:
+  - The image is a representation of an experimental atomic model, not a photograph.
+  - The frontal view is a projection, not a section or a flat teaching silhouette.
+  - The source resolution is 3.6 angstrom. Missing residues are not reconstructed.
+  - tRNA and ions are omitted as documented in the source manifest.
+  - RNA and proteins within each subunit share one color.
+human_scientific_review: User acceptance recorded. No independent scientific review performed.

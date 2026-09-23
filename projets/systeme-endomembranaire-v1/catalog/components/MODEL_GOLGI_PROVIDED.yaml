@@ -1,0 +1,38 @@
+asset_id: MODEL_GOLGI_PROVIDED
+version: 0.1.0
+category: MODEL
+review_status: REVIEW_READY
+audience: First-year health-science students
+pedagogical_role: Show curved Golgi cisternae and associated vesicular profiles using the user-selected model.
+source:
+  archive: golgi-apparatuscomplex.zip supplied by user
+  nested_file: source/AP biology assignment.zip
+  mesh_file: sources/golgi-provided/source/AP biology assignment.dae
+  format: COLLADA 1.4.1
+  author_field: Blender User
+  authoring_tool: Blender 3.3.1
+  created: '2022-12-02T07:28:05'
+  sha256: b8a88f160aea00cdb998747e3d77d668ca9d928d582c36b09eb44e907b5f3251
+  license: Not supplied. Keep the source and derivative Blender files local until rights are confirmed.
+source_reference: blender/components/golgi-provided-01/golgi-source-reference.blend
+generator:
+  - scripts/import_golgi_provided.py
+  - scripts/style_golgi_provided.py
+  - scripts/refine_golgi_provided_2d.py
+views:
+  volume_3d: blender/components/golgi-provided-01/golgi-provided-3d-0.1.0.blend
+  textbook_projection_2d: blender/components/golgi-provided-01/golgi-provided-2d-0.1.0.blend
+preview_directory: renders/components/golgi-provided-01
+geometry:
+  - The 3D variant retains source vertices, polygons and object transforms.
+  - Materials, camera, lighting and smooth shading are display choices.
+  - The 2D variant is a flat orthographic projection of the source geometry.
+  - The 2D camera roll gives a conventional horizontal textbook layout.
+  - The source uses meter units in COLLADA metadata. These MUST NOT be interpreted as biological dimensions.
+limitations:
+  - This is a third-party schematic model, not experimental structural data.
+  - Source cut openings MUST NOT be interpreted as open biological cisternae.
+  - Cis/trans polarity is not assigned because the source does not identify it.
+  - Vesicular shapes do not identify a coat, cargo or transport direction.
+  - The 2D image is a projection, not a literal section or a measured micrograph.
+human_scientific_review: Pending review of the adapted model and its display cuts.

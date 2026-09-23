@@ -1,0 +1,39 @@
+asset_id: MODEL_RAB_EFFECTOR_GENERIC
+version: 0.1.0
+category: MODEL
+review_status: VALIDATED
+validation_basis: User accepted both views with "j valide" on 2026-09-20.
+master_assets:
+  frontal_2d: ../../../assets/cell_components/rab-tether-2d-0.1.0.blend
+  volume_3d: ../../../assets/cell_components/rab-tether-3d-0.1.0.blend
+audience: First-year health-science students
+pedagogical_role: Show tethering between separate membranes before fusion.
+generator: scripts/build_rab_tether_textbook.py
+views:
+  frontal_2d: blender/components/rab-tether-textbook-02/rab-tether-2d-0.1.0.blend
+  volume_3d: blender/components/rab-tether-textbook-02/rab-tether-3d-0.1.0.blend
+preview_directory: renders/components/rab-tether-textbook-02
+representation:
+  rab: Ochre globular symbol on the cytosolic face of the vesicle
+  lipid_anchor: Green branches inserted into the cytosolic leaflet only
+  effector: Blue tether associated with the target membrane
+  cargo: Blue symbol enclosed in the vesicle lumen
+  membranes: Teal bilayers, separate and not fused
+  text: none
+reuse:
+  - Existing approach scenes, including vesicle, target membrane and cargo
+simplifications:
+  - No specific Rab isoform or effector structure is asserted.
+  - The Rab symbol represents the active state. Nucleotide chemistry is omitted.
+  - The effector attachment is a generic membrane association, not a transmembrane helix.
+  - Dimensions, stoichiometry and membrane spacing are not measured data.
+  - The 3D front cutaway is a display convention, not an opening.
+  - This static model does not show SNARE assembly, fusion or GTP hydrolysis.
+sources:
+  - url: https://www.ncbi.nlm.nih.gov/books/NBK26859/
+    role: Rab effectors and tethering before fusion
+    accessed: 2026-09-20
+  - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5902221/
+    role: Rab prenylation and active-state effector binding
+    accessed: 2026-09-20
+human_scientific_review: User validation recorded; no separate expert review is documented.

@@ -1,0 +1,40 @@
+asset_id: MODEL_SNARE_PAIR_SCHEMATIC
+version: 0.1.0
+category: MODEL
+review_status: VALIDATED
+validation_basis: User accepted both schematic views on 2026-09-21.
+master_assets:
+  frontal_2d: ../../../assets/cell_components/snare-schematic-2d-0.1.0.blend
+  volume_3d: ../../../assets/cell_components/snare-schematic-3d-0.1.0.blend
+audience: First-year health-science students
+pedagogical_role: Identify the vesicle partner and the target group before and after pairing.
+generator: scripts/build_snare_schematic.py
+views:
+  frontal_2d: blender/components/snare-schematic-01/snare-schematic-2d-0.1.0.blend
+  volume_3d: blender/components/snare-schematic-01/snare-schematic-3d-0.1.0.blend
+preview_directory: renders/components/snare-schematic-01
+exports: White and transparent PNG, 2600 by 1100 pixels
+panels:
+  left: Separate SNARE partners
+  right: Paired SNARE partners; membranes remain separate
+color_code:
+  blue: Vesicle SNARE partner
+  coral: Target SNARE group, not one named protein
+  green: Representative hydrophobic membrane-spanning anchors
+  teal: Membranes
+reuse:
+  - Membranes from the validated Rab-effector master scenes
+  - Existing textbook materials and membrane cutaway helpers
+companion: MODEL_SNARE_PAIR_GENERIC remains available and unchanged.
+simplifications:
+  - The two colored symbols encode roles, not protein count or helix count.
+  - The coral symbol groups the target partners. It does not replace SNAP-25 with a transmembrane protein.
+  - A representative membrane-spanning anchor is shown on each side. Not all target partners have this anchor type.
+  - Ribbon and atomic structure details are omitted. These are role symbols, not reconstructed proteins.
+  - Dimensions and spacing are schematic. The two static panels do not constitute a simulated trajectory.
+  - Membranes remain separate in both panels; no fusion pore is shown.
+  - Local 3D cutaways expose the anchors and are not biological pores.
+sources:
+  - sources/SEM2026-27.pdf, pages 9-10, reviewed for the structural companion
+  - https://pdb101.rcsb.org/motm/167
+human_scientific_review: User validation recorded; no separate expert review is documented.

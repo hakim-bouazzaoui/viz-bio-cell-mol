@@ -1,0 +1,21 @@
+asset_id: MODEL_PROTEIN_TM_GENERIC
+version: 0.1.0
+category: MODEL
+audience: PASS/LAS and first-year health-science students
+pedagogical_role: Track the orientation of a generic single-pass membrane protein.
+source_blend: blender/components/tm-protein-01/model_protein_tm_generic-0.1.0.blend
+generator: scripts/build_tm_protein.py
+reusable_collection: COLL_PROTEIN_TM_GENERIC
+orientation:
+  positive_z: cytosolic domain
+  negative_z: luminal domain
+simplifications:
+  - Domain shapes are symbolic and do not represent a named protein.
+  - The transmembrane segment is a smooth stem, not atomic data.
+  - The two domain shapes help track orientation; they do not encode activity.
+  - The context membrane uses a local copy with lipid centers removed near the protein.
+dependencies:
+  - GN_PHOSPHOLIPID_BILAYER_BIOLOGICAL 0.1.0 for the context view
+review_status: DEPRECATED
+human_scientific_review: rejected
+review_note: User rejected the dumbbell shape and the membrane view that obscured the protein. Do not reuse this draft.

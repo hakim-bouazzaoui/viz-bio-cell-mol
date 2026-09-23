@@ -43,5 +43,8 @@ visual_risks:
   - Une forte densité peut masquer les queues et l'organisation des deux feuillets.
   - Une surface plane ne représente pas toutes les courbures membranaires.
 review_status: REVIEW_READY
+published_review_assets:
+  geometry_nodes: ../../../assets/review_ready/gn-phospholipid-bilayer-0.1.0.blend
+  preview_2d: ../../../assets/previews/2d/review_ready/GN_PHOSPHOLIPID_BILAYER-white.png
 review_date: ""
 human_scientific_review: pending

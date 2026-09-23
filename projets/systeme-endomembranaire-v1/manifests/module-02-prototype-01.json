@@ -1,0 +1,47 @@
+{
+  "scene_id": "SEM_M02_TOPOLOGY_DRAFT",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "date": "2026-09-20",
+  "audience": "PASS/LAS",
+  "objective": "Suivre les deux domaines d'une protéine transmembranaire pendant la sécrétion.",
+  "representation": "Schéma 2D dans une scène Blender orthographique",
+  "software": {"blender": "5.2.1 LTS", "render_engine": "EEVEE", "simulation": false},
+  "scientific_sources": [
+    {"id": "SEM_V1_BRIEF", "path": "systeme-endomembranaire-v1.md", "role": "Objectifs, conventions et contraintes du projet"},
+    {"id": "COOPER_2000_ER", "url": "https://www.ncbi.nlm.nih.gov/books/NBK9889/", "citation": "Cooper GM. The Cell: A Molecular Approach. 2nd edition. The Endoplasmic Reticulum. 2000.", "role": "Orientation des protéines et équivalence topologique", "access_date": "2026-09-20"}
+  ],
+  "classification": {
+    "DATA": [],
+    "MODEL": ["membrane", "vésicule", "protéine transmembranaire", "cargo soluble", "lumière"],
+    "ILLUSTRATION": ["triangle et cercle", "flèches entre états", "labels", "révélation progressive"]
+  },
+  "assets_implemented": ["GN_MEMBRANE_CUTAWAY", "GN_VESICLE_SECTION", "GN_PROTEIN_TM"],
+  "assets_not_yet_implemented": ["GN_VESICLE_BUD_FUSE", "MODEL_TRAFFIC_COMPONENTS_GENERIC"],
+  "simplifications": [
+    "Le donneur est générique, compatible avec une vésicule de sécrétion issue du réseau trans-golgien.",
+    "Les deux contours délimitent une seule bicouche, pas deux membranes.",
+    "Les formes des domaines protéiques sont symboliques, sans données structurales.",
+    "Les trois états ne montrent pas les intermédiaires de scission et de fusion.",
+    "Tailles, distances, temps et nombre de cargos ne sont pas quantitatifs.",
+    "Les couleurs plates sont indépendantes de l'éclairage ; elles ne représentent pas une émission lumineuse."
+  ],
+  "animation": {"duration_seconds": 24, "fps": 30, "kind": "Animatique à révélation progressive", "continuous_budding_and_fusion": false},
+  "variants": ["COURS", "ED_QUESTION", "ED_CORRECTION", "NO_LABELS"],
+  "outputs": {
+    "blend": "blender/scenes/module-02-prototype-01.blend",
+    "directory": "renders/module-02/prototype-01/",
+    "png_resolution": [3840, 2160],
+    "video_resolution": [1920, 1080],
+    "video": "module-02-animatique.mp4",
+    "svg": "Objets vectoriels et texte éditables ; aucune image encapsulée",
+    "transparent_variant": "sans-labels-transparent.png"
+  },
+  "review": {
+    "scientific_human": false,
+    "pedagogical_human": false,
+    "visual_human": false,
+    "automated_geometry_checks": "Voir build-report.json dans le dossier de rendu",
+    "powerpoint_integration": "À vérifier dans le support final"
+  }
+}

@@ -1,0 +1,54 @@
+asset_id: MODEL_ER_LOBES_TEXTBOOK
+version: 0.2.0
+category: MODEL
+review_status: DEPRECATED
+rejection_basis: User explicitly rejected this geometry on 2026-09-21. Do not reuse. Use the provided ER model instead.
+audience: First-year health-science students
+pedagogical_role: Show curved cisternal sacs and tubular links in one connected ER network.
+generator: scripts/build_er_fan.py
+views:
+  top_2d: blender/components/er-fan-01/er-fan-2d-0.2.0.blend
+  volume_3d: blender/components/er-fan-01/er-fan-3d-0.2.0.blend
+preview_directory: renders/components/er-fan-01
+exports: White and transparent PNG, 1800 by 1350 pixels
+previous_draft: blender/components/er-lobes-tutorial-02
+discarded_density_trial: er-fan-02 merged adjacent walls and reduced cutaway clarity. Retained only as an archive.
+reusable_parts:
+  - Seven hidden source lobes with rounded tips and varied proportions
+  - Hidden closed network
+  - Visible teaching cutaway
+method:
+  reference: https://www.youtube.com/watch?v=8Ta2ViBTNOY
+  author: CG Figures
+  review_date: 2026-09-21
+  review_scope: Full automatic transcript read; modeling frames inspected at 4:03, 8:06, 12:09 and 14:11.
+  adopted: Reusable deep lobe, thickness, smoothing, varied copies and shared bend.
+  adaptation: Curve envelopes and voxel union replace vertex metaballs. Deterministic smoothing and bending replace manual sculpting and lattice deformation.
+  excluded: Decorative wave animation, oscillating drivers and the tutorial color scheme.
+revision:
+  request: Improve geometry using the user screenshot and existing 3D models.
+  arrangement: Seven varied cisternal lobes arranged in three curved, staggered rows.
+  screenshot: sources/er-user-reference-2026-09-21.png
+  geometric_method: Elliptical sections along spline paths, rounded end caps, polar bending and voxel union.
+  external_preview: https://sketchfab.com/3d-models/endoplasmic-reticulum-15ea78c8537b476e8a4660859b7f5ebf
+  external_preview_author: Cem Gurbuz
+  external_preview_review: Public model preview inspected. Curved grouping around the nucleus informed spacing. No mesh downloaded or imported.
+  external_preview_license: CC BY 4.0, as stated on the model page. No licensed geometry is included in this asset.
+  turbosquid: Product 2265628 identified. Access blocked by an anti-bot check; geometry and license not inspected.
+sources:
+  - sources/SEM2026-27.pdf, pages 14-18
+  - https://www.ncbi.nlm.nih.gov/books/NBK26841/
+  - https://pubmed.ncbi.nlm.nih.gov/30442642/
+simplifications:
+  - This is a morphology model, not measured geometry or a simulation.
+  - A sloped display cut opens the front sacs. Rear sacs retain closed roofs. Cut edges are not biological openings.
+  - Membrane thickness and all dimensions are schematic.
+  - Ribosomes and the nuclear envelope are omitted at this stage.
+  - Missing ribosome symbols do not classify the whole model as smooth ER.
+  - The 2D image is a top projection of the same geometry.
+checks:
+  - Closed envelope and cutaway each have one connected mesh component.
+  - Mesh connectivity is not a complete scientific or lumen-topology validation.
+  - No text objects or animation are present.
+human_scientific_review: Pending. The user MUST review morphology and teaching clarity before promotion.
+publication: Local files only. No GitHub publication for this draft.

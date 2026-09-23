@@ -10,6 +10,16 @@ Un asset n'est pas validé uniquement parce qu'il est techniquement propre ou vi
 
 ```text
 assets/
+├── COMPOSANTS.md
+├── README.md
+├── LOCAL_ONLY.md
+├── cell_components/
+├── geometry_nodes/
+├── review_ready/
+├── previews/
+│   └── 2d/
+│       ├── validated/
+│       └── review_ready/
 ├── blender/
 │   ├── templates/
 │   └── scenes/
@@ -18,6 +28,8 @@ assets/
 ├── cell_components/
 └── molecular_components/
 ```
+
+`COMPOSANTS.md` est l'index canonique pour les humains. `projets/systeme-endomembranaire-v1/catalog/PUBLICATION.yaml` est le registre machine. Un fichier `.blend` publié DOIT être lié depuis les deux fichiers.
 
 ## 2. Types d'assets prioritaires
 
@@ -178,6 +190,18 @@ Utiliser un versionnement simple :
 - major : changement de sens, convention ou structure nécessitant une revue.
 
 Un changement d'apparence qui modifie l'interprétation scientifique n'est pas une simple correction cosmétique.
+
+## 5.1 Cycle de vie
+
+```text
+DRAFT → REVIEW_READY → VALIDATED → DEPRECATED
+```
+
+- Un brouillon reste dans le projet qui l'a produit.
+- Un composant `VALIDATED` doit être copié dans `assets/`, commité et indexé dans `assets/COMPOSANTS.md`.
+- Une animation doit lier ou ajouter ce composant validé. Elle ne doit pas maintenir une copie divergente sans nouvelle version.
+- Le fichier `.blend`, le script générateur et la fiche de métadonnées forment ensemble la source du composant.
+- Un composant validé ne doit pas contenir de texte pédagogique.
 
 ## 6. Templates de scène
 

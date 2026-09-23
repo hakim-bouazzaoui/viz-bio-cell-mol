@@ -1,0 +1,61 @@
+asset_id: MODEL_SNARE_PAIR_GENERIC
+version: 0.1.0
+category: MODEL
+contains_data: PDB 1SFC chains A, B, C and D
+review_status: REVIEW_READY
+published_review_assets:
+  frontal_2d: ../../../assets/review_ready/snare-generic-2d-0.1.0.blend
+  volume_3d: ../../../assets/review_ready/snare-generic-3d-0.1.0.blend
+  preview_2d: ../../../assets/previews/2d/review_ready/MODEL_SNARE_PAIR_GENERIC-white.png
+audience: First-year health-science students
+pedagogical_role: Show SNARE pairing between separate vesicle and target membranes.
+scope: Neuronal example used to explain the pairing principle, not a universal SNARE composition.
+generator: scripts/build_snare_textbook.py
+views:
+  frontal_2d: blender/components/snare-textbook-03/snare-2d-0.1.0.blend
+  volume_3d: blender/components/snare-textbook-03/snare-3d-0.1.0.blend
+preview_directory: renders/components/snare-textbook-03
+exports: White and transparent PNG, 1800 by 1100 pixels
+representation:
+  v_snare: Blue synaptobrevin fragment, chain A
+  t_snare_syntaxin: Coral syntaxin fragment, chain B
+  t_snare_snap25: Two rose fragments from one SNAP-25 protein, chains C and D
+  transmembrane_domains: Two green model helices, one in each membrane
+  snap25_anchor: Green lipid branches in the target cytosolic leaflet, not a transmembrane helix
+  membranes: Teal, separate and not fused
+  text: none
+data:
+  id: 1SFC
+  method: X-ray diffraction
+  resolution_angstrom: 2.4
+  entry_version: '1.4'
+  source_url: https://files.rcsb.org/download/1SFC.pdb
+  entry_url: https://www.rcsb.org/structure/1SFC
+  accessed: 2026-09-21
+  citation: Sutton et al., Nature 395, 347-353 (1998), doi:10.1038/26412
+  local_cache: ../../../data/reference/pdb/1SFC.pdb
+  retrieval_command_from_repo_root: curl -L --fail https://files.rcsb.org/download/1SFC.pdb -o data/reference/pdb/1SFC.pdb
+  sha256: e85e8ca8bfd30415355c63a9707fef7ae0a7a8c7cc85d95abbd6a08a65e653f2
+  selection: Protein atoms from chains A-D; other crystal copies and heteroatoms omitted
+  geometry: Molecular Nodes cartoon; one rigid transform and one uniform scale for all four chains
+  rendering_dependency: Molecular Nodes is required to rebuild the source. Keep the local MNSession sidecars for editing.
+reuse:
+  - Validated Rab-effector 2D and 3D master scenes provide the membranes.
+  - Rab, its effector and the cargo are hidden in this copy, not removed from their masters.
+simplifications:
+  - The complete scene is not an experimentally measured trans-SNARE intermediate.
+  - The crystal core does not determine membrane separation, orientation or fusion timing.
+  - Membranes, C-terminal connectors, transmembrane spans and the SNAP-25 loop are schematic models.
+  - The relative size of membranes and proteins is not to scale.
+  - The camera crops the upper vesicle to focus on the contact interface.
+  - Local 3D cutaways expose the hydrophobic spans; they are not pores.
+  - Syntaxin regulatory domains and other fusion machinery are omitted.
+  - Four helices do not mean four proteins in this example; SNAP-25 contributes two helices.
+sources:
+  - sources/SEM2026-27.pdf, pages 9-10
+  - https://pdb101.rcsb.org/motm/167
+human_scientific_review: pending
+review_focus:
+  - Clarity of the four-helix bundle and its two membrane-spanning anchors
+  - Distinction between the two SNAP-25 helices and its modeled connecting loop
+  - Suitability of this neuronal example for the general course module

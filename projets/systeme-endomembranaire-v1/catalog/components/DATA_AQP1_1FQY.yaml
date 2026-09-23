@@ -1,0 +1,42 @@
+asset_id: DATA_AQP1_1FQY
+version: 0.1.0
+category: DATA
+audience: PASS/LAS and first-year health-science students
+pedagogical_role: Show membrane-spanning helices and connecting loops in a real multipass protein.
+source_blend: blender/components/aqp1-teaching-02/data_aqp1_1fqy-0.1.0.blend
+generator: scripts/build_aqp1_teaching.py
+method: Blender MCP and Molecular Nodes StyleCartoon
+structure:
+  pdb_id: 1FQY
+  chain: A
+  atoms: 1661
+  method: Electron crystallography
+  resolution_angstrom: 3.8
+  source_url: https://www.rcsb.org/structure/1FQY
+  orientation_url: https://opm-assets.storage.googleapis.com/pdb/1fqy.pdb
+  access_date: '2026-09-20'
+  sha256: 44ae49ee967718bddd1582a15e5e80ce34f9b3052cc2152628be72cc97b975d6
+  citation: 'Murata et al., Nature 407, 599–605 (2000). DOI: 10.1038/35036519'
+  reuse: Public PDB coordinates; cite the entry and primary paper.
+  opm_core_half_thickness_angstrom: 14.2
+  angstrom_to_blender_units: 0.05
+representations:
+  protein: DATA, experimental coordinates shown as cartoon ribbons
+  membrane: MODEL, narrow bilayer section
+  clearance: ILLUSTRATION, space around the protein for visibility
+simplifications:
+  - A single subunit is shown; native AQP1 is a tetramer.
+  - Unresolved residues are omitted, not reconstructed.
+  - This is a multipass example, not a replacement for a single-pass topology model.
+  - No water transport or pore mechanism is demonstrated in this view.
+  - Lipids are not atomistic and their density is illustrative.
+technical_notes:
+  - Biotite CCD is missing in the installed extension.
+  - Import uses Biotite without bonds and Molecular Nodes standard annotations.
+  - Secondary structure is read from the PDB HELIX records.
+  - No missing external Blender files were reported by MCP.
+review_status: REVIEW_READY
+published_review_assets:
+  structure_3d: ../../../assets/review_ready/data-aqp1-1fqy-0.1.0.blend
+  preview_2d: ../../../assets/previews/2d/review_ready/DATA_AQP1_1FQY-white.png
+human_scientific_review: pending

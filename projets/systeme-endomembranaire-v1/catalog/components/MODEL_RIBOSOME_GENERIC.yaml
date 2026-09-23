@@ -1,0 +1,48 @@
+asset_id: MODEL_RIBOSOME_GENERIC
+version: 0.2.0
+category: MODEL derived from DATA
+review_status: VALIDATED
+validation_basis: User approved storage of the smooth and molecular pairs.
+master_assets:
+  flat_2d: ../../../assets/cell_components/ribosome-smooth-2d-0.2.0.blend
+  volume_3d: ../../../assets/cell_components/ribosome-smooth-3d-0.2.0.blend
+previous_version: 0.1.0 rejected by the user as coarse. Retained in ribosome-01 for traceability.
+audience: First-year health-science students
+pedagogical_role: Distinguish the large 60S and small 40S subunits of a human cytosolic ribosome.
+generator: scripts/refine_ribosome.py
+finishing_script: scripts/finish_ribosome_smooth.py
+views:
+  flat_2d: blender/components/ribosome-02/ribosome-smooth-2d-0.2.0.blend
+  volume_3d: blender/components/ribosome-02/ribosome-smooth-3d-0.2.0.blend
+preview_directory: renders/components/ribosome-02
+source:
+  id: PDB 4UG0
+  url: https://www.rcsb.org/structure/4UG0
+  download: https://files.rcsb.org/download/4UG0.cif
+  local_cache: ../../../data/reference/pdb/4UG0.cif
+  accessed: '2026-09-21'
+  method: Cryo-electron microscopy
+  resolution_angstrom: 3.6
+  sha256: 925500158be2e6a66b600032d6885c728b57b7b433fcf437517e2c281d2e4123
+  citation: Khatter et al. Structure of the human 80S ribosome. Nature 520, 640–645 (2015). doi:10.1038/nature14427
+selection:
+  large_subunit: mmCIF label_entity_id 1 through 46; 28S, 5S, 5.8S rRNA and large-subunit proteins.
+  small_subunit: mmCIF label_entity_id 47 and 49 through 81; 18S rRNA, small-subunit proteins and RACK1.
+  omitted: Entity 48 (tRNA), entities 82 and 83 (ions).
+color_code:
+  purple: 60S
+  ochre: 40S
+constraints:
+  - Subunit centers MUST retain their assembly arrangement. Strong smoothing changes local interfaces.
+  - Both views MUST use the same subunit assignment and color code.
+  - Production images MUST NOT contain text.
+simplifications:
+  - Molecular Nodes generates the initial surface from selected atoms.
+  - Strong voxel remeshing and smoothing remove protrusions and pockets for teaching.
+  - Approximate extents are restored after smoothing shrinkage. Local interfaces are not exact.
+  - The surface is not a measured solvent-accessible surface.
+  - One color groups RNA and proteins within each subunit.
+  - The 2D view is a flat orthographic projection, not a section.
+  - This is not a translation mechanism or a membrane-docking scene.
+  - Missing residues in the experimental model are not reconstructed.
+human_scientific_review: User acceptance recorded. No independent scientific review performed.

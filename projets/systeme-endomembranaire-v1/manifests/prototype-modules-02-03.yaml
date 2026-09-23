@@ -1,0 +1,94 @@
+title: "Prototype : équivalence topologique et cycle vésiculaire"
+scene_id: SEM_V1_PROTO_02_03
+date: 2026-09-20
+status: DRAFT
+
+learning:
+  audience: "PASS/LAS et premier cycle en sciences de la santé"
+  objective: "Suivre l'orientation membranaire et ordonner un cycle générique de trafic vésiculaire."
+  prerequisites:
+    - "Bicouche lipidique"
+    - "Cytosol et lumière d'un compartiment"
+  take_home_message: "La topologie est conservée pendant le trafic ; le cycle vésiculaire déplace simultanément cargo, protéines et membrane."
+  main_message_per_shot: true
+
+scientific_sources:
+  - source_id: SEM2026-27
+    type: "Support de cours"
+    path: "sources/SEM2026-27.pdf"
+    role: "Vocabulaire et priorités pédagogiques"
+  - source_id: SEM_V1_BRIEF
+    type: "Brief interne"
+    path: "systeme-endomembranaire-v1.md"
+    role: "Storyboard et règles scientifiques du projet"
+
+representations:
+  - element: "Compartiments, membranes, vésicule, protéines et cargo"
+    category: MODEL
+  - element: "Flèches, transitions, changement de label et sélection ED"
+    category: ILLUSTRATION
+
+visual_design:
+  representation_choice: ORTHOGRAPHIC_3D
+  why_3d_if_used: "La coupe 2.5D rend visible la continuité topologique des membranes."
+  camera_motion_required: false
+  camera_motion_purpose: ""
+  depth_of_field_required: false
+  depth_of_field_purpose: ""
+  glow_bloom_particles_required: false
+  effect_purpose: ""
+  color_semantics:
+    transport_anterograde: "vert, flèche pleine"
+    recycling: "bleu ou orange, flèche en tirets"
+    cytosolic_domain: "triangle plein"
+    luminal_or_extracellular_domain: "cercle vide"
+  known_visual_risks:
+    - "Échelles et temps non respectés"
+    - "Mouvement illustratif pouvant être interprété comme une simulation"
+    - "Inversion topologique accidentelle pendant une transition"
+  removal_test_completed: true
+  notes: "Pas de profondeur de champ, glow, bloom, particules, orbite de caméra ni mouvement aléatoire."
+
+simulation:
+  used: false
+  notes: "Aucune dynamique ne provient de MCell ou d'une autre simulation."
+
+assets_used:
+  - GN_MEMBRANE_CUTAWAY
+  - GN_VESICLE_BUD_FUSE
+  - GN_PROTEIN_TM
+  - MODEL_CARGO_SOLUBLE
+  - MODEL_TRAFFIC_COMPONENTS_GENERIC
+  - ILLUS_TRAFFIC_ARROWS
+
+simplifications:
+  - "Cycle générique sans attribuer un mécanisme à un manteau ou une Rab précise."
+  - "Coupe orthographique et nombre de cargos pédagogiques."
+  - "Trajectoires et durée illustratives."
+
+exports:
+  - format: PNG
+    path: "renders/cours/"
+    resolution: "3840x2160"
+    transparent: false
+    target_context: "Diapositive 16:9"
+  - format: PNG
+    path: "renders/cours/"
+    resolution: "3840x2160"
+    transparent: true
+    target_context: "Intégration PowerPoint"
+  - format: MP4
+    path: "renders/cours/"
+    resolution: "1920x1080"
+    transparent: false
+    target_context: "Micro-animation de 20 à 30 secondes"
+
+review:
+  scientific: false
+  pedagogical: false
+  visual: false
+  visual_overload_audit: true
+  data_model_illustration_checked: true
+  reviewer: ""
+  date: ""
+  notes: "Validation humaine requise avant le statut VALIDATED."

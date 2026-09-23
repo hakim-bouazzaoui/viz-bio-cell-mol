@@ -1,0 +1,48 @@
+asset_id: MODEL_ER_PROVIDED
+version: 0.1.2
+category: MODEL
+review_status: VALIDATED
+validation_basis: User accepted the corrected versions and requested registration before the next component.
+previous_validation: User accepted version 0.1.1, then requested scientific verification and correction on 2026-09-21.
+master_assets:
+  top_2d: ../../../assets/cell_components/er-provided-2d-0.1.2.blend
+  volume_3d: ../../../assets/cell_components/er-provided-3d-0.1.2.blend
+audience: First-year health-science students
+pedagogical_role: Distinguish ribosome-bearing cisternae from the tubular ER region.
+source:
+  archive: User supplied endoplasmic-reticulum.zip on 2026-09-21.
+  extracted_file: sources/er-provided/source/ER.glb
+  author: Unverified. The archive contains no license or attribution file.
+  license: Unverified. Keep local until reuse and redistribution rights are confirmed.
+  geometry: Original topology and object transforms retained.
+generator: scripts/import_er_provided.py
+correction_script: scripts/restore_er_ribosomes.py
+original_import: blender/components/er-provided-01/er-original-import.blend
+views:
+  top_2d: blender/components/er-provided-03/er-provided-2d-0.1.2.blend
+  volume_3d: blender/components/er-provided-03/er-provided-3d-0.1.2.blend
+preview_directory: renders/components/er-provided-03
+conventional_section: MODEL_ER_CONVENTIONAL_SECTION
+local_correction:
+  scope: Restore the original 106 ribosomes, including the 25 removed in version 0.1.1. Keep membranes unchanged.
+  superseded_version: Version 0.1.1 is DEPRECATED. Its ribosome-free inner cisterna was based on a mistaken interpretation of transitional ER.
+  scientific_scope: Nucleus proximity does not define an ER exit site. Transitional ER exit sites lack ribosomes and export toward cis-Golgi. No Golgi membrane bears bound ribosomes.
+  sources:
+    - https://www.ncbi.nlm.nih.gov/books/NBK26841/
+    - https://www.ncbi.nlm.nih.gov/books/NBK9838/
+    - https://www.ncbi.nlm.nih.gov/books/NBK26932/
+changes:
+  - Replace source materials with the project teal palette and dark blue ribosomes.
+  - Add orthographic cameras and diffuse studio lighting.
+  - Preserve the three source mesh objects as separate reusable assets.
+  - Do not reconstruct, remesh, simplify or cut the membrane geometry.
+classification:
+  geometry: Third-party illustrative MODEL, not measured DATA.
+  rendering: Static presentation. No simulated motion.
+limitations:
+  - Source openings and membrane connections require human scientific review.
+  - No nuclear envelope or nucleus is added.
+  - Scale and dimensions are schematic.
+  - The 2D export is a top projection, not a separate section drawing.
+human_scientific_review: User accepted the revised views. No independent expert review is documented.
+publication: Local only. GitHub upload remains blocked pending license confirmation.

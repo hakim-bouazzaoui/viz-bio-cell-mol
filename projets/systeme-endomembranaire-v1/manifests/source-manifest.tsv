@@ -1,0 +1,14 @@
+source_id	type	location	role	access_date	status	usage_limit
+ER_USER_GLB	user_3d_asset	sources/er-provided/source/ER.glb	Replacement ER geometry supplied by user	2026-09-21	IMPORTED_AND_RENDERED	No license in archive; local use only pending rights confirmation; source SHA256 5fe0718c3eaab2b56a29b93ae75aeb14a1755ea0277a9178d1652e3873adff12
+SEM2026-27	course_pdf	sources/SEM2026-27.pdf	Primary pedagogical source	2026-09-20	AVAILABLE	Do not publish without rights review
+SEM_V1_BRIEF	project_brief	systeme-endomembranaire-v1.md	Scientific and production requirements	2026-09-20	AVAILABLE	Internal project document
+VISUAL_STYLE	project_rule	docs/VISUAL_COMMUNICATION_STYLE.md	Visual discipline requirements	2026-09-20	AVAILABLE	Internal project document
+SCIENTIFIC_RULES	project_rule	docs/SCIENTIFIC_VISUALIZATION_RULES.md	Scientific representation requirements	2026-09-20	AVAILABLE	Internal project document
+YT_FfXJsvxhRQk	tutorial	https://www.youtube.com/watch?v=FfXJsvxhRQk	Procedural membrane and protein placement method	2026-09-20	TRANSCRIPT_REVIEWED	Technique source only; adapt Blender 2.92 nodes to 5.2
+YT_LEmQoIxtbcQ	tutorial	https://www.youtube.com/watch?v=LEmQoIxtbcQ	Phospholipid bilayer and cell construction example	2026-09-20	METADATA_REVIEWED	No transcript available; technique source only
+YT_1hag-4lX_sA	tutorial	https://www.youtube.com/watch?v=1hag-4lX_sA	Mitochondrion construction example	2026-09-20	METADATA_REVIEWED	No transcript available; morphology requires scientific sources
+YT_8Ta2ViBTNOY	tutorial	https://www.youtube.com/watch?v=8Ta2ViBTNOY	Endoplasmic reticulum modeling example	2026-09-21	TRANSCRIPT_AND_KEYFRAMES_REVIEWED	Full automatic transcript read; frames reviewed at 4:03, 8:06, 12:09 and 14:11; method adapted in build_er_lobes_tutorial.py; morphology requires scientific review
+ER_USER_REFERENCE	user_image	sources/er-user-reference-2026-09-21.png	Curved and grouped cisternal geometry reference	2026-09-21	VISUALLY_REVIEWED	Reference only; no rights to republish assumed
+TS_2265628	third_party_model	https://www.turbosquid.com/3d-models/3d-model-smooth-endoplasmic-reticulum-2265628	User-suggested smooth ER model	2026-09-21	ACCESS_BLOCKED	Anti-bot check; geometry and license not inspected; no asset downloaded
+SKETCHFAB_15ea78c	third_party_model	https://sketchfab.com/3d-models/endoplasmic-reticulum-15ea78c8537b476e8a4660859b7f5ebf	Cem Gurbuz Blender model; curved cisternal grouping	2026-09-21	PUBLIC_PREVIEW_REVIEWED	Page states CC BY 4.0; visual reference only; no mesh imported
+PMID_30442642	research_article	https://pubmed.ncbi.nlm.nih.gov/30442642/	Dynamic nanoscale morphology of the ER surveyed by STED microscopy	2026-09-21	SEARCH_EXCERPT_REVIEWED	Interconnected sheets and tubules; no measured geometry extracted

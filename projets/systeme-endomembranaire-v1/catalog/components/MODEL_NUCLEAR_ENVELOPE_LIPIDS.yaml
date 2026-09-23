@@ -1,0 +1,36 @@
+asset_id: MODEL_NUCLEAR_ENVELOPE_LIPIDS
+version: 0.1.0
+category: MODEL
+review_status: VALIDATED
+validation_basis: User approved both views and requested storage of all four nuclear-envelope variants.
+master_assets:
+  section_2d: ../../../assets/cell_components/nuclear-envelope-lipids-2d-0.1.0.blend
+  cutaway_3d: ../../../assets/cell_components/nuclear-envelope-lipids-3d-0.1.0.blend
+audience: First-year health-science students
+pedagogical_role: Identify two distinct bilayers and their four lipid leaflets, including continuity around a nuclear pore.
+generator: scripts/build_nuclear_lipids.py
+views:
+  section_2d: blender/components/nuclear-envelope-lipids-01/nuclear-lipids-2d-0.1.0.blend
+  cutaway_3d: blender/components/nuclear-envelope-lipids-01/nuclear-lipids-3d-0.1.0.blend
+preview_directory: renders/components/nuclear-envelope-lipids-01
+reuse:
+  - Existing nuclear-envelope mid-surface profile and cameras
+  - Existing purple abstract pore symbol, shifted inward to expose the lipid rim
+  - Existing project lipid-head and tail color family
+biological_constraints:
+  - Each nuclear membrane MUST contain two opposed lipid leaflets.
+  - Hydrophilic heads MUST face aqueous compartments.
+  - Hydrophobic tails MUST face the core of their own bilayer.
+  - The perinuclear space MUST remain distinct from the hydrophobic bilayer cores.
+  - The membrane profile MUST remain continuous around the pore rim.
+simplifications:
+  - Lipid symbols have one head and two tails. They do not encode an exact molecular species or composition.
+  - Lipid spacing and dimensions are schematic and enlarged for teaching.
+  - Cholesterol, lipid diversity and embedded membrane proteins are omitted.
+  - The purple sleeve is an abstract pore-complex symbol, not structural data.
+  - The lamina, FG barrier, ribosomes and ER connection are omitted from this local view.
+  - Front and outer edges are display cuts, not biological free membrane edges.
+sources:
+  - https://www.ncbi.nlm.nih.gov/books/NBK9898/
+  - https://www.ncbi.nlm.nih.gov/books/NBK26932/
+human_scientific_review: User approved the teaching views. No independent scientific review was performed. This is not an atomistic reconstruction.

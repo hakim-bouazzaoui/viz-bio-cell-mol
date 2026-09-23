@@ -1,0 +1,34 @@
+asset_id: MODEL_SINGLE_PASS_2D
+version: 0.1.0
+category: MODEL
+review_status: REVIEW_READY
+published_review_assets:
+  preview_2d: ../../../assets/previews/2d/review_ready/MODEL_SINGLE_PASS_2D-white.png
+source_image: illustrations/single-pass-01/proteine-un-segment-transmembranaire.png
+generation_prompt: illustrations/single-pass-01/prompt.md
+generation_method: Built-in image generation; raster illustration, not an editable vector or Blender scene.
+audience: PASS/LAS and first-year health-science students
+pedagogical_role: Show one continuous polypeptide crossing a lipid bilayer once.
+course_reference:
+  file: sources/SEM2026-27.pdf
+  page: 31
+  scope: Final single-pass topology only; synthesis and cleavage steps are omitted.
+representation:
+  format: 2D textbook illustration
+  text: none
+  membrane: Two subdued phospholipid leaflets in frontal section.
+  transmembrane_segment: One alpha helix spanning the bilayer.
+  extramembrane_regions: Continuous schematic chain on each side.
+  topology_convention: Upper side cytosolic; lower side luminal, as in the course figure.
+simplifications:
+  - Generic topology, not a named molecular structure.
+  - Chain folds and lipid spacing are illustrative.
+  - Relative dimensions and the number of helix turns are schematic.
+  - No insertion mechanism, translocon or signal cleavage is shown.
+acceptance_checks:
+  - Exactly one transmembrane segment.
+  - Chain continuity through the membrane.
+  - Extramembrane regions remain on their respective sides.
+  - No lipids obscure the transmembrane segment.
+  - No text is integrated into the illustration.
+human_scientific_review: pending

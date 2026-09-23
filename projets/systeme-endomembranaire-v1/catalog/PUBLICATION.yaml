@@ -1,0 +1,238 @@
+schema_version: 1
+updated: '2026-09-23'
+repository: https://github.com/hakim-bouazzaoui/viz-bio-cell-mol
+index: assets/COMPOSANTS.md
+rules:
+  validated_blender_roots:
+    - assets/cell_components
+    - assets/geometry_nodes
+  review_ready_blender_root: assets/review_ready
+  preview_root: assets/previews/2d
+  working_directories_are_not_published: true
+  third_party_assets_require_redistribution_rights: true
+
+validated:
+  GN_PHOSPHOLIPID_BILAYER_BIOLOGICAL:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/GN_PHOSPHOLIPID_BILAYER_BIOLOGICAL.yaml
+    blend:
+      - assets/geometry_nodes/gn_phospholipid_bilayer_biological-0.1.0.blend
+    previews_2d:
+      - assets/previews/2d/validated/GN_PHOSPHOLIPID_BILAYER_BIOLOGICAL-white.png
+  GN_LIPID_ENVELOPE:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/GN_LIPID_ENVELOPE.yaml
+    blend:
+      - assets/geometry_nodes/gn_lipid_envelope-0.1.0.blend
+  MODEL_BUD_TEXTBOOK:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_BUD_TEXTBOOK.yaml
+    blend:
+      - assets/cell_components/bud-section-textbook-0.1.0.blend
+    previews_2d:
+      - assets/previews/2d/validated/MODEL_BUD_TEXTBOOK-white.png
+      - assets/previews/2d/validated/MODEL_BUD_TEXTBOOK-transparent.png
+  MODEL_BUD_VOLUME_TEXTBOOK:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_BUD_VOLUME_TEXTBOOK.yaml
+    blend:
+      - assets/cell_components/bud-volume-textbook-0.1.0.blend
+  MODEL_COAT_GENERIC_TEXTBOOK:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_COAT_GENERIC_TEXTBOOK.yaml
+    blend:
+      - assets/cell_components/coat-textbook-0.1.0.blend
+  MODEL_ER_CONVENTIONAL_SECTION:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_ER_CONVENTIONAL_SECTION.yaml
+    blend:
+      - assets/cell_components/er-conventional-section-2d-0.1.0.blend
+    previews_2d:
+      - assets/previews/2d/validated/MODEL_ER_CONVENTIONAL_SECTION-white.png
+      - assets/previews/2d/validated/MODEL_ER_CONVENTIONAL_SECTION-transparent.png
+  MODEL_NUCLEAR_ENVELOPE:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_NUCLEAR_ENVELOPE.yaml
+    blend:
+      - assets/cell_components/nuclear-envelope-simple-2d-0.1.0.blend
+      - assets/cell_components/nuclear-envelope-simple-3d-0.1.0.blend
+    previews_2d:
+      - assets/previews/2d/validated/MODEL_NUCLEAR_ENVELOPE-white.png
+      - assets/previews/2d/validated/MODEL_NUCLEAR_ENVELOPE-transparent.png
+  MODEL_NUCLEAR_ENVELOPE_LIPIDS:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_NUCLEAR_ENVELOPE_LIPIDS.yaml
+    blend:
+      - assets/cell_components/nuclear-envelope-lipids-2d-0.1.0.blend
+      - assets/cell_components/nuclear-envelope-lipids-3d-0.1.0.blend
+    previews_2d:
+      - assets/previews/2d/validated/MODEL_NUCLEAR_ENVELOPE_LIPIDS-white.png
+      - assets/previews/2d/validated/MODEL_NUCLEAR_ENVELOPE_LIPIDS-transparent.png
+  MODEL_POST_FUSION_TEXTBOOK:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_POST_FUSION_TEXTBOOK.yaml
+    blend:
+      - assets/cell_components/post-fusion-2d-0.1.0.blend
+      - assets/cell_components/post-fusion-3d-0.1.0.blend
+    previews_2d:
+      - assets/previews/2d/validated/MODEL_POST_FUSION_TEXTBOOK-white.png
+      - assets/previews/2d/validated/MODEL_POST_FUSION_TEXTBOOK-transparent.png
+  MODEL_POST_SCISSION_2D:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_POST_SCISSION_2D.yaml
+    blend:
+      - assets/cell_components/scission-2d-textbook-0.1.0.blend
+    previews_2d:
+      - assets/previews/2d/validated/MODEL_POST_SCISSION_2D-white.png
+      - assets/previews/2d/validated/MODEL_POST_SCISSION_2D-transparent.png
+  MODEL_POST_SCISSION_TEXTBOOK:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_POST_SCISSION_TEXTBOOK.yaml
+    blend:
+      - assets/cell_components/scission-textbook-0.1.0.blend
+  MODEL_RAB_EFFECTOR_GENERIC:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_RAB_EFFECTOR_GENERIC.yaml
+    blend:
+      - assets/cell_components/rab-tether-2d-0.1.0.blend
+      - assets/cell_components/rab-tether-3d-0.1.0.blend
+    previews_2d:
+      - assets/previews/2d/validated/MODEL_RAB_EFFECTOR_GENERIC-white.png
+      - assets/previews/2d/validated/MODEL_RAB_EFFECTOR_GENERIC-transparent.png
+  MODEL_RIBOSOME_GENERIC:
+    version: 0.2.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_RIBOSOME_GENERIC.yaml
+    blend:
+      - assets/cell_components/ribosome-smooth-2d-0.2.0.blend
+      - assets/cell_components/ribosome-smooth-3d-0.2.0.blend
+    previews_2d:
+      - assets/previews/2d/validated/MODEL_RIBOSOME_GENERIC-white.png
+      - assets/previews/2d/validated/MODEL_RIBOSOME_GENERIC-transparent.png
+  DATA_RIBOSOME_4UG0:
+    version: 0.2.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/DATA_RIBOSOME_4UG0.yaml
+    blend:
+      - assets/cell_components/ribosome-molecular-2d-0.2.0.blend
+      - assets/cell_components/ribosome-molecular-3d-0.2.0.blend
+    previews_2d:
+      - assets/previews/2d/validated/DATA_RIBOSOME_4UG0-white.png
+      - assets/previews/2d/validated/DATA_RIBOSOME_4UG0-transparent.png
+  MODEL_SNARE_PAIR_SCHEMATIC:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_SNARE_PAIR_SCHEMATIC.yaml
+    blend:
+      - assets/cell_components/snare-schematic-2d-0.1.0.blend
+      - assets/cell_components/snare-schematic-3d-0.1.0.blend
+    previews_2d:
+      - assets/previews/2d/validated/MODEL_SNARE_PAIR_SCHEMATIC-white.png
+      - assets/previews/2d/validated/MODEL_SNARE_PAIR_SCHEMATIC-transparent.png
+  MODEL_TRANSLOCON_GENERIC:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_TRANSLOCON_GENERIC.yaml
+    blend:
+      - assets/cell_components/translocon-2d-0.1.0.blend
+      - assets/cell_components/translocon-3d-0.1.0.blend
+    previews_2d:
+      - assets/previews/2d/validated/MODEL_TRANSLOCON_GENERIC-white.png
+      - assets/previews/2d/validated/MODEL_TRANSLOCON_GENERIC-transparent.png
+
+review_ready:
+  DATA_AQP1_1FQY:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/DATA_AQP1_1FQY.yaml
+    blend:
+      - assets/review_ready/data-aqp1-1fqy-0.1.0.blend
+    previews_2d:
+      - assets/previews/2d/review_ready/DATA_AQP1_1FQY-white.png
+  GN_MEMBRANE_SHELL:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/GN_MEMBRANE_SHELL.yaml
+    blend:
+      - assets/review_ready/gn-membrane-shell-0.1.0.blend
+  GN_PHOSPHOLIPID_BILAYER:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/GN_PHOSPHOLIPID_BILAYER.yaml
+    blend:
+      - assets/review_ready/gn-phospholipid-bilayer-0.1.0.blend
+    previews_2d:
+      - assets/previews/2d/review_ready/GN_PHOSPHOLIPID_BILAYER-white.png
+  MODEL_APPROACH_TEXTBOOK:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_APPROACH_TEXTBOOK.yaml
+    blend:
+      - assets/review_ready/approach-2d-0.1.0.blend
+      - assets/review_ready/approach-3d-0.1.0.blend
+    previews_2d:
+      - assets/previews/2d/review_ready/MODEL_APPROACH_TEXTBOOK-white.png
+      - assets/previews/2d/review_ready/MODEL_APPROACH_TEXTBOOK-transparent.png
+  MODEL_CARGO_SOLUBLE_TEXTBOOK:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_CARGO_SOLUBLE_TEXTBOOK.yaml
+    blend:
+      - assets/review_ready/cargo-soluble-3d-0.1.0.blend
+  MODEL_FUSION_PORE_TEXTBOOK:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_FUSION_PORE_TEXTBOOK.yaml
+    blend:
+      - assets/review_ready/fusion-pore-2d-0.1.0.blend
+      - assets/review_ready/fusion-pore-3d-0.1.0.blend
+    previews_2d:
+      - assets/previews/2d/review_ready/MODEL_FUSION_PORE_TEXTBOOK-white.png
+      - assets/previews/2d/review_ready/MODEL_FUSION_PORE_TEXTBOOK-transparent.png
+  MODEL_MULTI_PASS_TEXTBOOK:
+    version: 0.1.1
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_MULTI_PASS_TEXTBOOK.yaml
+    blend:
+      - assets/review_ready/multi-pass-2d-0.1.0.blend
+      - assets/cell_components/multi-pass-3d-0.1.1.blend
+    validated_view: volume_3d
+    previews_2d:
+      - assets/previews/2d/review_ready/MODEL_MULTI_PASS_2D-white.png
+      - assets/previews/2d/review_ready/MODEL_MULTI_PASS_2D-transparent.png
+  MODEL_SINGLE_PASS_TEXTBOOK:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_SINGLE_PASS_TEXTBOOK.yaml
+    blend:
+      - assets/review_ready/single-pass-2d-0.1.0.blend
+      - assets/review_ready/single-pass-3d-0.1.0.blend
+    previews_2d:
+      - assets/previews/2d/review_ready/MODEL_SINGLE_PASS_2D-white.png
+      - assets/previews/2d/review_ready/MODEL_SINGLE_PASS_2D-transparent.png
+  MODEL_SNARE_PAIR_GENERIC:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_SNARE_PAIR_GENERIC.yaml
+    blend:
+      - assets/review_ready/snare-generic-2d-0.1.0.blend
+      - assets/review_ready/snare-generic-3d-0.1.0.blend
+    previews_2d:
+      - assets/previews/2d/review_ready/MODEL_SNARE_PAIR_GENERIC-white.png
+      - assets/previews/2d/review_ready/MODEL_SNARE_PAIR_GENERIC-transparent.png
+  MODEL_VESICLE_TEXTBOOK_3D:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_VESICLE_TEXTBOOK_3D.yaml
+    blend:
+      - assets/review_ready/vesicle-3d-0.1.0.blend
+    previews_2d:
+      - assets/previews/2d/review_ready/MODEL_VESICLE_2D-white.png
+
+local_only:
+  MODEL_ER_PROVIDED:
+    version: 0.1.2
+    review_status: VALIDATED
+    reason: The supplied archive has no redistribution license.
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_ER_PROVIDED.yaml
+    files:
+      - assets/cell_components/er-source-reference-0.1.0.blend
+      - assets/cell_components/er-provided-2d-0.1.1.blend
+      - assets/cell_components/er-provided-3d-0.1.1.blend
+      - assets/cell_components/er-provided-2d-0.1.2.blend
+      - assets/cell_components/er-provided-3d-0.1.2.blend
+  MODEL_GOLGI_PROVIDED:
+    version: 0.1.0
+    review_status: REVIEW_READY
+    reason: The supplied archive has no redistribution license.
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_GOLGI_PROVIDED.yaml
+    files:
+      - projets/systeme-endomembranaire-v1/blender/components/golgi-provided-01/golgi-source-reference.blend
+      - projets/systeme-endomembranaire-v1/blender/components/golgi-provided-01/golgi-provided-2d-0.1.0.blend
+      - projets/systeme-endomembranaire-v1/blender/components/golgi-provided-01/golgi-provided-3d-0.1.0.blend

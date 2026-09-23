@@ -1,0 +1,28 @@
+asset_id: MODEL_VESICLE_2D
+version: 0.1.0
+category: MODEL
+review_status: REVIEW_READY
+published_review_assets:
+  preview_2d: ../../../assets/previews/2d/review_ready/MODEL_VESICLE_2D-white.png
+source_image: illustrations/vesicle-01/vesicule-en-coupe.png
+generation_prompt: illustrations/vesicle-01/prompt.md
+generation_method: Built-in image generation; raster PNG, not an editable Blender scene.
+audience: PASS/LAS and first-year health-science students
+pedagogical_role: Show an aqueous lumen enclosed by one lipid bilayer.
+project_context: Static component for modules 2 and 3, before transport mechanisms are assembled.
+representation:
+  view: Equatorial cross-section, not a hole in the vesicle.
+  membrane: One bilayer with two closed rows of lipid heads.
+  lumen: Empty white interior.
+  text: none
+simplifications:
+  - Generic vesicle, not measured geometry.
+  - Lipid number, head size and membrane thickness are schematic.
+  - The white gap between tail tips is a drawing aid, not an aqueous compartment.
+  - Cargo, membrane proteins and coat are omitted for separate assembly.
+  - No motion or transport mechanism is represented.
+visual_review:
+  - Two closed head rows and a large empty lumen are visible.
+  - Tails face the space between the head rows.
+  - No text, decorative lighting or additional organelles are present.
+human_scientific_review: pending

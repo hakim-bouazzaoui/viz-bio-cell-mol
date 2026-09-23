@@ -26,4 +26,6 @@ technical_checks:
   nonmanifold_edges_cutaway: 0
   text_objects: 0
 review_status: REVIEW_READY
+published_review_assets:
+  geometry_nodes: ../../../assets/review_ready/gn-membrane-shell-0.1.0.blend
 human_scientific_review: pending

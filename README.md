@@ -2,8 +2,10 @@
 
 Création de supports pédagogiques scientifiques statiques et animés avec Blender, Molecular Nodes, CellBlender/MCell, Geometry Nodes et GPT-6 Astra via Codex + MCP.
 
-**Statut :** architecture initiale du projet  
-**Baseline vérifiée :** 2026-09-09  
+**Statut :** bibliothèque de composants en construction
+
+**Baseline vérifiée :** 2026-09-23
+
 **Usage :** enseignement en biologie cellulaire, génomique, génétique, protéomique, biologie structurale et oncologie moléculaire.
 
 ## Objectif
@@ -20,6 +22,16 @@ Construire une bibliothèque de scènes, composants et workflows réutilisables 
 - des phénomènes de diffusion et de réaction dans des géométries cellulaires.
 
 Le projet privilégie la **fidélité scientifique**, la **clarté pédagogique**, la **réutilisabilité** et la **traçabilité**. L'IA assiste la production ; elle ne remplace pas la validation scientifique.
+
+## Trouver les fichiers Blender et les PNG
+
+- Ouvrir [`assets/COMPOSANTS.md`](assets/COMPOSANTS.md) pour voir tous les composants publiés.
+- Les `.blend` validés sont dans [`assets/cell_components/`](assets/cell_components/) et [`assets/geometry_nodes/`](assets/geometry_nodes/).
+- Les `.blend` à valider sont dans [`assets/review_ready/`](assets/review_ready/).
+- Les PNG 2D sont dans [`assets/previews/2d/`](assets/previews/2d/).
+- Les exceptions locales liées aux licences sont dans [`assets/LOCAL_ONLY.md`](assets/LOCAL_ONLY.md).
+
+Les dossiers `projets/.../blender/` et `projets/.../renders/` sont des espaces de travail locaux. Ils ne sont pas la bibliothèque canonique.
 
 ## Principe de communication visuelle
 
@@ -39,6 +51,7 @@ Voir [`docs/VISUAL_COMMUNICATION_STYLE.md`](docs/VISUAL_COMMUNICATION_STYLE.md).
 | Blender MCP Server | Interface entre Codex/Astra et Blender ; accès contrôlé à Blender et à son API Python `bpy` |
 | GPT-6 Astra via Codex | Orchestration : transforme un storyboard en opérations Blender, inspecte et modifie les scènes, automatise les variantes |
 | Molecular Nodes | Import et représentation de structures moléculaires, PDB/mmCIF, trajectoires MD, cartes de densité et autres données structurales |
+| VMD → Blender | Voie optionnelle pour préparer dans VMD une structure PDB ou une trajectoire, puis importer la géométrie dans Blender pour la styliser et l'animer |
 | Geometry Nodes | Composants procéduraux réutilisables : membranes, chromatine, chromosomes, organites, marqueurs, réseaux |
 | MCell + CellBlender | Simulation spatiale stochastique de diffusion et de réactions dans des environnements cellulaires |
 | Sources scientifiques | RCSB PDB, AlphaFold DB, UniProt et autres ressources validées selon le besoin |
@@ -110,6 +123,8 @@ Exports
 - [`docs/SCIENTIFIC_VISUALIZATION_RULES.md`](docs/SCIENTIFIC_VISUALIZATION_RULES.md) — règles de fidélité scientifique.
 - [`docs/VISUAL_COMMUNICATION_STYLE.md`](docs/VISUAL_COMMUNICATION_STYLE.md) — règles de sobriété, hiérarchie visuelle et usage des effets.
 - [`docs/ASSET_LIBRARY_SPEC.md`](docs/ASSET_LIBRARY_SPEC.md) — spécification de la bibliothèque de composants.
+- [`assets/COMPOSANTS.md`](assets/COMPOSANTS.md) — index des composants Blender, de leur version et de leur statut de validation.
+- [`docs/BLENDER_SCIENTIFIC_ILLUSTRATION_METHODS.md`](docs/BLENDER_SCIENTIFIC_ILLUSTRATION_METHODS.md) — méthodes vérifiées pour membranes, organites et protéines.
 - [`docs/PROMPT_LIBRARY.md`](docs/PROMPT_LIBRARY.md) — prompts de travail pour Astra/Codex.
 - [`docs/REVIEW_CHECKLIST.md`](docs/REVIEW_CHECKLIST.md) — contrôle avant export/publication.
 - [`docs/RESOURCES.md`](docs/RESOURCES.md) — ressources officielles et scientifiques.

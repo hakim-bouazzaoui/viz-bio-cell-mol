@@ -1,0 +1,34 @@
+asset_id: MODEL_VESICLE_TEXTBOOK_3D
+version: 0.1.0
+category: MODEL
+review_status: REVIEW_READY
+published_review_assets:
+  volume_3d: ../../../assets/review_ready/vesicle-3d-0.1.0.blend
+  reference_2d: ../../../assets/previews/2d/review_ready/MODEL_VESICLE_2D-white.png
+blend_file: blender/components/vesicle-textbook-04/vesicle-textbook-0.1.0.blend
+generator: scripts/build_vesicle_textbook.py
+preview: renders/components/vesicle-textbook-04/vesicle-white.png
+transparent_export: renders/components/vesicle-textbook-04/vesicle-transparent.png
+style_reference: illustrations/vesicle-01/vesicule-en-coupe.png
+audience: First-year health-science students
+pedagogical_role: Show a hollow vesicle bounded by one lipid bilayer.
+geometry:
+  outer_leaflet_lipids: 997
+  inner_leaflet_lipids: 722
+  cutaway_polar_angle_radians: 1.40
+  tails_per_lipid: 2
+  outer_head_radius: 3.0
+  inner_head_radius: 2.52
+representation:
+  camera: Orthographic
+  surface: Flat teal fill with dark contour material
+  inner_wall: Darker teal fill requested by the user; flat color with subdued contours
+  text: none
+  source_format: Editable Blender meshes and curves, with packed reference image
+simplifications:
+  - Lipid dimensions and packing are schematic, not measured data.
+  - The removed cap is an illustrative cutaway, not a membrane pore.
+  - The inner wall color is a depth cue, not a different lipid composition.
+  - No cargo, proteins or coat are included.
+  - This scene is not a molecular simulation.
+human_scientific_review: pending

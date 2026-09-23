@@ -33,3 +33,18 @@
 La charte graphique future devra respecter les règles de communication visuelle déjà fixées ; elle définira l'apparence sans modifier ces principes.
 
 Ces choix seront faits après les premiers démonstrateurs techniques.
+
+## 2026-09-20 — Production par composants validés
+
+### Décisions retenues
+
+1. Chaque projet est découpé en composants graphiques statiques avant la production des animations.
+2. Les composants sont construits et validés un par un.
+3. Le cycle de vie commun est `DRAFT → REVIEW_READY → VALIDATED → DEPRECATED`.
+4. Seul un composant `VALIDATED` est enregistré comme source réutilisable dans `assets/`.
+5. Chaque composant validé possède un fichier `.blend` versionné, une fiche de métadonnées, un générateur si nécessaire et une entrée dans `assets/COMPOSANTS.md`.
+6. Les animations réutilisent les composants validés. Elles ne maintiennent pas de copies divergentes sans changement de version.
+7. Les composants Blender et leurs exports sont sans texte pédagogique. Les textes sont ajoutés dans le support final.
+8. L'identité graphique est commune à tous les composants et à toutes les animations.
+9. Les tutoriels Blender sont des sources de méthode. Les sources scientifiques gouvernent la morphologie et l'interprétation.
+10. Pour le système endomembranaire, `GN_PHOSPHOLIPID_BILAYER` est le prochain composant à construire. Il doit fixer le niveau d'abstraction commun des membranes.

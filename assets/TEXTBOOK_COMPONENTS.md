@@ -1,6 +1,6 @@
 # Textbook components
 
-These Blender assets were accepted by the user. They are teaching models, not measured molecular structures. Scene metadata records their scope and limitations. Render files and rejected drafts are not included in this publication batch.
+These Blender assets were accepted by the user. They are teaching models, not measured molecular structures. Scene metadata records their scope and limitations. The current asset list and 2D PNG links are in [`COMPOSANTS.md`](COMPOSANTS.md).
 
 | Component | Local repository file | GitHub file |
 | --- | --- | --- |
@@ -12,6 +12,6 @@ These Blender assets were accepted by the user. They are teaching models, not me
 | Post-fusion 2D | [Blender](cell_components/post-fusion-2d-0.1.0.blend) | [GitHub](https://github.com/hakim-bouazzaoui/viz-bio-cell-mol/blob/main/assets/cell_components/post-fusion-2d-0.1.0.blend) |
 | Post-fusion 3D | [Blender](cell_components/post-fusion-3d-0.1.0.blend) | [GitHub](https://github.com/hakim-bouazzaoui/viz-bio-cell-mol/blob/main/assets/cell_components/post-fusion-3d-0.1.0.blend) |
 
-All new components MUST have both 2D and 3D views. Both views MUST remain free of teaching text. Human validation is required before promotion.
+New course components SHOULD have 2D and 3D views when both views add pedagogical value. Both views MUST remain free of teaching text. Human validation is required before promotion.
 
-The master files are self-contained for reuse in Blender. Build scripts retain their original project paths; some refer to local draft dependencies that are not included in this publication batch. They MUST NOT be described as a complete clean-checkout build pipeline yet.
+The master files are self-contained for reuse in Blender. Review-ready files are published separately in `assets/review_ready/`. Local third-party files are listed in `LOCAL_ONLY.md`.

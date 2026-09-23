@@ -1,0 +1,31 @@
+asset_id: MODEL_MULTI_PASS_2D
+version: 0.1.0
+category: MODEL
+review_status: REVIEW_READY
+published_review_assets:
+  frontal_2d: ../../../assets/review_ready/multi-pass-2d-0.1.0.blend
+  preview_2d: ../../../assets/previews/2d/review_ready/MODEL_MULTI_PASS_2D-white.png
+source_image: illustrations/multi-pass-01/proteine-trois-segments-transmembranaires.png
+generation_prompt: illustrations/multi-pass-01/prompt.md
+generation_method: Built-in image generation; raster illustration, not an editable vector or Blender scene.
+audience: PASS/LAS and first-year health-science students
+pedagogical_role: Show one continuous polypeptide crossing a lipid bilayer three times.
+style_reference: MODEL_SINGLE_PASS_2D
+representation:
+  format: 2D textbook illustration
+  text: none
+  membrane: Two subdued phospholipid leaflets in frontal section.
+  transmembrane_segments: Three schematic alpha helices spanning the bilayer.
+  chain_connectivity: Upper left terminus, first helix, lower loop, second helix, upper loop, third helix, lower right terminus.
+simplifications:
+  - Generic topology, not a named molecular structure.
+  - Three crossings are an example, not a universal multipass topology.
+  - Chain folds, helix turns, lipid spacing and dimensions are schematic.
+  - No membrane insertion mechanism or signal cleavage is shown.
+  - Ribbon shading does not establish molecular handedness or atomic geometry.
+acceptance_checks:
+  - Exactly three membrane crossings.
+  - One continuous chain with two free termini on opposite sides.
+  - Connecting loops alternate below and above the membrane.
+  - No text is integrated into the illustration.
+human_scientific_review: pending

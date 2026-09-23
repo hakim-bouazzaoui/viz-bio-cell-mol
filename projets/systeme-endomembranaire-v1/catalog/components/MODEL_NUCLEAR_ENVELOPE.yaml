@@ -1,0 +1,29 @@
+asset_id: MODEL_NUCLEAR_ENVELOPE
+version: 0.1.0
+category: MODEL
+review_status: VALIDATED
+validation_basis: User requested retention of this simple schema and a separate detailed lipid version.
+master_assets:
+  section_2d: ../../../assets/cell_components/nuclear-envelope-simple-2d-0.1.0.blend
+  cutaway_3d: ../../../assets/cell_components/nuclear-envelope-simple-3d-0.1.0.blend
+audience: First-year health-science students
+pedagogical_role: Distinguish the two nuclear membranes, the perinuclear space and their junction around a pore.
+generator: scripts/build_nuclear_envelope_section.py
+views:
+  section_2d: blender/components/nuclear-envelope-03/nuclear-envelope-2d-0.1.0.blend
+  cutaway_3d: blender/components/nuclear-envelope-03/nuclear-envelope-3d-0.1.0.blend
+preview_directory: renders/components/nuclear-envelope-03
+color_code:
+  teal: Nuclear membranes
+  purple: Abstract symbol for the whole nuclear pore complex
+simplifications:
+  - This is a local fragment, not a whole nucleus.
+  - Dimensions and membrane thickness are schematic.
+  - The front half is removed for display. Its edges are not biological openings.
+  - A continuous purple sleeve represents the pore complex. It does not represent individual nucleoporins.
+  - The selective barrier, transport machinery, lamina, chromatin and ribosomes are omitted.
+  - The 2D view shows only the two front section profiles, not the rear wall projection.
+  - ER continuity is not shown in this first local view. The validated ER remains available for a later assembly.
+sources:
+  - https://www.ncbi.nlm.nih.gov/books/NBK26932/
+human_scientific_review: User acceptance recorded. No independent expert review documented.

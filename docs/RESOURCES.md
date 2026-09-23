@@ -83,6 +83,37 @@ https://bradyajohnston.github.io/MolecularNodes/tutorials/trajectories.html
 
 Les trajectoires reposent notamment sur MDAnalysis et peuvent être synchronisées avec la timeline Blender.
 
+### VMD → Blender (optionnel)
+
+VMD peut charger des structures PDB et des trajectoires, appliquer des sélections et préparer une représentation avant l'import dans Blender.
+
+- Documentation VMD : https://www.ks.uiuc.edu/Research/vmd/
+- Chargement des structures : https://www.ks.uiuc.edu/Research/vmd/current/ug/node25.html
+- Formats pris en charge : https://www.ks.uiuc.edu/Research/vmd/current/ug/node26.html
+
+Cette voie est complémentaire à Molecular Nodes. Elle est utile lorsqu'une sélection ou une représentation VMD est nécessaire. Elle ne doit pas remplacer Molecular Nodes sans raison documentée.
+
+Conserver dans le manifeste :
+
+- l'identifiant et la source de la structure ou de la trajectoire ;
+- la version de VMD ;
+- les sélections et représentations appliquées ;
+- le format et la méthode d'export vers Blender ;
+- les transformations ajoutées dans Blender.
+
+### Méthodes Blender pour membranes et organites
+
+La synthèse opérationnelle est dans [`BLENDER_SCIENTIFIC_ILLUSTRATION_METHODS.md`](BLENDER_SCIENTIFIC_ILLUSTRATION_METHODS.md).
+
+Tutoriels techniques étudiés :
+
+- Brady Johnston, [Making (Procedural) Membranes — Blender for Biochemists](https://www.youtube.com/watch?v=FfXJsvxhRQk) ;
+- CG Figures, [How to Make Phospholipid Bilayers and Cells in Blender 2.8](https://www.youtube.com/watch?v=LEmQoIxtbcQ) ;
+- CG Figures, [How to Make Mitochondria in Blender](https://www.youtube.com/watch?v=1hag-4lX_sA) ;
+- CG Figures, [How to Make the Endoplasmic Reticulum in Blender](https://www.youtube.com/watch?v=8Ta2ViBTNOY).
+
+Ces ressources fournissent des techniques Blender. Elles ne remplacent pas les sources scientifiques de morphologie. Les méthodes anciennes doivent être adaptées aux nœuds et à l'API de Blender 5.2.
+
 ---
 
 ## 3. MCell / CellBlender

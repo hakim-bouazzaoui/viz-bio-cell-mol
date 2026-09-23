@@ -7,6 +7,10 @@ Instructions permanentes pour tout agent de code ou agent MCP travaillant dans c
 - La réflexion scientifique, la préparation des cours, les storyboards et la documentation des visualisations se font d'abord directement dans le dépôt GitHub.
 - L'application Codex intervient ensuite lorsque le projet est prêt pour la création ou la modification des visualisations dans Blender.
 - Avant toute production Blender, respecter ce fichier, les manifestes scientifiques et les checklists du dépôt.
+- Décomposer chaque projet en composants graphiques statiques avant de construire ses animations.
+- Construire, revoir et valider un composant à la fois.
+- Après validation, enregistrer son fichier `.blend` dans `assets/` et l'indexer dans `assets/COMPOSANTS.md`.
+- Réutiliser un composant validé dans les animations. Ne pas le reconstruire sans raison documentée.
 
 ## 1. Finalité
 
@@ -189,6 +193,8 @@ Les composants génériques doivent exposer des paramètres clairs, par exemple 
 Éviter les graphes inutilement complexes.
 
 Pour les assets complexes, prévoir lorsque pertinent des niveaux de détail compatibles avec `PREVIEW_LOW`, `TEACHING` et `FINAL_HIGH`.
+
+Les scènes et composants Blender de production ne doivent pas contenir de texte pédagogique. Les titres, labels et légendes sont ajoutés plus tard dans le support final. Un repère graphique nécessaire peut rester dans une collection `ILLUS_` séparée et désactivable.
 
 ## 9. Nommage Blender
 

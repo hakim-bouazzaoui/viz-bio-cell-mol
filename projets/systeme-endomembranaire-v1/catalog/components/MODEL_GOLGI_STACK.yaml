@@ -1,0 +1,40 @@
+asset_id: MODEL_GOLGI_STACK
+version: 0.1.0
+category: MODEL
+review_status: DEPRECATED
+superseded_by: MODEL_GOLGI_PROVIDED; user requested the supplied COLLADA model as the new base.
+audience: First-year health-science students
+pedagogical_role: Identify separate cisternal lumens, stack polarity, and cis/trans tubular networks.
+generator: scripts/build_golgi_teaching.py
+views:
+  section_2d: blender/components/golgi-01/golgi-2d-0.1.0.blend
+  cutaway_3d: blender/components/golgi-01/golgi-3d-0.1.0.blend
+preview_directory: renders/components/golgi-01
+orientation:
+  top: Cis face and cis-Golgi network.
+  middle: Medial cisternae.
+  bottom: Trans face and trans-Golgi network.
+color_code:
+  cyan: Cis region.
+  turquoise: Medial region.
+  blue_green: Trans region and TGN.
+constraints:
+  - Cisternae MUST have separate lumens in this simplified static model.
+  - Both views MUST use the same polarity and color code.
+  - The display cuts MUST NOT be described as biological openings.
+  - Ribosomes MUST NOT be added to Golgi membranes.
+  - Production views MUST NOT contain educational text.
+simplifications:
+  - Five cisternae are illustrative, not a universal count.
+  - One stack is shown. A whole mammalian Golgi ribbon is not reconstructed.
+  - Each membrane shell represents one bilayer. Individual phospholipids are omitted at this scale.
+  - The 3D front half is removed to expose the lumen of each cisterna.
+  - The 2D cisternal profiles correspond to the central plane of the 3D model.
+  - Tubular networks are schematic projections in 2D, not literal sections.
+  - Network paths and capped ends are schematic. Tubule lumens are not resolved.
+  - Vesicles, cargo, coats, enzymes, intercisternal connections and transport mechanisms are omitted.
+  - No vesicular-transport or cisternal-maturation model is asserted.
+sources:
+  - https://www.ncbi.nlm.nih.gov/books/NBK9838/
+  - https://www.ncbi.nlm.nih.gov/books/NBK26941/
+human_scientific_review: Pending user review. No independent scientific review performed.

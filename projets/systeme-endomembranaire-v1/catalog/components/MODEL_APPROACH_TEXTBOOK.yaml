@@ -1,0 +1,21 @@
+asset_id: MODEL_APPROACH_TEXTBOOK
+version: 0.1.0
+category: MODEL
+review_status: REVIEW_READY
+published_review_assets:
+  frontal_2d: ../../../assets/review_ready/approach-2d-0.1.0.blend
+  cutaway_3d: ../../../assets/review_ready/approach-3d-0.1.0.blend
+  preview_2d: ../../../assets/previews/2d/review_ready/MODEL_APPROACH_TEXTBOOK-white.png
+generator: scripts/build_approach_textbook.py
+views:
+  frontal_2d: blender/components/approach-textbook-01/approach-2d-0.1.0.blend
+  cutaway_3d: blender/components/approach-textbook-01/approach-3d-0.1.0.blend
+preview_directory: renders/components/approach-textbook-01
+audience: First-year health-science students
+pedagogical_role: Show enclosed cargo and separate membranes before fusion.
+simplifications:
+  - Static approach, not docking or tethering.
+  - No SNARE complex or molecular binding is implied.
+  - Separation distance and cargo position are illustrative.
+  - Cutaways are display conventions, not biological pores.
+human_scientific_review: pending
