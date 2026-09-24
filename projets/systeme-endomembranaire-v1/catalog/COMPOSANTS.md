@@ -69,7 +69,7 @@ La bicouche simple reste disponible. La variante biologique 0.1.0 a été accept
 | Ordre | Composant | Fonction | Modules utilisateurs |
 |---:|---|---|---|
 | 19 | [MODEL_ENDOSOME_EARLY](components/MODEL_ENDOSOME_EARLY.yaml) — VALIDATED, 0.2.0 | Domaine vacuolaire et deux tubules avec lumière continue ; coupe 2D issue de la géométrie 3D. Version 0.1.0 rejetée. | 0, 14, 15 |
-| 20 | [MODEL_ENDOSOME_LATE](components/MODEL_ENDOSOME_LATE.yaml) — REVIEW_READY, 0.1.0 | Endosome tardif multivésiculaire ; une membrane limitante et des vésicules internes. Vues 2D et 3D sans texte. | 0, 16, 17, 21 |
+| 20 | [MODEL_ENDOSOME_LATE](components/MODEL_ENDOSOME_LATE.yaml) — VALIDATED, 0.1.0 | Endosome tardif multivésiculaire ; coupe 2D et vue 3D avec vésicules internes entières. | 0, 16, 17, 21 |
 | 21 | `MODEL_MVB` | Vue complémentaire de la formation des vésicules intraluminales ; réutiliser l'endosome tardif. Le MVB n'est pas une étape obligatoirement distincte. | 17 |
 | 22 | `MODEL_LYSOSOME_GENERIC` | Compartiment lysosomal générique | 0, 18–23 |
 | 23 | `MODEL_AUTOPHAGOSOME` | Double membrane autophagique simplifiée | 19, 20 |

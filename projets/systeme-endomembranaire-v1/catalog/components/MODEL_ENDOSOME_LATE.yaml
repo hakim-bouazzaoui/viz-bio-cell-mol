@@ -1,7 +1,7 @@
 asset_id: MODEL_ENDOSOME_LATE
 version: 0.1.0
 category: MODEL
-review_status: REVIEW_READY
+review_status: VALIDATED
 audience: First-year health-science students
 pedagogical_role: Show a late endosome with one limiting membrane and separate membrane-bounded intraluminal vesicles.
 generator: scripts/build_late_endosome.py
@@ -11,13 +11,13 @@ reuse:
   file: ../../../assets/cell_components/early-endosome-3d-0.2.0.blend
   retained: Materials, lighting, camera convention and section method.
   new_geometry_reason: A rounded multivesicular compartment requires different geometry from the tubular early-endosome model.
-published_review_assets:
-  conventional_2d: ../../../assets/review_ready/late-endosome-2d-0.1.0.blend
-  cutaway_3d: ../../../assets/review_ready/late-endosome-3d-0.1.0.blend
-  preview_2d_white: ../../../assets/previews/2d/review_ready/MODEL_ENDOSOME_LATE-white.png
-  preview_2d_transparent: ../../../assets/previews/2d/review_ready/MODEL_ENDOSOME_LATE-transparent.png
-  preview_3d_white: ../../../assets/previews/3d/review_ready/MODEL_ENDOSOME_LATE-white.png
-  preview_3d_transparent: ../../../assets/previews/3d/review_ready/MODEL_ENDOSOME_LATE-transparent.png
+published_validated_assets:
+  conventional_2d: ../../../assets/cell_components/late-endosome-2d-0.1.0.blend
+  cutaway_3d: ../../../assets/cell_components/late-endosome-3d-0.1.0.blend
+  preview_2d_white: ../../../assets/previews/2d/validated/MODEL_ENDOSOME_LATE-white.png
+  preview_2d_transparent: ../../../assets/previews/2d/validated/MODEL_ENDOSOME_LATE-transparent.png
+  preview_3d_white: ../../../assets/previews/3d/validated/MODEL_ENDOSOME_LATE-white.png
+  preview_3d_transparent: ../../../assets/previews/3d/validated/MODEL_ENDOSOME_LATE-transparent.png
 views:
   conventional_2d: blender/components/late-endosome-01/late-endosome-2d-0.1.0.blend
   cutaway_3d: blender/components/late-endosome-01/late-endosome-3d-0.1.0.blend
@@ -57,4 +57,4 @@ geometry_checks:
   - All eleven displayed internal vesicle meshes MUST be closed in the 3D view.
   - The membrane thickness modifier MUST NOT produce rim spikes outside a fixed geometric tolerance.
   - Both scenes MUST contain no text objects.
-human_scientific_review: Pending user review of the paired views and their pedagogical clarity.
+human_scientific_review: Approved by the user after correction of the 3D view to show all internal vesicles whole.

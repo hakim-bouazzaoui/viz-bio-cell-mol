@@ -7,6 +7,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_late_endosome as component
 
 source = component.REPOSITORY / "assets/review_ready/late-endosome-3d-0.1.0.blend"
+if not source.exists():
+    source = component.REPOSITORY / "assets/cell_components/late-endosome-3d-0.1.0.blend"
 bpy.ops.wm.open_mainfile(filepath=str(source))
 visible = bpy.data.collections["COLL_MODEL_LATE_ENDOSOME_DISPLAY"]
 for index in range(len(component.VESICLES)):

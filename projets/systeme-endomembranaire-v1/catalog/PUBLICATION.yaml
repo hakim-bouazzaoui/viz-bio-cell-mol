@@ -12,6 +12,18 @@ rules:
   third_party_assets_require_redistribution_rights: true
 
 validated:
+  MODEL_ENDOSOME_LATE:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_ENDOSOME_LATE.yaml
+    blend:
+      - assets/cell_components/late-endosome-2d-0.1.0.blend
+      - assets/cell_components/late-endosome-3d-0.1.0.blend
+    previews_2d:
+      - assets/previews/2d/validated/MODEL_ENDOSOME_LATE-white.png
+      - assets/previews/2d/validated/MODEL_ENDOSOME_LATE-transparent.png
+    previews_3d:
+      - assets/previews/3d/validated/MODEL_ENDOSOME_LATE-white.png
+      - assets/previews/3d/validated/MODEL_ENDOSOME_LATE-transparent.png
   MODEL_ENDOSOME_EARLY:
     version: 0.2.0
     manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_ENDOSOME_EARLY.yaml
@@ -149,18 +161,6 @@ validated:
       - assets/previews/2d/validated/MODEL_TRANSLOCON_GENERIC-transparent.png
 
 review_ready:
-  MODEL_ENDOSOME_LATE:
-    version: 0.1.0
-    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_ENDOSOME_LATE.yaml
-    blend:
-      - assets/review_ready/late-endosome-2d-0.1.0.blend
-      - assets/review_ready/late-endosome-3d-0.1.0.blend
-    previews_2d:
-      - assets/previews/2d/review_ready/MODEL_ENDOSOME_LATE-white.png
-      - assets/previews/2d/review_ready/MODEL_ENDOSOME_LATE-transparent.png
-    previews_3d:
-      - assets/previews/3d/review_ready/MODEL_ENDOSOME_LATE-white.png
-      - assets/previews/3d/review_ready/MODEL_ENDOSOME_LATE-transparent.png
   DATA_AQP1_1FQY:
     version: 0.1.0
     manifest: projets/systeme-endomembranaire-v1/catalog/components/DATA_AQP1_1FQY.yaml
