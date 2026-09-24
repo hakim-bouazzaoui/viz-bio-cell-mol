@@ -1,7 +1,8 @@
 """Build a paired teaching model of a multivesicular late endosome.
 
 MODEL: one limiting membrane and eleven closed intraluminal vesicles.
-The display section intersects eight vesicles. All dimensions are schematic.
+The 2D section intersects eight vesicles. The 3D view keeps all vesicles whole.
+All dimensions are schematic.
 """
 from pathlib import Path
 from math import sin, cos, pi, acos
@@ -162,7 +163,7 @@ def metadata(scene, view):
     scene["simplifications"] = "Generic static morphology. Shape, eleven vesicles and membrane thickness are schematic. Cargo, pH, Rab proteins, ESCRT and membrane tubules are omitted. The display cut is not a biological opening."
     scene["reused_asset"] = "MODEL_ENDOSOME_EARLY 0.2.0: materials, lighting, camera convention and section method. New geometry represents a different compartment morphology."
     scene["scientific_basis"] = "Vanlandingham and Ceresa, J Biol Chem 2009, doi:10.1074/jbc.M809277200; quantitative CLEM, J Cell Biol, doi:10.1083/jcb.202106044."
-    scene["topology_check"] = "Twelve closed source membranes. Eleven separate internal vesicles. Eight vesicles intersect the shared y=0 display plane."
+    scene["topology_check"] = "Twelve closed source membranes. All eleven internal vesicles remain whole in 3D. Eight intersect the y=0 section plane used only for 2D."
 
 
 def export(scene, view):
@@ -202,8 +203,10 @@ def build_3d():
         vesicle = geometry.sphere(f"MODEL_ILV_{index:02}_COMPLETE", (x,y,z), (radius,radius,radius))
         bpy.context.view_layer.objects.active = vesicle
         bpy.ops.object.transform_apply(location=True, rotation=False, scale=False)
-        contour = source_and_display(vesicle, hidden, visible, materials, y < radius, (x,y,z,radius) if y < radius else None)
-        if contour:
+        source_and_display(vesicle, hidden, visible, materials, False)
+        if y < radius:
+            section_radius = (radius*radius-y*y)**.5
+            contour = [(x+section_radius*cos(2*pi*j/96), z+section_radius*sin(2*pi*j/96)) for j in range(96)]
             sections.append((index, contour))
     assert len(sections) == 8
     visible.asset_mark()

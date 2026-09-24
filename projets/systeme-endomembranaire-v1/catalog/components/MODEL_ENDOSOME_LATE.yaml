@@ -24,12 +24,13 @@ views:
 preview_directory: renders/components/late-endosome-01
 representation:
   limiting_membrane: One closed membrane in the complete model. A display cut exposes the lumen.
-  intraluminal_vesicles: Eleven separate closed membrane shells. Eight intersect the central section plane; three remain behind it.
-  paired_views: The 2D section uses the actual intersection contours from the 3D geometry.
+  intraluminal_vesicles: Eleven separate closed membrane shells. All remain whole in the 3D display cut.
+  paired_views: The 2D section shows eight vesicles intersected by the central plane. The 3D cut removes only part of the limiting membrane and preserves every internal vesicle.
   complete_alternative: A hidden collection contains all twelve complete membrane shells for reuse.
   text: none
 constraints:
   - Intraluminal vesicles MUST remain inside the limiting membrane and MUST NOT overlap.
+  - The 3D display MUST show all internal vesicles whole. Only the limiting membrane is cut.
   - Membrane contours MUST distinguish vesicles from solid cargo particles.
   - Each biological membrane MUST represent one bilayer. The two outline edges do not represent two separate membranes.
   - Color MUST NOT imply a measured pH or a molecular marker.
@@ -52,7 +53,8 @@ sources:
 geometry_checks:
   - All twelve complete membrane source meshes MUST be manifold.
   - All eleven intraluminal vesicles MUST fit inside the limiting membrane without overlap.
-  - Exactly eight intraluminal vesicles MUST intersect the selected section plane.
+  - Exactly eight intraluminal vesicles MUST intersect the selected 2D section plane.
+  - All eleven displayed internal vesicle meshes MUST be closed in the 3D view.
   - The membrane thickness modifier MUST NOT produce rim spikes outside a fixed geometric tolerance.
   - Both scenes MUST contain no text objects.
 human_scientific_review: Pending user review of the paired views and their pedagogical clarity.
