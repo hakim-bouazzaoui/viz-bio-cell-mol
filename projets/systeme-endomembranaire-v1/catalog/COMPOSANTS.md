@@ -62,7 +62,7 @@ La bicouche simple reste disponible. La variante biologique 0.1.0 a été accept
 | 15b | [DATA_RIBOSOME_4UG0](components/DATA_RIBOSOME_4UG0.yaml) — VALIDATED | Structure atomique directe Molecular Nodes ; vue 3D et projection frontale | 5–7 |
 | 16 | [MODEL_TRANSLOCON_GENERIC](components/MODEL_TRANSLOCON_GENERIC.yaml) — VALIDATED | Sec61 fermé, symbole en coupe 2D et 3D dans la bicouche ; bouchon visible | 6, 7 |
 | 17 | [MODEL_GOLGI_PROVIDED](components/MODEL_GOLGI_PROVIDED.yaml) — REVIEW_READY | Modèle fourni par l'utilisateur ; adaptation 3D et projection 2D de manuel | 0, 10–13, 21 |
-| 18 | `MODEL_ERGIC_GENERIC` | Compartiment intermédiaire RE–Golgi | 11 |
+| 18 | [MODEL_ERGIC_GENERIC](components/MODEL_ERGIC_GENERIC.yaml) — REVIEW_READY | Amas tubulo-vésiculaire pléomorphe, avec vues 2D et 3D sans texte | 11 |
 
 ## Lot 4 — axe endosome–lysosome
 

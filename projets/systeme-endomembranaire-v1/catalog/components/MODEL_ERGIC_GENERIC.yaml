@@ -1,0 +1,42 @@
+asset_id: MODEL_ERGIC_GENERIC
+version: 0.1.0
+category: MODEL
+review_status: REVIEW_READY
+audience: First-year health-science students
+pedagogical_role: Show the ERGIC as a pleomorphic tubulovesicular intermediate compartment between the ER and the cis-Golgi.
+generator: scripts/build_ergic_generic.py
+published_review_assets:
+  conventional_2d: ../../../assets/review_ready/ergic-2d-0.1.0.blend
+  cutaway_3d: ../../../assets/review_ready/ergic-3d-0.1.0.blend
+  preview_2d_white: ../../../assets/previews/2d/review_ready/MODEL_ERGIC_GENERIC-white.png
+  preview_2d_transparent: ../../../assets/previews/2d/review_ready/MODEL_ERGIC_GENERIC-transparent.png
+views:
+  conventional_2d: blender/components/ergic-generic-01/ergic-2d-0.1.0.blend
+  cutaway_3d: blender/components/ergic-generic-01/ergic-3d-0.1.0.blend
+preview_directory: renders/components/ergic-generic-01
+representation:
+  main_cluster: One continuous pleomorphic compartment with swollen and tubular regions.
+  lumen: Visible in the 2D section and the 3D display cut.
+  peripheral_profiles: Nearby uncoated membrane profiles. They do not encode motion or direction.
+  text: none
+constraints:
+  - The ERGIC MUST NOT look like a miniature Golgi stack.
+  - The ERGIC MUST NOT be reduced to one spherical transport vesicle.
+  - The component MUST NOT imply continuity with the ER or Golgi.
+  - Peripheral profiles MUST NOT imply a coat identity or transport direction.
+simplifications:
+  - This is one generic mammalian ERGIC cluster, not a measured reconstruction.
+  - Shape, size, membrane thickness, branch count and profile count are schematic.
+  - The 3D cut is a display convention, not a biological opening.
+  - COPI, COPII, ERGIC-53, cargo, microtubules and sorting machinery are omitted.
+  - The component does not select between transient-carrier and stable-compartment models.
+sources:
+  - citation: Bannykh SI, Rowe T, Balch WE. The organization of endoplasmic reticulum export complexes. Journal of Cell Biology. 1996;135:19-35.
+    doi: 10.1083/jcb.135.1.19
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2121027/
+    role: Primary ultrastructural basis for central clusters of morphologically independent vesicular-tubular elements.
+  - citation: Ben-Tekaya H et al. ADP Ribosylation Factors 1 and 4 and Group VIA Phospholipase A2 Regulate Morphology and Intraorganellar Traffic in the Endoplasmic Reticulum-Golgi Intermediate Compartment. Molecular Biology of the Cell. 2010.
+    doi: 10.1091/mbc.E10-01-0022
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2993742/
+    role: Primary evidence for discontinuous, long-lived tubulovesicular ERGIC clusters and regulated tubular carriers.
+human_scientific_review: Pending review of the generic morphology and the relation between connected and peripheral profiles.

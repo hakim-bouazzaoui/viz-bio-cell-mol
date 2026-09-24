@@ -1,5 +1,5 @@
 schema_version: 1
-updated: '2026-09-23'
+updated: '2026-09-24'
 repository: https://github.com/hakim-bouazzaoui/viz-bio-cell-mol
 index: assets/COMPOSANTS.md
 rules:
@@ -170,6 +170,15 @@ review_ready:
     manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_CARGO_SOLUBLE_TEXTBOOK.yaml
     blend:
       - assets/review_ready/cargo-soluble-3d-0.1.0.blend
+  MODEL_ERGIC_GENERIC:
+    version: 0.1.0
+    manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_ERGIC_GENERIC.yaml
+    blend:
+      - assets/review_ready/ergic-2d-0.1.0.blend
+      - assets/review_ready/ergic-3d-0.1.0.blend
+    previews_2d:
+      - assets/previews/2d/review_ready/MODEL_ERGIC_GENERIC-white.png
+      - assets/previews/2d/review_ready/MODEL_ERGIC_GENERIC-transparent.png
   MODEL_FUSION_PORE_TEXTBOOK:
     version: 0.1.0
     manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_FUSION_PORE_TEXTBOOK.yaml
