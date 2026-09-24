@@ -69,7 +69,7 @@ def check_publication_entry(
     if str(manifest.get("version")) != str(entry.get("version")):
         errors.append(f"{asset_id}: registry and manifest versions do not match")
 
-    for field in ("blend", "previews_2d"):
+    for field in ("blend", "previews_2d", "previews_3d"):
         for relative_path in entry.get(field, []):
             path = repository_path(relative_path)
             if not path.is_file():
@@ -140,12 +140,13 @@ def main() -> int:
         )
 
     registered_png = collect_registered_paths(registry, "previews_2d")
+    registered_png_3d = collect_registered_paths(registry, "previews_3d")
     library_png = find_asset_files(repository_path("assets/previews/2d"), ".png")
     unregistered_png = library_png - registered_png
     if unregistered_png:
         errors.append("Unregistered PNG files: " + ", ".join(sorted(unregistered_png)))
 
-    check_not_ignored(registered_blend | registered_png, errors)
+    check_not_ignored(registered_blend | registered_png | registered_png_3d, errors)
 
     if errors:
         for error in errors:
@@ -155,6 +156,7 @@ def main() -> int:
     print(f"YAML manifests: {len(component_manifests)}")
     print(f"Published Blender files: {len(registered_blend)}")
     print(f"Published 2D PNG files: {len(registered_png)}")
+    print(f"Registered 3D PNG files: {len(registered_png_3d)}")
     print(f"Local-only Blender files: {len(local_only_blend)}")
     print("Publication registry is valid.")
     return 0

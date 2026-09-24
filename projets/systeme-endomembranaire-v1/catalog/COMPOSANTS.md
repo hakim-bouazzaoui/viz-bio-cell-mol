@@ -68,7 +68,7 @@ La bicouche simple reste disponible. La variante biologique 0.1.0 a été accept
 
 | Ordre | Composant | Fonction | Modules utilisateurs |
 |---:|---|---|---|
-| 19 | [MODEL_ENDOSOME_EARLY](components/MODEL_ENDOSOME_EARLY.yaml) — REVIEW_READY | Station de tri avec grand domaine vacuolaire et tubules étroits ; vues 2D et 3D sans texte | 0, 14, 15 |
+| 19 | [MODEL_ENDOSOME_EARLY](components/MODEL_ENDOSOME_EARLY.yaml) — REVIEW_READY, 0.2.0 | Domaine vacuolaire et deux tubules avec lumière continue ; coupe 2D issue de la géométrie 3D. Version 0.1.0 rejetée. | 0, 14, 15 |
 | 20 | `MODEL_ENDOSOME_LATE` | Compartiment acidifié en maturation | 0, 16, 17, 21 |
 | 21 | `MODEL_MVB` | Corps multivésiculaire avec vésicules intraluminales | 17 |
 | 22 | `MODEL_LYSOSOME_GENERIC` | Compartiment lysosomal générique | 0, 18–23 |

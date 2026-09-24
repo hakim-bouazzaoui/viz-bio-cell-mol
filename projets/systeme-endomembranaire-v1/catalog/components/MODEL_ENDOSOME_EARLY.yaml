@@ -1,24 +1,32 @@
 asset_id: MODEL_ENDOSOME_EARLY
-version: 0.1.0
+version: 0.2.0
 category: MODEL
 review_status: REVIEW_READY
 audience: First-year health-science students
 pedagogical_role: Show the early endosome as a sorting compartment with a vacuolar domain and narrow tubular recycling domains.
-generator: scripts/build_early_endosome.py
+generator: scripts/build_early_endosome_v2.py
+supersedes:
+  version: 0.1.0
+  status: DEPRECATED
+  reason: User rejected the visual design. The 2D membrane obscured the tubule junctions. Do not reuse this version.
 published_review_assets:
-  conventional_2d: ../../../assets/review_ready/early-endosome-2d-0.1.0.blend
-  cutaway_3d: ../../../assets/review_ready/early-endosome-3d-0.1.0.blend
+  conventional_2d: ../../../assets/review_ready/early-endosome-2d-0.2.0.blend
+  cutaway_3d: ../../../assets/review_ready/early-endosome-3d-0.2.0.blend
   preview_2d_white: ../../../assets/previews/2d/review_ready/MODEL_ENDOSOME_EARLY-white.png
   preview_2d_transparent: ../../../assets/previews/2d/review_ready/MODEL_ENDOSOME_EARLY-transparent.png
+  preview_3d_white: ../../../assets/previews/3d/review_ready/MODEL_ENDOSOME_EARLY-white.png
+  preview_3d_transparent: ../../../assets/previews/3d/review_ready/MODEL_ENDOSOME_EARLY-transparent.png
 views:
-  conventional_2d: blender/components/early-endosome-01/early-endosome-2d-0.1.0.blend
-  cutaway_3d: blender/components/early-endosome-01/early-endosome-3d-0.1.0.blend
-preview_directory: renders/components/early-endosome-01
+  conventional_2d: blender/components/early-endosome-02/early-endosome-2d-0.2.0.blend
+  cutaway_3d: blender/components/early-endosome-02/early-endosome-3d-0.2.0.blend
+preview_directory: renders/components/early-endosome-02
 representation:
   vacuolar_domain: One large electron-lucent sorting domain.
-  tubular_domains: Three narrow continuous extensions. They represent recycling-capable membrane domains.
-  intraluminal_vesicles: One small optional profile. It prevents a false claim that early endosomes never contain an intraluminal vesicle.
+  tubular_domains: Two narrow continuous extensions. They represent recycling-capable membrane domains.
+  intraluminal_vesicles: Omitted to focus on the shared vacuolar and tubular lumen. This omission does not imply that early endosomes cannot contain them.
   lumen: Visible in the 2D section and the 3D display cut.
+  paired_geometry: The 2D outline is the actual central section of the 3D source surface.
+  complete_alternative: The 3D file contains a hidden collection with the complete closed membrane model.
   text: none
 constraints:
   - The vacuolar domain MUST remain larger than the tubular domains.
@@ -28,7 +36,7 @@ constraints:
   - The component MUST NOT imply one fixed cargo route or transport direction.
 simplifications:
   - This is one generic mammalian early endosome, not a measured reconstruction.
-  - Shape, scale, membrane thickness, tubule count, and the single intraluminal vesicle are schematic.
+  - Shape, scale and tubule count are schematic. Membrane thickness is enlarged for readability.
   - The 3D cut is a display convention, not a biological opening.
   - Cargo, coats, Rab4, Rab5, EEA1, motors, cytoskeleton, pH, and membrane microdomains are omitted.
 sources:
@@ -44,4 +52,8 @@ sources:
     doi: 10.1091/mbc.12.11.3703
     url: https://pmc.ncbi.nlm.nih.gov/articles/PMC60287/
     role: Primary morphological evidence for electron-lucent vacuoles with few internal vesicles and numerous narrow tubules.
-human_scientific_review: Pending review of the vacuole-to-tubule proportions and the single intraluminal vesicle.
+geometry_checks:
+  - The complete source surface MUST be manifold and have one connected component.
+  - The central section MUST have one continuous boundary loop.
+  - Both scenes MUST contain no text objects.
+human_scientific_review: Pending human review of the new morphology and its pedagogical clarity.

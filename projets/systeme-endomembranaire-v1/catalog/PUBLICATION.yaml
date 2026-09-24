@@ -180,14 +180,17 @@ review_ready:
       - assets/previews/2d/review_ready/MODEL_ERGIC_GENERIC-white.png
       - assets/previews/2d/review_ready/MODEL_ERGIC_GENERIC-transparent.png
   MODEL_ENDOSOME_EARLY:
-    version: 0.1.0
+    version: 0.2.0
     manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_ENDOSOME_EARLY.yaml
     blend:
-      - assets/review_ready/early-endosome-2d-0.1.0.blend
-      - assets/review_ready/early-endosome-3d-0.1.0.blend
+      - assets/review_ready/early-endosome-2d-0.2.0.blend
+      - assets/review_ready/early-endosome-3d-0.2.0.blend
     previews_2d:
       - assets/previews/2d/review_ready/MODEL_ENDOSOME_EARLY-white.png
       - assets/previews/2d/review_ready/MODEL_ENDOSOME_EARLY-transparent.png
+    previews_3d:
+      - assets/previews/3d/review_ready/MODEL_ENDOSOME_EARLY-white.png
+      - assets/previews/3d/review_ready/MODEL_ENDOSOME_EARLY-transparent.png
   MODEL_FUSION_PORE_TEXTBOOK:
     version: 0.1.0
     manifest: projets/systeme-endomembranaire-v1/catalog/components/MODEL_FUSION_PORE_TEXTBOOK.yaml
