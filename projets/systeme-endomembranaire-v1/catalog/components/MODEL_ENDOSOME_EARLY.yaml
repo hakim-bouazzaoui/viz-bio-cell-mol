@@ -1,0 +1,47 @@
+asset_id: MODEL_ENDOSOME_EARLY
+version: 0.1.0
+category: MODEL
+review_status: REVIEW_READY
+audience: First-year health-science students
+pedagogical_role: Show the early endosome as a sorting compartment with a vacuolar domain and narrow tubular recycling domains.
+generator: scripts/build_early_endosome.py
+published_review_assets:
+  conventional_2d: ../../../assets/review_ready/early-endosome-2d-0.1.0.blend
+  cutaway_3d: ../../../assets/review_ready/early-endosome-3d-0.1.0.blend
+  preview_2d_white: ../../../assets/previews/2d/review_ready/MODEL_ENDOSOME_EARLY-white.png
+  preview_2d_transparent: ../../../assets/previews/2d/review_ready/MODEL_ENDOSOME_EARLY-transparent.png
+views:
+  conventional_2d: blender/components/early-endosome-01/early-endosome-2d-0.1.0.blend
+  cutaway_3d: blender/components/early-endosome-01/early-endosome-3d-0.1.0.blend
+preview_directory: renders/components/early-endosome-01
+representation:
+  vacuolar_domain: One large electron-lucent sorting domain.
+  tubular_domains: Three narrow continuous extensions. They represent recycling-capable membrane domains.
+  intraluminal_vesicles: One small optional profile. It prevents a false claim that early endosomes never contain an intraluminal vesicle.
+  lumen: Visible in the 2D section and the 3D display cut.
+  text: none
+constraints:
+  - The vacuolar domain MUST remain larger than the tubular domains.
+  - Tubular extensions MUST remain continuous with the vacuolar domain.
+  - The component MUST NOT look like a Golgi stack, an ERGIC cluster, or a lysosome.
+  - The component MUST NOT show enough intraluminal vesicles to look like a multivesicular body.
+  - The component MUST NOT imply one fixed cargo route or transport direction.
+simplifications:
+  - This is one generic mammalian early endosome, not a measured reconstruction.
+  - Shape, scale, membrane thickness, tubule count, and the single intraluminal vesicle are schematic.
+  - The 3D cut is a display convention, not a biological opening.
+  - Cargo, coats, Rab4, Rab5, EEA1, motors, cytoskeleton, pH, and membrane microdomains are omitted.
+sources:
+  - citation: de Wit H et al. Synaptic Vesicles Form by Budding from Tubular Extensions of Sorting Endosomes in PC12 Cells. Molecular Biology of the Cell. 1999;10:4163-4176.
+    doi: 10.1091/mbc.10.12.4163
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC25750/
+    role: Primary ultrastructural evidence for early-endosome vacuolar and tubulovesicular subdomains and for sorting into tubular extensions.
+  - citation: D'Souza RS et al. Rab4 Orchestrates a Small GTPase Cascade for Recruitment of Adaptor Proteins to Early Endosomes. Current Biology. 2014;24:1187-1198.
+    doi: 10.1016/j.cub.2014.04.003
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4059052/
+    role: Primary live-cell evidence that Rab4 domains form dynamic tubular extensions from early endosomes.
+  - citation: de Wit H et al. Rab4 Regulates Formation of Synaptic-like Microvesicles from Early Endosomes in PC12 Cells. Molecular Biology of the Cell. 2001;12:3703-3715.
+    doi: 10.1091/mbc.12.11.3703
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC60287/
+    role: Primary morphological evidence for electron-lucent vacuoles with few internal vesicles and numerous narrow tubules.
+human_scientific_review: Pending review of the vacuole-to-tubule proportions and the single intraluminal vesicle.
