@@ -1,7 +1,7 @@
 asset_id: MODEL_ENDOSOME_EARLY
 version: 0.2.0
 category: MODEL
-review_status: REVIEW_READY
+review_status: VALIDATED
 audience: First-year health-science students
 pedagogical_role: Show the early endosome as a sorting compartment with a vacuolar domain and narrow tubular recycling domains.
 generator: scripts/build_early_endosome_v2.py
@@ -9,13 +9,13 @@ supersedes:
   version: 0.1.0
   status: DEPRECATED
   reason: User rejected the visual design. The 2D membrane obscured the tubule junctions. Do not reuse this version.
-published_review_assets:
-  conventional_2d: ../../../assets/review_ready/early-endosome-2d-0.2.0.blend
-  cutaway_3d: ../../../assets/review_ready/early-endosome-3d-0.2.0.blend
-  preview_2d_white: ../../../assets/previews/2d/review_ready/MODEL_ENDOSOME_EARLY-white.png
-  preview_2d_transparent: ../../../assets/previews/2d/review_ready/MODEL_ENDOSOME_EARLY-transparent.png
-  preview_3d_white: ../../../assets/previews/3d/review_ready/MODEL_ENDOSOME_EARLY-white.png
-  preview_3d_transparent: ../../../assets/previews/3d/review_ready/MODEL_ENDOSOME_EARLY-transparent.png
+published_validated_assets:
+  conventional_2d: ../../../assets/cell_components/early-endosome-2d-0.2.0.blend
+  cutaway_3d: ../../../assets/cell_components/early-endosome-3d-0.2.0.blend
+  preview_2d_white: ../../../assets/previews/2d/validated/MODEL_ENDOSOME_EARLY-white.png
+  preview_2d_transparent: ../../../assets/previews/2d/validated/MODEL_ENDOSOME_EARLY-transparent.png
+  preview_3d_white: ../../../assets/previews/3d/validated/MODEL_ENDOSOME_EARLY-white.png
+  preview_3d_transparent: ../../../assets/previews/3d/validated/MODEL_ENDOSOME_EARLY-transparent.png
 views:
   conventional_2d: blender/components/early-endosome-02/early-endosome-2d-0.2.0.blend
   cutaway_3d: blender/components/early-endosome-02/early-endosome-3d-0.2.0.blend
@@ -56,4 +56,4 @@ geometry_checks:
   - The complete source surface MUST be manifold and have one connected component.
   - The central section MUST have one continuous boundary loop.
   - Both scenes MUST contain no text objects.
-human_scientific_review: Pending human review of the new morphology and its pedagogical clarity.
+human_scientific_review: Approved by the user on 2026-09-24 after viewing the paired 2D and 3D renders.
