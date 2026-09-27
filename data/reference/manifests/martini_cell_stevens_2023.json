@@ -1,0 +1,82 @@
+{
+  "checked_on": "2026-09-27",
+  "source_id": "STEVENS_2023_SYN3A",
+  "article": {
+    "title": "Molecular dynamics simulation of an entire cell",
+    "type": "perspective",
+    "doi": "10.3389/fchem.2023.1106495",
+    "url": "https://www.frontiersin.org/journals/chemistry/articles/10.3389/fchem.2023.1106495/full",
+    "license": "CC BY for the article content",
+    "result_status": "Whole-cell initial structure and Blender render; no full-cell MD trajectory reported"
+  },
+  "published_model": {
+    "cell": "JCVI-syn3A",
+    "cell_type": "minimal bacterium",
+    "diameter_nm_approx": 400,
+    "force_field": "Martini 2",
+    "chromosome_base_pairs": 543379,
+    "total_cg_beads_approx": 561000000,
+    "figure_2_lipids_approx": 1300000,
+    "figure_2_water_beads_approx": 447000000,
+    "full_cell_trajectory_available_from_article": false
+  },
+  "composition_repository": {
+    "url": "https://github.com/marrink-lab/Martini_Minimal_Cell",
+    "commit": "0912ab971ab2e5f2ef2c0da08e1b9611383f13c1",
+    "file_url": "https://raw.githubusercontent.com/marrink-lab/Martini_Minimal_Cell/0912ab971ab2e5f2ef2c0da08e1b9611383f13c1/composition.json",
+    "local_ignored_path": "data/reference/external_data/martini_minimal_cell/composition.json",
+    "sha256": "172cda86c6fed2bb05a93db7ecc4a4a00e9b4ad6ece5fc0a5fa93004b2f50c40",
+    "license_status": "No repository license declared in GitHub metadata",
+    "contents": "Composition counts and source references; no complete coordinates, topology, or trajectory",
+    "parse_status": "Invalid JSON; one envelope closing brace is missing before Cytosol",
+    "source_key_spelling": "Envlope",
+    "audit_script": "scripts/audit_martini_syn3a_composition.py",
+    "audit_only_counts": {
+      "lipids_total": 656147,
+      "water_beads": 428066643,
+      "membrane_protein_catalog_copies": 2200,
+      "metabolite_catalog_copies": 1699684
+    },
+    "comparison_status": "The lipid and water totals differ from Figure 2; cause not established"
+  },
+  "related_tool_repositories": [
+    {
+      "name": "Martinize2/Vermouth",
+      "url": "https://github.com/marrink-lab/vermouth-martinize",
+      "local_ignored_path": "data/reference/external_code/martini_ecosystem/vermouth-martinize",
+      "commit": "a9b62eed6eec028c486ab6369a13cdd9c31f4561",
+      "license_status": "Apache-2.0 LICENSE file",
+      "role": "Protein coarse-graining"
+    },
+    {
+      "name": "Polyply",
+      "url": "https://github.com/marrink-lab/polyply_1.0",
+      "local_ignored_path": "data/reference/external_code/martini_ecosystem/polyply_1.0",
+      "commit": "38d4d5424e1ef35c86e7cb8532fbd86ecf997221",
+      "license_status": "Apache-2.0 LICENSE file",
+      "role": "Polymer topology and coordinates"
+    },
+    {
+      "name": "TS2CG",
+      "url": "https://github.com/marrink-lab/TS2CG1.1",
+      "local_ignored_path": "data/reference/external_code/martini_ecosystem/TS2CG1.1",
+      "commit": "a5ee11888e4cda110bc69410df7070ef66090adc",
+      "license_status": "No root license file found in the retrieved revision",
+      "role": "Membrane construction"
+    },
+    {
+      "name": "Bentopy",
+      "url": "https://github.com/marrink-lab/bentopy",
+      "local_ignored_path": "data/reference/external_code/martini_ecosystem/bentopy",
+      "commit": "4fdaa7e346e2f0cf51c2e3b92cd124b70636a53c",
+      "license_status": "Apache-2.0 LICENSE.txt file",
+      "role": "Spatial component packing"
+    }
+  ],
+  "code_audit": {
+    "downloaded_shallow_clones": true,
+    "installed": false,
+    "executed": false,
+    "exact_2023_tool_revisions_identified": false
+  }
+}

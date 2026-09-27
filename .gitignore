@@ -69,6 +69,7 @@ data/reference/sequences/*
 data/reference/trajectories/*
 !data/reference/trajectories/.gitkeep
 data/reference/external_code/
+data/reference/external_data/
 data/reference/supplements/
 
 # Common MD trajectories/topologies

@@ -6,7 +6,7 @@
 
 | Méthode | Question adaptée | Résultat à montrer | Limite à rendre visible |
 | --- | --- | --- | --- |
-| Dynamique moléculaire | Comment un système moléculaire évolue-t-il dans les conditions simulées ? | Positions atomiques ou particules à gros grains au cours du temps. | Le champ de force, l'échelle de temps et l'échantillonnage limitent l'interprétation. Voir [l'analyse des deux articles](DYNAMIQUE_MOLECULAIRE_SOURCES_2016_2017.md). |
+| Dynamique moléculaire | Comment un système moléculaire évolue-t-il dans les conditions simulées ? | Positions atomiques ou particules à gros grains au cours du temps. | Le champ de force, l'échelle de temps et l'échantillonnage limitent l'interprétation. Une structure initiale préparée pour MD n'est pas une trajectoire. Voir [Chavent–Shen](DYNAMIQUE_MOLECULAIRE_SOURCES_2016_2017.md) et [Stevens–JCVI-syn3A](CELLULE_ENTIERE_MARTINI_STEVENS_2023.md). |
 | Docking moléculaire | Quelle pose d'un ligand est compatible avec un site et un protocole de calcul ? | Poses candidates, contacts et score du modèle. | Une pose ou un score ne démontre pas une liaison expérimentale, une affinité mesurée ou une voie de liaison dans le temps. |
 | Modélisation PBPK | Comment une substance se distribue-t-elle entre les organes au cours du temps ? | Concentrations et expositions simulées par compartiment. | Les paramètres physiologiques, les données du composé, la population et la validation définissent la portée du résultat. |
 | Modélisation QSAR | Quelle propriété ou activité un modèle prédit-il à partir de la structure chimique ? | Prédiction et incertitude pour une molécule. | La prédiction est limitée au domaine d'applicabilité et au jeu de données utilisés. |

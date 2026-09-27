@@ -11,7 +11,7 @@ learning:
 
 model:
   family: "" # MD, DOCKING, PBPK, QSAR, CFD, KINETICS, AGENT_BASED, MONTE_CARLO
-  execution_status: "" # NOT_RUN, PUBLISHED_FIGURES_ONLY, AUTHOR_OUTPUT, REPRODUCED, NEW_RUN
+  execution_status: "" # NOT_RUN, STARTING_STRUCTURE_ONLY, PUBLISHED_FIGURES_ONLY, AUTHOR_OUTPUT, REPRODUCED, NEW_RUN
   publication_doi: ""
   code_repository: ""
   code_revision: ""

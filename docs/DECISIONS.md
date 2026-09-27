@@ -59,3 +59,10 @@ Ces choix seront faits après les premiers démonstrateurs techniques.
 6. Un adaptateur versionné relie les données calculées aux objets Blender et SVG. Il conserve les identifiants, unités, temps, sélections et conversions. Les sorties graphiques ne remplacent pas les données natives.
 7. Les nouveaux composants sont d'abord revus en statique. Pour le projet endomembranaire, les vues Blender 2D et 3D portent le même état biologique et la même palette. Un SVG scientifique doit rester éditable quand il est pertinent.
 8. Une première candidature de comparaison chitosane–C3 est documentée en `DRAFT`. Sans topologie ni trajectoire des auteurs, elle ne peut produire que des composants `MODEL` statiques.
+
+## 2026-09-27 — Article sur le modèle Martini de JCVI-syn3A
+
+1. La figure Blender de Stevens et al. (2023) montre une structure initiale construite. L'article n'établit aucune trajectoire MD de la cellule entière. Tout mouvement ajouté depuis cette seule figure reste `ILLUSTRATION`.
+2. JCVI-syn3A est une bactérie minimale. Son architecture ne sert pas de modèle au système endomembranaire eucaryote.
+3. Le fichier public `composition.json` est gardé brut hors Git. Sa syntaxe invalide et les écarts avec les totaux publiés sont documentés. Le script d'audit ne répare ce fichier qu'en mémoire et ne valide pas les nombres pour une scène finale.
+4. Les copies des outils Martini servent à examiner la méthode. Leur révision actuelle ne représente pas automatiquement la révision employée en 2023.

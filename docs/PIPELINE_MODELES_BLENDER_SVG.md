@@ -123,14 +123,15 @@ Les étapes ci-dessous définissent des sorties contrôlables. Elles ne choisiss
 
 **MCell/CellBlender :** enregistrer espèces, géométrie, coefficients de diffusion, réactions, constantes, conditions initiales, pas ou durée, graine et sorties. La vue Blender peut exploiter les positions simulées ; le SVG peut représenter le réseau de réactions et les séries agrégées. Vérifier la topologie de la géométrie et les quantités de molécules avant d'interpréter les trajectoires. Une animation de particules créée seulement dans Geometry Nodes n'est pas une sortie MCell.
 
-## 6. Correspondance avec les deux articles étudiés
+## 6. Correspondance avec les articles étudiés
 
 | Source | Ce qui peut entrer dans la chaîne aujourd'hui | Première sortie révisable | Condition pour un mouvement `DATA` |
 | --- | --- | --- | --- |
 | Chavent et al. 2016 | Revue des échelles de MD et liste d'études primaires ; aucun système ni trajectoire propre à la revue. | Choix documenté d'une question, d'un système primaire et d'une représentation 2D/3D. Les composants locaux AQP1 et bicouche peuvent servir de prototypes après vérification de leur adéquation. | Obtenir la topologie et la trajectoire du système effectivement montré, puis vérifier composition, temps et analyses. |
 | Shen et al. 2017 | Paramètres déclarés, analyses et instantanés de douze systèmes chitosane–ADN ; annexe officielle locale. | Comparaison statique des trois états des amines pour un brin choisi, en vues Blender 2D/3D et en SVG schématique. Ces objets sont `MODEL`. | Obtenir les fichiers de préparation, les topologies et la trajectoire du système choisi ; refaire les contrôles quantitatifs. |
+| Stevens et al. 2023 | Modèle initial de la bactérie minimale JCVI-syn3A, rendu avec Blender ; composition JSON publique à auditer. | Vues statiques 2D/3D de l'architecture bactérienne et SVG de la chaîne d'intégration des sources. Une reconstruction simplifiée est `MODEL`. | Obtenir les coordonnées, la topologie et une véritable trajectoire du même système ; la figure publiée ne contient pas de dynamique MD complète. |
 
-Le [dossier des articles](DYNAMIQUE_MOLECULAIRE_SOURCES_2016_2017.md) donne les limites précises, l'état des fichiers et les décisions de représentation.
+Lire le [dossier Chavent–Shen](DYNAMIQUE_MOLECULAIRE_SOURCES_2016_2017.md) et le [dossier Stevens–JCVI-syn3A](CELLULE_ENTIERE_MARTINI_STEVENS_2023.md) pour les limites, les fichiers et les décisions de représentation propres à chaque source.
 
 ## 7. Critères de validation d'un module fondé sur un calcul
 

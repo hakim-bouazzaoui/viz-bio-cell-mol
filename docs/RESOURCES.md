@@ -383,7 +383,9 @@ Le storyboard doit être construit à partir de cette hiérarchie de preuves ava
 ## 13. Simulations et modèles pour de futures animations
 
 - [Lecture critique de Chavent et al. (2016) et Shen et al. (2017)](DYNAMIQUE_MOLECULAIRE_SOURCES_2016_2017.md) : portée scientifique, disponibilité du code et des données, règles d'animation.
+- [Cellule entière Martini de Stevens et al. (2023)](CELLULE_ENTIERE_MARTINI_STEVENS_2023.md) : modèle initial de JCVI-syn3A, code de construction, audit de la composition et traduction Blender/SVG.
 - [Choix des méthodes de modélisation](METHODES_DE_MODELISATION_POUR_ANIMATIONS.md) : docking, PBPK, QSAR, CFD hémodynamique, cinétique cellulaire et Monte Carlo.
 - [Pipeline calcul scientifique → Blender et SVG](PIPELINE_MODELES_BLENDER_SVG.md) : données natives, adaptateurs, vues 2D/3D, SVG éditable, synchronisation et validation.
 - [Manifeste des deux articles et des fichiers récupérés](../data/reference/manifests/md_sources_2016_2017.json) : DOI, URL, révision et empreintes SHA-256.
+- [Manifeste Stevens–JCVI-syn3A](../data/reference/manifests/martini_cell_stevens_2023.json) et [script d'audit de la composition](../scripts/audit_martini_syn3a_composition.py) : fichier source, révisions des outils et écarts de comptage.
 - [Modèle de manifeste pour une simulation](../data/reference/manifests/simulation_visualization_template.yaml) et [exemple de candidature Shen C3](../data/reference/manifests/shen_2017_c3_visualization_candidate.yaml) : provenance, limites et livrables avant production.
