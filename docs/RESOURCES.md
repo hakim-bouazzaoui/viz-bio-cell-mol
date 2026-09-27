@@ -1,6 +1,6 @@
 # Ressources
 
-**Vérifiées le 2026-09-09.**
+**Socle vérifié le 2026-09-09 ; méthodes de simulation ajoutées le 2026-09-27.**
 
 Ce document privilégie les documentations officielles, les bases curatées et les ressources scientifiques de référence.
 
@@ -379,3 +379,11 @@ publication primaire → mécanisme précis si nécessaire
 ```
 
 Le storyboard doit être construit à partir de cette hiérarchie de preuves avant la mise en scène Blender.
+
+## 13. Simulations et modèles pour de futures animations
+
+- [Lecture critique de Chavent et al. (2016) et Shen et al. (2017)](DYNAMIQUE_MOLECULAIRE_SOURCES_2016_2017.md) : portée scientifique, disponibilité du code et des données, règles d'animation.
+- [Choix des méthodes de modélisation](METHODES_DE_MODELISATION_POUR_ANIMATIONS.md) : docking, PBPK, QSAR, CFD hémodynamique, cinétique cellulaire et Monte Carlo.
+- [Pipeline calcul scientifique → Blender et SVG](PIPELINE_MODELES_BLENDER_SVG.md) : données natives, adaptateurs, vues 2D/3D, SVG éditable, synchronisation et validation.
+- [Manifeste des deux articles et des fichiers récupérés](../data/reference/manifests/md_sources_2016_2017.json) : DOI, URL, révision et empreintes SHA-256.
+- [Modèle de manifeste pour une simulation](../data/reference/manifests/simulation_visualization_template.yaml) et [exemple de candidature Shen C3](../data/reference/manifests/shen_2017_c3_visualization_candidate.yaml) : provenance, limites et livrables avant production.

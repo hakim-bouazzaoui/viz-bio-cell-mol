@@ -48,3 +48,14 @@ Ces choix seront faits après les premiers démonstrateurs techniques.
 8. L'identité graphique est commune à tous les composants et à toutes les animations.
 9. Les tutoriels Blender sont des sources de méthode. Les sources scientifiques gouvernent la morphologie et l'interprétation.
 10. Pour le système endomembranaire, `GN_PHOSPHOLIPID_BILAYER` est le prochain composant à construire. Il doit fixer le niveau d'abstraction commun des membranes.
+
+## 2026-09-27 — Intégration des méthodes de simulation
+
+1. Les deux articles de 2016 et 2017 servent de sources scientifiques et de points de départ pour retrouver des données. Ils ne fournissent pas, à eux seuls, une animation reproductible.
+2. Le script interne, les topologies et les trajectoires de Shen et al. ne sont pas présents dans l'article ou son annexe. Toute reproduction exacte reste en attente de ces fichiers.
+3. Les fichiers MemProtMD récupérés sont du code connexe. Ils ne sont pas attribués aux deux articles. Ils restent hors Git tant que leur licence n'est pas clarifiée.
+4. Les futurs projets peuvent envisager docking, PBPK, QSAR, CFD hémodynamique, cinétique cellulaire et Monte Carlo. La question pédagogique et les données disponibles déterminent la méthode.
+5. Une sortie de modèle garde son étiquette de simulation et ses limites. Un mouvement reconstruit sans trajectoire source est classé `MODEL` ou `ILLUSTRATION`.
+6. Un adaptateur versionné relie les données calculées aux objets Blender et SVG. Il conserve les identifiants, unités, temps, sélections et conversions. Les sorties graphiques ne remplacent pas les données natives.
+7. Les nouveaux composants sont d'abord revus en statique. Pour le projet endomembranaire, les vues Blender 2D et 3D portent le même état biologique et la même palette. Un SVG scientifique doit rester éditable quand il est pertinent.
+8. Une première candidature de comparaison chitosane–C3 est documentée en `DRAFT`. Sans topologie ni trajectoire des auteurs, elle ne peut produire que des composants `MODEL` statiques.

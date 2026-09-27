@@ -250,6 +250,14 @@ Documenter au minimum :
 - nombre d'itérations / durée simulée ;
 - graine aléatoire si la reproductibilité l'exige.
 
+### Autres méthodes de calcul
+
+Avant une animation issue d'un modèle, consulter `docs/METHODES_DE_MODELISATION_POUR_ANIMATIONS.md` et `docs/PIPELINE_MODELES_BLENDER_SVG.md`. Le second document fixe le passage des données calculées aux composants Blender, aux SVG et aux exports. Utiliser `data/reference/manifests/simulation_visualization_template.yaml` pour tracer les unités, les temps, les versions et les choix graphiques.
+
+Selon la question, l'agent PEUT étudier le docking moléculaire, la modélisation PBPK ou QSAR, la CFD hémodynamique, la cinétique biochimique, les modèles multicellulaires par agents et les méthodes Monte Carlo.
+
+L'agent DOIT choisir la méthode d'après la question, les données disponibles et les limites du modèle. Il DOIT conserver la provenance du code, des paramètres et des résultats. Il NE DOIT PAS présenter une pose de docking, une prédiction QSAR, une courbe PBPK ou une ligne de courant CFD comme une trajectoire biologique observée.
+
 ## 9. Geometry Nodes
 
 Privilégier des Node Groups paramétriques et réutilisables.

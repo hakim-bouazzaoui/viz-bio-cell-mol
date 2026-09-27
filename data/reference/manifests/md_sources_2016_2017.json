@@ -1,0 +1,48 @@
+{
+  "checked_on": "2026-09-27",
+  "sources": [
+    {
+      "id": "CHAVENT_2016",
+      "type": "review",
+      "doi": "10.1016/j.sbi.2016.06.007",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5404110/",
+      "license": "CC BY 4.0 for article content",
+      "article_code_status": "No code repository or trajectory supplied by the review"
+    },
+    {
+      "id": "SHEN_2017",
+      "type": "primary_simulation_study",
+      "doi": "10.1038/s41598-017-05197-0",
+      "url": "https://www.nature.com/articles/s41598-017-05197-0",
+      "license": "CC BY 4.0 for article content",
+      "article_code_status": "The internal preparation script, topologies, and trajectories were not supplied",
+      "supplement": {
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41598-017-05197-0/MediaObjects/41598_2017_5197_MOESM1_ESM.docx",
+        "local_ignored_path": "data/reference/supplements/chitosan-shen-2017-supplement.docx",
+        "sha256": "0e2a819eaa3d79482a62d56ccd0b9e864123d5ff019543bc1da509ee65e3759f",
+        "content": "Figures S1-S16 and captions; no simulation code or trajectory identified"
+      }
+    }
+  ],
+  "related_code": [
+    {
+      "name": "MemProtMD",
+      "repository": "https://github.com/pstansfeld/MemProtMD",
+      "commit": "18b7dbdd43453bf99f7f1554f17d825907c05d27",
+      "relationship": "Code for a resource cited by CHAVENT_2016; not code for either article",
+      "license_status": "No license declared in GitHub repository metadata on 2026-09-27",
+      "files": [
+        {
+          "path": "MemProtMD_Membrane.ipynb",
+          "local_ignored_path": "data/reference/external_code/memprotmd/MemProtMD_Membrane.ipynb",
+          "sha256": "97398573489e54a865330f050c5b23420697e730c8338b8b30e3bc884228f0b0"
+        },
+        {
+          "path": "lipid-analysis.py",
+          "local_ignored_path": "data/reference/external_code/memprotmd/lipid-analysis.py",
+          "sha256": "49c4753aaa67d1f5a6b385c85847a12a3743847f8e0aace45c72f3054846c79a"
+        }
+      ]
+    }
+  ]
+}

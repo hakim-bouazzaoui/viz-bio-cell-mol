@@ -1,0 +1,102 @@
+schema_version: 1
+project_id: ""
+scene_id: ""
+status: DRAFT
+
+learning:
+  audience: ""
+  question: ""
+  main_message: ""
+  why_animation_is_needed: ""
+
+model:
+  family: "" # MD, DOCKING, PBPK, QSAR, CFD, KINETICS, AGENT_BASED, MONTE_CARLO
+  execution_status: "" # NOT_RUN, PUBLISHED_FIGURES_ONLY, AUTHOR_OUTPUT, REPRODUCED, NEW_RUN
+  publication_doi: ""
+  code_repository: ""
+  code_revision: ""
+  code_license: ""
+  engine: ""
+  engine_version: ""
+  equations_or_rules: ""
+  input_data: []
+  parameters_file: ""
+  parameters_sha256: ""
+  assumptions: []
+  comparison_with_observations: ""
+  output_data: []
+  validity_limits: []
+  random_seed: null
+  replicate_count: null
+
+source_files: []
+# Each item: id, url_or_path, sha256, format, native_units, access_date, license, role.
+# Use UNKNOWN when a value is not established. Do not invent a value.
+
+preparation:
+  script: ""
+  script_revision: ""
+  selection: ""
+  periodic_boundary_handling: ""
+  alignment: ""
+  resampling_rule: ""
+  derived_files: []
+
+time_mapping:
+  native_time_unit: ""
+  first_native_time: null
+  last_native_time: null
+  display_fps: null
+  mapping_file: ""
+  interpolation: ""
+  smoothing: ""
+  speed_change: ""
+
+representations: []
+# Each item: object_id, class, source_id, source_kind, native_unit,
+# scene_unit, selection, visual_encoding, simplification, visual_risk.
+# source_kind: MEASURED, SIMULATED, PREDICTED, SCHEMATIC.
+
+components:
+  static_components_used: []
+  new_component_id: ""
+  paired_2d_3d_required: false
+  shared_biological_state: ""
+  shared_color_map: ""
+  review_status: DRAFT
+
+blender:
+  version: ""
+  molecular_nodes_version: ""
+  generator: ""
+  source_blend_2d: ""
+  source_blend_3d: ""
+  external_session_files: []
+  camera: ""
+  level_of_detail: TEACHING
+  text_objects_in_components: 0
+
+svg:
+  status: PENDING # EDITABLE, SVG_NON_PERTINENT, PENDING
+  generator: ""
+  output: ""
+  shared_layout_source: ""
+  contains_embedded_raster: false
+  quantitative_source: ""
+  note: ""
+
+exports: []
+# Each item: format, path, resolution, transparent, time_or_state, target_context.
+
+review:
+  source_checks_completed: false
+  units_checked: false
+  quantitative_result_checked: false
+  paired_views_checked: false
+  svg_editability_checked: false
+  reopened_with_dependencies: false
+  scientific_human: false
+  pedagogical_human: false
+  powerpoint_checked: false
+  reviewer: ""
+  review_date: ""

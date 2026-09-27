@@ -144,6 +144,8 @@ Exemples :
 - changement d'état moléculaire ;
 - compétition entre réactions.
 
+Pour les autres méthodes de calcul, suivre le [choix des méthodes](METHODES_DE_MODELISATION_POUR_ANIMATIONS.md), puis le [pipeline Blender et SVG](PIPELINE_MODELES_BLENDER_SVG.md). Ce pipeline conserve les données natives, les unités et le temps avant de produire les composants et les exports.
+
 ## 3. Choisir la représentation avant de construire
 
 Blender est l'outil de production, mais la 3D n'est pas une obligation.

@@ -1,0 +1,140 @@
+schema_version: 1
+project_id: FUTURE_CHITOSAN_DNA
+scene_id: SHEN_2017_C3_STATIC_COMPARISON
+status: DRAFT
+
+learning:
+  audience: "To define in the project storyboard"
+  question: "How does the chitosan amine state affect association with C3 ssDNA in the published simulation systems?"
+  main_message: "The published simulations compare three fixed amine states under defined conditions."
+  why_animation_is_needed: "Not established. Review static views first."
+
+model:
+  family: MD
+  execution_status: PUBLISHED_FIGURES_ONLY
+  publication_doi: 10.1038/s41598-017-05197-0
+  code_repository: UNKNOWN
+  code_revision: UNKNOWN
+  code_license: UNKNOWN
+  engine: GROMACS
+  engine_version: 5.0.7
+  equations_or_rules: "Published force-field and simulation protocol; see the source dossier."
+  input_data:
+    - "Six chitosan chains with 10 units per chain in each system."
+    - "Twenty C3 ssDNA strands in each C3 system."
+    - "Three fixed chitosan amine states: acetylated, neutral and protonated."
+  parameters_file: UNAVAILABLE
+  parameters_sha256: UNKNOWN
+  assumptions:
+    - "The three amine states are idealized endpoints."
+    - "The protonation state is fixed during each run."
+  comparison_with_observations: "No experimental comparison is encoded in this visualization candidate."
+  output_data:
+    - "Published figures and supplementary snapshots only."
+  validity_limits:
+    - "No author topology or trajectory was supplied with the article."
+    - "The simulations contain short ssDNA strands, not cellular delivery."
+  random_seed: null
+  replicate_count: null
+
+source_files:
+  - id: SHEN_2017_ARTICLE
+    url_or_path: https://www.nature.com/articles/s41598-017-05197-0
+    sha256: UNKNOWN
+    format: HTML
+    native_units: "ns, nm and other units stated in the paper"
+    access_date: "2026-09-27"
+    license: "CC BY 4.0 for article content"
+    role: "Scientific claims and simulation protocol"
+  - id: SHEN_2017_SUPPLEMENT
+    url_or_path: data/reference/supplements/chitosan-shen-2017-supplement.docx
+    sha256: 0e2a819eaa3d79482a62d56ccd0b9e864123d5ff019543bc1da509ee65e3759f
+    format: DOCX
+    native_units: "Snapshot times in ns"
+    access_date: "2026-09-27"
+    license: "Check the article and supplement notices before reuse"
+    role: "Published figures S1-S16; no trajectory"
+
+preparation:
+  script: NOT_CREATED
+  script_revision: UNKNOWN
+  selection: "C3 systems; compare the three fixed amine states"
+  periodic_boundary_handling: NOT_APPLICABLE_TO_STATIC_SCHEME
+  alignment: NOT_APPLICABLE_TO_STATIC_SCHEME
+  resampling_rule: NONE
+  derived_files: []
+
+time_mapping:
+  native_time_unit: ns
+  first_native_time: null
+  last_native_time: null
+  display_fps: null
+  mapping_file: NONE
+  interpolation: NONE
+  smoothing: NONE
+  speed_change: NONE
+
+representations:
+  - object_id: MODEL_CHITOSAN_C3_THREE_STATES
+    class: MODEL
+    source_id: SHEN_2017_ARTICLE
+    source_kind: SCHEMATIC
+    native_unit: NOT_APPLICABLE
+    scene_unit: "Blender units"
+    selection: "Three chitosan amine states and C3 ssDNA"
+    visual_encoding: "Same palette in 2D Blender, 3D Blender and SVG"
+    simplification: "Draw chemical groups and short strands without author coordinates."
+    visual_risk: "The arrangement can look like an actual MD frame. Label it as a model in the final support."
+  - object_id: ILLUS_ASSOCIATION_ARROW
+    class: ILLUSTRATION
+    source_id: SHEN_2017_ARTICLE
+    source_kind: SCHEMATIC
+    native_unit: NOT_APPLICABLE
+    scene_unit: NOT_APPLICABLE
+    selection: "Optional summary arrow"
+    visual_encoding: "Separate editable SVG path or disabled Blender collection"
+    simplification: "Summarize association; do not show a molecular route."
+    visual_risk: "An animated arrow can imply measured kinetics."
+
+components:
+  static_components_used: []
+  new_component_id: MODEL_CHITOSAN_C3_THREE_STATES
+  paired_2d_3d_required: true
+  shared_biological_state: "Each paired view must show the same amine state and C3 system."
+  shared_color_map: TO_DEFINE
+  review_status: DRAFT
+
+blender:
+  version: TO_VERIFY
+  molecular_nodes_version: NOT_REQUIRED_FOR_SCHEMATIC
+  generator: NOT_CREATED
+  source_blend_2d: NOT_CREATED
+  source_blend_3d: NOT_CREATED
+  external_session_files: []
+  camera: "Orthographic 2D; 3D view to define"
+  level_of_detail: TEACHING
+  text_objects_in_components: 0
+
+svg:
+  status: PENDING
+  generator: NOT_CREATED
+  output: NOT_CREATED
+  shared_layout_source: NOT_CREATED
+  contains_embedded_raster: false
+  quantitative_source: "Published analyses only; no values digitized for this candidate"
+  note: "Use editable paths. Keep course text outside the Blender components."
+
+exports: []
+
+review:
+  source_checks_completed: false
+  units_checked: false
+  quantitative_result_checked: false
+  paired_views_checked: false
+  svg_editability_checked: false
+  reopened_with_dependencies: false
+  scientific_human: false
+  pedagogical_human: false
+  powerpoint_checked: false
+  reviewer: ""
+  review_date: ""
