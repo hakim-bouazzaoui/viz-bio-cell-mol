@@ -5,7 +5,7 @@ Instructions permanentes pour tout agent de code ou agent MCP travaillant dans c
 ## 0. Workflow de travail
 
 - La réflexion scientifique, la préparation des cours, les storyboards et la documentation des visualisations se font d'abord directement dans le dépôt GitHub.
-- L'application Codex intervient ensuite lorsque le projet est prêt pour la création ou la modification des visualisations dans Blender.
+- Un agent de code compatible peut intervenir lorsque le projet est prêt pour la création ou la modification des visualisations dans Blender.
 - Avant toute production Blender, respecter ce fichier, les manifestes scientifiques et les checklists du dépôt.
 - Décomposer chaque projet en composants graphiques statiques avant de construire ses animations.
 - Construire, revoir et valider un composant à la fois.
@@ -24,7 +24,83 @@ Ce dépôt produit des supports pédagogiques scientifiques. La priorité est :
 
 La qualité visuelle ne justifie jamais une représentation scientifiquement trompeuse.
 
-## 2. Rôle de l'agent
+## 2. Portabilité entre agents et environnements
+
+Ce fichier est la source de règles indépendante de l'agent. Il s'applique à
+Codex, Claude Code et tout autre agent qui peut lire le dépôt.
+
+### 2.1 Informations versionnées
+
+L'agent DOIT utiliser les informations présentes dans le dépôt, notamment :
+
+- `AGENTS.md` pour les règles permanentes ;
+- `docs/` pour les méthodes, décisions, checklists et règles scientifiques ;
+- `assets/COMPOSANTS.md` pour les composants réutilisables ;
+- `scripts/` pour les automatisations reproductibles ;
+- les manifestes du projet pour les sources, paramètres et simplifications.
+
+Une règle, une décision scientifique ou une procédure réutilisable ne DOIT
+PAS rester uniquement dans l'historique d'une conversation. L'agent DOIT la
+documenter dans le dépôt lorsqu'elle est nécessaire à la reproduction du
+projet.
+
+### 2.2 Capacités et accès locaux
+
+Le dépôt ne donne aucun accès externe. Chaque environnement d'agent DOIT être
+configuré séparément par l'utilisateur.
+
+- L'accès GitHub donne accès aux fichiers autorisés du dépôt, pas aux services
+  locaux ni aux données non versionnées.
+- Un serveur MCP, Blender, `bpy`, Molecular Nodes, CellBlender/MCell ou une
+  base scientifique peut être utilisé seulement s'il est installé, connecté et
+  autorisé dans l'environnement actif.
+- L'agent DOIT vérifier qu'une capacité est disponible avant de l'annoncer ou
+  de l'utiliser.
+- L'agent DOIT utiliser le niveau minimal d'accès nécessaire.
+- L'agent DOIT signaler une capacité absente. Il NE DOIT PAS prétendre qu'un
+  outil, une donnée ou une connexion est disponible sans vérification.
+
+### 2.3 Skills, mémoire et conversations
+
+Les skills, mémoires et historiques de conversation sont propres à leur
+plateforme. Ils ne se transfèrent pas automatiquement avec Git.
+
+- Un skill nécessaire au projet DOIT être décrit dans le dépôt sous forme de
+  procédure, script ou documentation, si cette description ne contient pas de
+  donnée sensible.
+- Les décisions utiles issues d'une conversation DOIVENT être résumées dans
+  `docs/DECISIONS.md` ou dans le manifeste concerné.
+- L'agent NE DOIT PAS dépendre d'une mémoire privée ou d'une conversation
+  antérieure pour appliquer une règle importante du projet.
+- L'agent PEUT utiliser ses instructions de plateforme si elles ne contredisent
+  pas ce fichier ni les règles scientifiques du dépôt.
+
+### 2.4 Secrets, données privées et autorisations
+
+Les secrets, autorisations et données privées ne sont jamais transférés par
+ce dépôt.
+
+- L'agent NE DOIT PAS lire, copier, afficher, consigner ou committer des mots
+  de passe, clés API, jetons, cookies, fichiers de configuration privés ou
+  historiques de conversation.
+- L'agent NE DOIT PAS demander une élévation de privilèges ou un accès à une
+  donnée externe sans nécessité explicite pour la tâche.
+- L'utilisateur DOIT autoriser séparément chaque intégration externe dans son
+  environnement d'agent.
+- Une configuration MCP versionnée DOIT être expurgée. Elle NE DOIT contenir
+  ni secret, ni chemin personnel, ni point de terminaison privé.
+
+### 2.5 Test d'environnement
+
+Avant une première production dans un nouvel environnement, l'agent DOIT :
+
+1. lire ce fichier et les documents applicables ;
+2. vérifier l'accès au dépôt ;
+3. vérifier les outils nécessaires à la tâche ;
+4. exécuter une action petite, réversible et non sensible ;
+5. documenter toute différence qui affecte la reproductibilité.
+
+## 3. Rôle de l'agent
 
 L'agent peut :
 
@@ -51,7 +127,7 @@ Avant une création importante, l'agent doit pouvoir formuler :
 - les éléments DATA / MODEL / ILLUSTRATION ;
 - les points qui nécessitent une validation scientifique humaine.
 
-## 3. DATA / MODEL / ILLUSTRATION
+## 4. DATA / MODEL / ILLUSTRATION
 
 Toute représentation importante doit être explicitement classable.
 
@@ -97,7 +173,7 @@ Documenter les simplifications importantes.
 
 Ne jamais présenter une illustration comme une donnée ou une simulation.
 
-## 4. Style de communication visuelle
+## 5. Style de communication visuelle
 
 Lire et appliquer `docs/VISUAL_COMMUNICATION_STYLE.md`.
 
@@ -118,7 +194,7 @@ Conséquences pratiques :
 - utiliser la couleur comme code informatif, pas comme décoration ;
 - masquer les éléments non nécessaires plutôt que de surcharger la scène.
 
-## 5. Règles scientifiques
+## 6. Règles scientifiques
 
 Avant de représenter un mécanisme :
 
@@ -138,7 +214,7 @@ Pour un variant :
 - ne pas déduire automatiquement un effet structural d'un simple changement d'acide aminé ;
 - ne pas représenter une perte/gain de fonction sans base scientifique adaptée au contexte.
 
-## 6. Molecular Nodes
+## 7. Molecular Nodes
 
 Préférer Molecular Nodes quand l'objet doit dériver de données de biologie structurale.
 
@@ -157,7 +233,7 @@ Pour une grosse structure :
 - réserver l'atomistique aux sélections locales quand elle apporte une information ;
 - ne pas afficher tous les atomes uniquement pour donner une impression de précision.
 
-## 7. CellBlender / MCell
+## 8. CellBlender / MCell
 
 Utiliser MCell quand l'objectif nécessite une véritable simulation spatiale de réaction-diffusion.
 
@@ -174,7 +250,7 @@ Documenter au minimum :
 - nombre d'itérations / durée simulée ;
 - graine aléatoire si la reproductibilité l'exige.
 
-## 8. Geometry Nodes
+## 9. Geometry Nodes
 
 Privilégier des Node Groups paramétriques et réutilisables.
 
@@ -196,7 +272,7 @@ Pour les assets complexes, prévoir lorsque pertinent des niveaux de détail com
 
 Les scènes et composants Blender de production ne doivent pas contenir de texte pédagogique. Les titres, labels et légendes sont ajoutés plus tard dans le support final. Un repère graphique nécessaire peut rester dans une collection `ILLUS_` séparée et désactivable.
 
-## 9. Nommage Blender
+## 10. Nommage Blender
 
 Préfixes recommandés :
 
@@ -219,7 +295,7 @@ GN_DNA_DOUBLE_HELIX
 CAM_MAIN_16x9
 ```
 
-## 10. Modifications par MCP
+## 11. Modifications par MCP ou interface d'automatisation
 
 Avant une modification complexe ou destructive :
 
@@ -231,7 +307,7 @@ Avant une modification complexe ou destructive :
 
 Les scripts importants doivent être enregistrés dans `scripts/` au lieu de rester uniquement dans l'historique de conversation.
 
-## 11. Exports
+## 12. Exports
 
 Un export pédagogique final doit être contrôlé selon `docs/REVIEW_CHECKLIST.md`.
 
@@ -239,7 +315,7 @@ Les rendus générés vont dans `renders/` et ne sont pas commités par défaut.
 
 Le rendu doit être évalué dans son contexte final : PowerPoint, image statique, vidéo ou autre support. Un effet lisible dans le viewport peut être inutile ou illisible sur une diapositive.
 
-## 12. Ressources externes
+## 13. Ressources externes
 
 Ne pas versionner aveuglément de gros fichiers PDB, AlphaFold ou MD.
 
@@ -253,7 +329,7 @@ Préférer un manifeste comportant :
 - licence/citation si nécessaire ;
 - rôle dans la scène.
 
-## 13. Données sensibles
+## 14. Données sensibles
 
 Aucune donnée patient identifiable ne doit être introduite dans les scènes, prompts, scripts, textures, noms de fichiers ou métadonnées.
 
