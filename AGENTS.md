@@ -14,7 +14,7 @@ Instructions permanentes pour tout agent de code ou agent MCP travaillant dans c
 
 ## 1. Finalité
 
-Ce dépôt produit des supports pédagogiques scientifiques. La priorité est :
+Le socle historique de ce dépôt produit des supports pédagogiques scientifiques. Le dépôt peut aussi cadrer des tâches visuelles professionnelles **non scientifiques** et des projets personnels/créatifs, sans les forcer à suivre le workflow Blender ou la nomenclature biologique. Pour les **contenus scientifiques**, la priorité reste :
 
 1. exactitude scientifique ;
 2. clarté pédagogique ;
@@ -99,6 +99,17 @@ Avant une première production dans un nouvel environnement, l'agent DOIT :
 3. vérifier les outils nécessaires à la tâche ;
 4. exécuter une action petite, réversible et non sensible ;
 5. documenter toute différence qui affecte la reproductibilité.
+
+### 2.6. Routage des tâches visuelles et skills externes optionnels
+
+Lire [`docs/OPTIONAL_VISUALIZATION_SKILLS.md`](docs/OPTIONAL_VISUALIZATION_SKILLS.md) lorsqu'une tâche pourrait bénéficier d'un skill du [catalogue BioTender « Visualization »](https://github.com/BioTender-max/awesome-bio-agent-skills#visualization) ou d'un autre outil spécialisé.
+
+- Décider **par projet** si l'objectif est scientifique, professionnel non biologique ou personnel/artistique, et s'il faut produire un graphique, une figure de manuscrit, une illustration, un schéma, un rendu 3D, une animation ou un interactif.
+- Ne pas considérer Blender/Molecular Nodes/MCell comme obligatoires hors de leur domaine utile. Pour une figure quantitative reproductible, consulter prioritairement [`scientific-figures`](https://github.com/hakim-bouazzaoui/scientific-figures) ; pour les scènes biologiques 3D et animations moléculaires, conserver le socle validé ici.
+- BioTender est un **index externe**, pas un fournisseur garanti de skills audités ou installés. Sélectionner uniquement les skills pertinents ; vérifier leur `SKILL.md`, le code source, les droits/licences, les dépendances et les accès demandés **avant utilisation**.
+- Aucun skill externe ne peut supplanter `AGENTS.md`, les autorisations utilisateur, les contraintes de sécurité, les règles sur les données cliniques ou la validation scientifique. Ne pas installer ni exécuter en masse.
+- Les règles **DATA / MODEL / ILLUSTRATION** restent obligatoires pour les scènes scientifiques ; elles ne doivent pas être imposées artificiellement à une affiche ou une illustration créative dépourvue de revendication scientifique.
+- Favoriser une **architecture modulaire et adaptable** : proposer l'outil approprié à la tâche, noter les justifications, conserver la provenance et vérifier le rendu avant livraison. Les exemples cités dans le guide ne sont pas des décisions figées.
 
 ## 3. Rôle de l'agent
 
