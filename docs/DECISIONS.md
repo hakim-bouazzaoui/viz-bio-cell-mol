@@ -1,5 +1,14 @@
 # Journal des décisions
 
+## 2026-11-15 — Skills optionnels de visualisation et ouverture à plusieurs usages
+
+1. Le dépôt `viz-bio-cell-mol` conserve son socle spécialisé en Blender, biologie cellulaire, génomique et animation pédagogique, mais peut aussi cadrer **d'autres visuels pour le travail ou les loisirs**. Aucun rendu 3D ou style scientifique n'est imposé par défaut aux demandes non biologiques.
+2. La rubrique [Visualization du catalogue BioTender](https://github.com/BioTender-max/awesome-bio-agent-skills#visualization) est ajoutée comme **source de compétences candidates**, à consulter seulement si elle apporte un intérêt à une tâche concrète. Aucun skill tiers n'est installé ou intégré par ce changement.
+3. Pour chaque tâche : identifier l'objectif, le médium, l'outil adapté et les ressources présentes ; vérifier la source, le `SKILL.md`, la licence, les dépendances, la sécurité et l'utilité d'un skill avant toute éventuelle adoption.
+4. Les figures quantitatives reproductibles continuent à relever en priorité du dépôt complémentaire `scientific-figures` ; la création d'une seconde implémentation concurrente dans ce dépôt est à éviter.
+5. Les règles de provenance, de validation et `DATA / MODEL / ILLUSTRATION` restent strictes pour le scientifique. Les projets créatifs personnels ne requièrent pas de taxonomie biologique artificielle.
+6. Référence opérationnelle et règles détaillées : [`docs/OPTIONAL_VISUALIZATION_SKILLS.md`](OPTIONAL_VISUALIZATION_SKILLS.md).
+
 ## 2026-09-09 — Architecture initiale
 
 ### Décisions retenues
