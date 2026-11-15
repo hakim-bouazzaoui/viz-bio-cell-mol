@@ -8,6 +8,14 @@ Création de supports pédagogiques scientifiques statiques et animés avec Blen
 
 **Usage :** enseignement en biologie cellulaire, génomique, génétique, protéomique, biologie structurale et oncologie moléculaire.
 
+## Périmètre élargi : plusieurs types de projets visuels
+
+Le dépôt conserve sa spécialisation initiale en **biologie cellulaire/moléculaire et animation scientifique**, mais peut aussi servir à cadrer des visualisations pour le travail (figures, infographies, schémas, supports de communication, présentation) et pour des **projets personnels ou loisirs créatifs** (illustrations, affiches, animations, compositions). Il ne faut pas traiter toute demande comme une scène biologique ou 3D.
+
+**Choisir l'outil selon la tâche**, en préservant les workflows Blender déjà validés. Pour les figures statistiques ou multipanneaux de publication, travailler de préférence avec le dépôt complémentaire [`scientific-figures`](https://github.com/hakim-bouazzaoui/scientific-figures) plutôt que d'en dupliquer le moteur. Pour les autres médias, sélectionner la méthode minimale suffisante (2D, vectoriel, 3D, animation, interactif).
+
+**Nouvelle ressource optionnelle :** le [catalogue BioTender « Visualization »](https://github.com/BioTender-max/awesome-bio-agent-skills#visualization). Consulter [`docs/OPTIONAL_VISUALIZATION_SKILLS.md`](docs/OPTIONAL_VISUALIZATION_SKILLS.md) pour les familles de skills pertinentes, les critères de sélection par projet, les restrictions de sécurité/licence et leur articulation avec les outils existants. Il ne s'agit **ni d'une dépendance obligatoire, ni d'un catalogue à installer en bloc**.
+
 ## Objectif
 
 Construire une bibliothèque de scènes, composants et workflows réutilisables permettant d'expliquer visuellement :
@@ -128,6 +136,7 @@ Exports
 - [`docs/PROMPT_LIBRARY.md`](docs/PROMPT_LIBRARY.md) — prompts de travail pour Astra/Codex.
 - [`docs/REVIEW_CHECKLIST.md`](docs/REVIEW_CHECKLIST.md) — contrôle avant export/publication.
 - [`docs/RESOURCES.md`](docs/RESOURCES.md) — ressources officielles et scientifiques.
+- [`docs/OPTIONAL_VISUALIZATION_SKILLS.md`](docs/OPTIONAL_VISUALIZATION_SKILLS.md) — compétences de visualisation externes optionnelles, utilisables au cas par cas selon projet professionnel, scientifique ou personnel.
 - [`docs/DECISIONS.md`](docs/DECISIONS.md) — journal daté des décisions et des choix encore ouverts.
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) — séquence de mise en place et premiers démonstrateurs.
 - [`AGENTS.md`](AGENTS.md) — règles de fonctionnement pour Codex/Astra.
