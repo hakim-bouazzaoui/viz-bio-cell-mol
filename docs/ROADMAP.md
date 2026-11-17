@@ -1,4 +1,18 @@
-# Roadmap initiale
+# Roadmap — priorité Manimble (2026-11-17)
+
+## Priorité actuelle — slides/animation par code et ressources existantes
+
+- [x] Analyser les dépôts Manimble, BioCartoon (CLI/MCP, formats et licences) et leur intégration native.
+- [x] Faire de Manimble/Manim Slides le choix par défaut dans `AGENTS.md`, README et l'architecture, indépendamment de l'agent (ChatGPT, Claude, Claude Code, Hermes, etc.).
+- [x] Implémenter **dans ce dépôt** `scifig assets biocartoon-acquire <ID>` (alias `vizbio`) avec CLI officielle, provenance et SHA-256 ; **sans dupliquer `biocartoon search`**.
+- [x] Ajouter tests hors réseau et intégration continue Python, sans téléchargements de ressources au build.
+- [x] Documenter MP4 par défaut et conversion GIF optionnelle avec FFmpeg.
+- [ ] Contrôler les checks GitHub Actions du dernier commit et effectuer une revue finale avant fusion.
+- [ ] Vérifier installation/édition visuelle de Manimble sur Mac M2/8 Go et rendu de l'exemple ; tester un asset SVG/PNG réellement acquis.
+- [ ] Tester un export MP4 et sa lecture effective dans PowerPoint ; packaging portable `.manimble`.
+
+**Les phases ci-dessous décrivent le plan historique Blender : elles restent applicables pour les besoins 3D**, mais ne bloquent pas la production d'une nouvelle animation 2D par Manimble.
+# Phases historiques Blender et autres workflows
 
 ## Phase 0 — dépôt et environnement
 
