@@ -1,15 +1,13 @@
 # Journal des décisions
 
-## 2026-11-17 — Manimble et BioCartoon pour les cours animés
+## 2026-11-17 — Décision prioritaire : Manimble + BioCartoon, indépendante de l'agent
 
-1. **Manimble devient une voie recommandée, optionnelle, pour les animations de diapositives 2D** et la préparation de supports de cours scientifiques. Les animations s'écrivent en Python/Manim Slides et peuvent être éditées avec l'aide d'un agent dans la copie de travail Manimble.
-2. **BioCartoon devient une bibliothèque candidate d'illustrations** ; Manimble possède déjà un navigateur intégré qui utilise le CLI BioCartoon. Pas de second connecteur à développer par défaut.
-3. **Blender/Molecular Nodes/MCell restent prioritaires** lorsque la géométrie 3D, la biologie structurale ou une simulation véritable sont requises ; `scientific-figures` reste la voie des figures quantitatives de publication.
-4. Pour PowerPoint, le mouvement Manim est conservé par **export MP4 à insérer**, pas par l'export PPTX classique. Les icônes ne sont pas nécessairement éditables en vectoriel (SVG converti uniquement si fidèle, sinon PNG).
-5. Les licences sont **vérifiées et documentées par icône** : licence du CLI (BSD) et de l'éditeur (AGPL) différentes des licences des illustrations (CC0, PD, CC BY, CC BY-SA, etc.). Stocker l'identifiant, la provenance, le crédit et les adaptations réellement effectuées.
-6. Examen documentaire et code amont réalisé le 2026-11-17 ; **aucune installation sur le Mac ni rendu de bout en bout vérifiés**. La version de référence GitHub Manimble observée est v0.4.7 (2026-11-16) ; les versions locales seront enregistrées après test.
-7. Livrables de cette phase : [guide](MANIMBLE_BIOCARTOON_WORKFLOW.md) et [deck exemple à tester](../examples/manimble_biocartoon/). Ne pas modifier la bibliothèque Blender déjà validée par cette opération.
-
+1. **Manimble / Manim Slides / Python devient le moteur par défaut pour les nouveaux cours, figures explicatives, slides et animations 2D.** Le deck Python est le fichier maître ; le MP4 est le format animé prioritaire, le GIF un dérivé occasionnel.
+2. **BioCartoon conserve sa recherche officielle** : `biocartoon search` ou le sélecteur de Manimble, qui appelle `search`/`fetch`, compare le rendu du SVG avec le PNG puis conserve le format fidèle ; les informations d'attribution demeurent dans les fichiers.
+3. La commande **locale** `scifig assets biocartoon-acquire <ID>` (alias `vizbio`) est ajoutée **dans `viz-bio-cell-mol`, pas dans `scientific-figures`**. Elle exécute le CLI officiel, vérifie formats/risques élémentaires, conserve le PNG de référence, inscrit crédit, licence, auteur et SHA-256 et signale si la fidélité SVG reste à confirmer.
+4. **Architecture LLM neutre** : ChatGPT, Claude, Claude Code, Hermes et tout agent respectent les mêmes règles `AGENTS.md` et `docs/AGENT_WORKFLOW.md`, sans dépendance à une mémoire de chat ni à Blender MCP.
+5. Blender/Molecular Nodes/MCell restent opérationnels pour la 3D et les simulations. L'ancienne décision de septembre 2026 (« Blender moteur central ») est **supplantée pour les nouveaux cours 2D/slides**, pas pour les composants 3D déjà validés.
+6. La commande et les tests hors réseau sont ajoutés à la PR #2 ; l'application Manimble et son rendu sur Mac M2/8 Go restent à tester réellement. Ne pas confondre vérification de code et qualification graphique finale.
 ## 2026-11-15 — Skills optionnels de visualisation et ouverture à plusieurs usages
 
 1. Le dépôt `viz-bio-cell-mol` conserve son socle spécialisé en Blender, biologie cellulaire, génomique et animation pédagogique, mais peut aussi cadrer **d'autres visuels pour le travail ou les loisirs**. Aucun rendu 3D ou style scientifique n'est imposé par défaut aux demandes non biologiques.
