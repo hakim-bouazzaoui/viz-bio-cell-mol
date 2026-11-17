@@ -83,3 +83,19 @@ data/reference/supplements/
 logs/
 cache/
 tmp/
+
+# Manimble example: generated caches and animation builds, never the deck source
+examples/manimble_biocartoon/deck/media/
+examples/manimble_biocartoon/deck/slides/
+examples/manimble_biocartoon/deck/.manimble/
+
+# Portable Python CLI, local dependencies and downloaded third-party images
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.vizbio/assets/biocartoon/items/
+# .vizbio/assets/biocartoon/manifest.json stays trackable (provenance and hashes)

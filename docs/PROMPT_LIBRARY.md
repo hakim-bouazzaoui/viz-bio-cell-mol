@@ -38,6 +38,22 @@ Do not add visual complexity for its own sake. Use 3D, motion, lighting, depth o
 
 ---
 
+## 0 bis. Prompt par défaut, tout agent : animation Manimble avec assets existants
+
+```text
+Tu travailles dans viz-bio-cell-mol en respectant AGENTS.md et docs/AGENT_WORKFLOW.md.
+Pour une figure biologique, un cours ou des diapositives animées, commence avec Manimble / Manim Slides et conserve le code Python éditable.
+Définis le mécanisme scientifique et un storyboard court. Recherche d'abord les icônes déjà disponibles : ressources validées du dépôt et CLI officielle biocartoon search.
+Ne recrée pas un moteur de recherche ni une illustration déjà disponible. Vérifie l'icône, ses crédits et sa licence.
+Après sélection de l'ID, si la CLI officielle est accessible, utilise la commande locale scifig assets biocartoon-acquire ID (ou vizbio) afin de récupérer les fichiers et enregistrer leurs SHA-256.
+Le SVG n'est fiable visuellement qu'après vérification Manimble ; utiliser PNG si nécessaire.
+Implémente les objets sous forme de classes Slide, animations self.play et étapes self.next_slide ; garde une ligne par objet modifiable.
+Exporte en MP4 pour PowerPoint et éventuellement en GIF pour un court aperçu. Conserve toutes les sources.
+Utilise Blender/Molecular Nodes/MCell seulement si un besoin 3D ou simulation l'exige ; évite l'appel à Blender MCP pour une tâche 2D.
+Explique exactement ce qui a été effectivement exécuté et ce qui reste non testé. Un asset illustratif n'est jamais une preuve scientifique.
+```
+
+**Ce prompt est indépendant du fournisseur : applicable à ChatGPT, Claude Code, Hermes, Codex ou un autre LLM.**
 ## 1. Inspection d'une scène
 
 ```text

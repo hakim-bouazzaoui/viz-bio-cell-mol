@@ -1,4 +1,18 @@
-# Roadmap initiale
+# Roadmap — priorité Manimble (2026-11-17)
+
+## Priorité actuelle — slides/animation par code et ressources existantes
+
+- [x] Analyser les dépôts Manimble, BioCartoon (CLI/MCP, formats et licences) et leur intégration native.
+- [x] Faire de Manimble/Manim Slides le choix par défaut dans `AGENTS.md`, README et l'architecture, indépendamment de l'agent (ChatGPT, Claude, Claude Code, Hermes, etc.).
+- [x] Implémenter **dans ce dépôt** `scifig assets biocartoon-acquire <ID>` (alias `vizbio`) avec CLI officielle, provenance et SHA-256 ; **sans dupliquer `biocartoon search`**.
+- [x] Ajouter tests hors réseau et intégration continue Python, sans téléchargements de ressources au build.
+- [x] Documenter MP4 par défaut et conversion GIF optionnelle avec FFmpeg.
+- [ ] Contrôler les checks GitHub Actions du dernier commit et effectuer une revue finale avant fusion.
+- [ ] Vérifier installation/édition visuelle de Manimble sur Mac M2/8 Go et rendu de l'exemple ; tester un asset SVG/PNG réellement acquis.
+- [ ] Tester un export MP4 et sa lecture effective dans PowerPoint ; packaging portable `.manimble`.
+
+**Les phases ci-dessous décrivent le plan historique Blender : elles restent applicables pour les besoins 3D**, mais ne bloquent pas la production d'une nouvelle animation 2D par Manimble.
+# Phases historiques Blender et autres workflows
 
 ## Phase 0 — dépôt et environnement
 
@@ -138,3 +152,17 @@ Créer progressivement des fonctions/scripts stables :
 - `audit_visual_complexity`
 
 Ne pas développer une surcouche MCP spécifique avant d'avoir identifié les opérations réellement répétitives.
+
+## Phase complémentaire — Manimble + BioCartoon (slides animées 2D)
+
+- [x] Lire architecture/code/doc Manimble, fonctionnement de l'éditeur, copie de travail, animation et exports.
+- [x] Lire catalogue/CLI/MCP BioCartoon, éditeur, licences et mécanisme d'intégration native à Manimble.
+- [x] Documenter le routage 2D/slides vs Blender vs `scientific-figures` et créer un deck Python témoin.
+- [ ] **Sur Mac M2/8 Go** : installation Manimble signée, vérification des versions/commandes et premier lancement.
+- [ ] Ouvrir et rendre `examples/manimble_biocartoon/deck` à 720p puis 1080p ; constater performances.
+- [ ] Insérer une icône BioCartoon choisie, consigner crédits/licence, vérifier fallback SVG/PNG.
+- [ ] Exporter MP4 et importer dans PowerPoint ; évaluer lisibilité, codec et effets réels.
+- [ ] Vérifier `Save to Original`, Git diff, packaging et contrôle `manimbler --check`.
+- [ ] Valider scientifiquement un premier module de cours réel avant publication d'un composant réutilisable.
+
+**Procédure** : [`MANIMBLE_BIOCARTOON_WORKFLOW.md`](MANIMBLE_BIOCARTOON_WORKFLOW.md). Aucun test Mac n'est annoncé comme accompli.

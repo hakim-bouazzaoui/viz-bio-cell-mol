@@ -1,6 +1,6 @@
 # Visuels Animations BioCell/Genet
 
-Création de supports pédagogiques scientifiques statiques et animés avec Blender, Molecular Nodes, CellBlender/MCell, Geometry Nodes et GPT-6 Astra via Codex + MCP.
+Création de figures, animations et présentations scientifiques reproductibles **en Python**, avec **Manimble / Manim Slides en priorité**, la bibliothèque d'illustrations BioCartoon et des moteurs spécialisés (Blender, Molecular Nodes, MCell) seulement lorsque nécessaires. Compatible avec ChatGPT, Claude, Claude Code, Hermes, Codex et tout agent capable de travailler sur Git.
 
 **Statut :** bibliothèque de composants en construction
 
@@ -15,6 +15,20 @@ Le dépôt conserve sa spécialisation initiale en **biologie cellulaire/molécu
 **Choisir l'outil selon la tâche**, en préservant les workflows Blender déjà validés. Pour les figures statistiques ou multipanneaux de publication, travailler de préférence avec le dépôt complémentaire [`scientific-figures`](https://github.com/hakim-bouazzaoui/scientific-figures) plutôt que d'en dupliquer le moteur. Pour les autres médias, sélectionner la méthode minimale suffisante (2D, vectoriel, 3D, animation, interactif).
 
 **Nouvelle ressource optionnelle :** le [catalogue BioTender « Visualization »](https://github.com/BioTender-max/awesome-bio-agent-skills#visualization). Consulter [`docs/OPTIONAL_VISUALIZATION_SKILLS.md`](docs/OPTIONAL_VISUALIZATION_SKILLS.md) pour les familles de skills pertinentes, les critères de sélection par projet, les restrictions de sécurité/licence et leur articulation avec les outils existants. Il ne s'agit **ni d'une dépendance obligatoire, ni d'un catalogue à installer en bloc**.
+
+## Priorité : Manimble + BioCartoon — animation et slides en Python
+
+**Manimble est le premier choix du projet** pour les animations pédagogiques, cours scientifiques, présentations, schémas biologiques séquentiels et supports PowerPoint. La source reste **un deck Manim Slides en Python** : objets, textes, styles, étapes et animations sont modifiables par n'importe quel agent LLM. Pour les figures statiques, privilégier les SVG/PNG existants. Blender/Molecular Nodes/MCell restent spécialisés pour la 3D et les simulations réelles, sans obligation de passer par leur MCP.
+
+**Récupérer les illustrations déjà disponibles en priorité** : Manimble intègre BioCartoon. Son sélecteur appelle `biocartoon search` et `biocartoon fetch` ; il conserve le **SVG uniquement lorsque son rendu correspond à la référence**, sinon utilise le **PNG**. Les crédits sont associés aux fichiers. Le dépôt ne réimplémente pas ce moteur de recherche.
+
+**Acquisition traçable** : choisir un ID via `biocartoon search` ou le panneau Manimble, puis `scifig assets biocartoon-acquire <ID>` (alias `vizbio`). Cette commande **appartient à ce dépôt**, et non à `scientific-figures`. Elle utilise la CLI officielle et enregistre le crédit, l'auteur, la licence, la provenance, la date et les hashes SHA-256 dans `.vizbio/assets/biocartoon/manifest.json`. Le SVG récupéré reste à valider visuellement dans Manimble.
+
+**Livrables** : MP4 par défaut pour les animations, GIF dérivé du MP4 selon le besoin, SVG/PNG pour les figures statiques, PPTX/PDF pour les diapositives. Une exportation PPTX seule ne conserve pas les mouvements Manim.
+
+**Règles communes pour ChatGPT, Claude, Claude Code, Hermes ou tout autre agent** : [`AGENTS.md`](AGENTS.md), [`docs/AGENT_WORKFLOW.md`](docs/AGENT_WORKFLOW.md), [`docs/MANIMBLE_PRODUCTION_PLAYBOOK.md`](docs/MANIMBLE_PRODUCTION_PLAYBOOK.md), [`docs/MANIMBLE_BIOCARTOON_WORKFLOW.md`](docs/MANIMBLE_BIOCARTOON_WORKFLOW.md). Exemple : [`examples/manimble_biocartoon/`](examples/manimble_biocartoon/).
+
+**État de validation** : acquisition et tests hors réseau ajoutés ; fonctionnement et rendus sur le Mac M2/8 Go non vérifiés.
 
 ## Objectif
 
@@ -53,16 +67,17 @@ Voir [`docs/VISUAL_COMMUNICATION_STYLE.md`](docs/VISUAL_COMMUNICATION_STYLE.md).
 
 ## Stack principale
 
-| Composant | Rôle |
+| Outil | Usage |
 |---|---|
-| Blender 5.1+ | Modélisation 3D, animation, caméra, matériaux, éclairage, compositing, rendu |
-| Blender MCP Server | Interface entre Codex/Astra et Blender ; accès contrôlé à Blender et à son API Python `bpy` |
-| GPT-6 Astra via Codex | Orchestration : transforme un storyboard en opérations Blender, inspecte et modifie les scènes, automatise les variantes |
-| Molecular Nodes | Import et représentation de structures moléculaires, PDB/mmCIF, trajectoires MD, cartes de densité et autres données structurales |
-| VMD → Blender | Voie optionnelle pour préparer dans VMD une structure PDB ou une trajectoire, puis importer la géométrie dans Blender pour la styliser et l'animer |
-| Geometry Nodes | Composants procéduraux réutilisables : membranes, chromatine, chromosomes, organites, marqueurs, réseaux |
-| MCell + CellBlender | Simulation spatiale stochastique de diffusion et de réactions dans des environnements cellulaires |
-| Sources scientifiques | RCSB PDB, AlphaFold DB, UniProt et autres ressources validées selon le besoin |
+| **Manimble + Manim + Manim Slides (prioritaire)** | Slides en Python, animation 2D, builds, code éditable et MP4 |
+| **BioCartoon officiel (prioritaire)** | Recherche et insertion d'icônes scientifiques avec licences/crédits |
+| **`scifig` local / `vizbio` (acquisition)** | Download ciblé par ID, vérification et manifestes SHA-256, sans recherche réimplémentée |
+| **Tout agent LLM disposant du dépôt** | ChatGPT, Claude, Claude Code, Hermes, Codex, autres : mêmes sources et instructions Git |
+| Blender 5.1+ / Blender MCP (spécialisé) | 3D réelle, scènes, caméra et rendu ; MCP optionnel |
+| Molecular Nodes / VMD | Protéines, structures PDB/mmCIF et trajectoires |
+| Geometry Nodes | Composants 3D procéduraux |
+| MCell / CellBlender | Simulations spatiales de réactions-diffusion |
+| `scientific-figures` (dépôt distinct) | Figures quantitatives de publication ; non modifié |
 
 ## Machine de développement initiale
 
@@ -88,45 +103,34 @@ Tout élément important d'une scène doit pouvoir être rattaché à l'une des 
 
 Une animation ne doit jamais laisser croire qu'un mouvement de type `ILLUSTRATION` est le résultat d'une simulation physique.
 
-## Workflow
+## Workflow par défaut
 
 ```text
-Question pédagogique
+Objectif pédagogique et sources scientifiques
         ↓
-Objectifs d'apprentissage
+Storyboard et classification DATA/MODEL/ILLUSTRATION
         ↓
-Storyboard scientifique
+Rechercher des illustrations existantes (BioCartoon + assets validés)
         ↓
-Choix de la représentation minimale suffisante
-2D / orthographique / 3D statique / animation / simulation
+Acquérir les IDs sélectionnés, conserver crédits, licences et hashes
         ↓
-Classification DATA / MODEL / ILLUSTRATION
+Manimble / Manim Slides : classes Python, animations, builds
         ↓
-Sources scientifiques + composants validés
+ChatGPT / Claude / Hermes / Codex / tout agent modifie le même code
         ↓
-Construction Blender
- ├── Molecular Nodes
- ├── Geometry Nodes
- └── CellBlender/MCell si simulation nécessaire
+Revue scientifique et contrôle visuel (3D/simulation si nécessaire)
         ↓
-Astra/Codex + MCP pour l'orchestration et l'automatisation
-        ↓
-Validation scientifique
-        ↓
-Validation visuelle et pédagogique
-        ↓
-Exports
- ├── PNG transparent
- ├── image 16:9
- ├── MP4
- ├── WebM
- └── séquences d'images
+Conserver les sources puis exporter MP4, GIF si utile, PNG/SVG/PDF/PPTX
 ```
+
+Les scènes Blender validées restent disponibles pour les parties réellement 3D.
 
 ## Documents du projet
 
 - [`docs/INSTALLATION_BASELINE.md`](docs/INSTALLATION_BASELINE.md) — versions et compatibilités vérifiées.
 - [`docs/HARDWARE_PROFILE_M2_8GB.md`](docs/HARDWARE_PROFILE_M2_8GB.md) — recommandations pour le MacBook Air M2 / 8 Go.
+- [`docs/AGENT_WORKFLOW.md`](docs/AGENT_WORKFLOW.md) — protocole portable pour tout agent.
+- [`docs/MANIMBLE_PRODUCTION_PLAYBOOK.md`](docs/MANIMBLE_PRODUCTION_PLAYBOOK.md) — workflow principal Python/Manimble/BioCartoon, MP4 et GIF.
 - [`docs/ARCHITECTURE_AND_WORKFLOW.md`](docs/ARCHITECTURE_AND_WORKFLOW.md) — architecture détaillée et workflows.
 - [`docs/SCIENTIFIC_VISUALIZATION_RULES.md`](docs/SCIENTIFIC_VISUALIZATION_RULES.md) — règles de fidélité scientifique.
 - [`docs/VISUAL_COMMUNICATION_STYLE.md`](docs/VISUAL_COMMUNICATION_STYLE.md) — règles de sobriété, hiérarchie visuelle et usage des effets.
@@ -136,6 +140,7 @@ Exports
 - [`docs/PROMPT_LIBRARY.md`](docs/PROMPT_LIBRARY.md) — prompts de travail pour Astra/Codex.
 - [`docs/REVIEW_CHECKLIST.md`](docs/REVIEW_CHECKLIST.md) — contrôle avant export/publication.
 - [`docs/RESOURCES.md`](docs/RESOURCES.md) — ressources officielles et scientifiques.
+- [`docs/MANIMBLE_BIOCARTOON_WORKFLOW.md`](docs/MANIMBLE_BIOCARTOON_WORKFLOW.md) — création de diapositives animées 2D, insertion d'icônes scientifiques et export pour PowerPoint.
 - [`docs/OPTIONAL_VISUALIZATION_SKILLS.md`](docs/OPTIONAL_VISUALIZATION_SKILLS.md) — compétences de visualisation externes optionnelles, utilisables au cas par cas selon projet professionnel, scientifique ou personnel.
 - [`docs/DECISIONS.md`](docs/DECISIONS.md) — journal daté des décisions et des choix encore ouverts.
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) — séquence de mise en place et premiers démonstrateurs.

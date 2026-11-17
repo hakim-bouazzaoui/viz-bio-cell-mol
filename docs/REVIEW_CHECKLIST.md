@@ -87,6 +87,23 @@
 
 Voir `VISUAL_COMMUNICATION_STYLE.md`.
 
+## I bis. Manimble / BioCartoon (lorsque utilisés)
+
+- [ ] Le choix d'un deck Manimble plutôt que Blender est justifié par l'objectif 2D/séquentiel.
+- [ ] Les sources Python, `order.txt`, `manim.cfg` et les assets nécessaires sont conservés.
+- [ ] Les builds `self.next_slide()` et animations `self.play(...)` sont exacts, compréhensibles et proportionnés.
+- [ ] Les icônes BioCartoon sont inspectées visuellement et ne sont pas assimilées à des preuves scientifiques.
+- [ ] Chaque icône utilisée a un ID, auteur, collection, URL, licence, ligne de crédit et statut d'adaptation consignés.
+- [ ] Les obligations CC BY / CC BY-SA ou équivalentes sont respectées pour le format de diffusion.
+- [ ] Le rendu réel SVG ou PNG est contrôlé ; la présence d'un SVG éditable n'est pas supposée.
+- [ ] L'original Manimble a été sauvegardé après édition de la copie de travail, puis diffé dans Git.
+- [ ] Une animation destinée à un deck PPTX/Keynote/Google Slides a été exportée en MP4 et sa lecture testée.
+
+- [ ] Pour tout asset acquis via `scifig assets biocartoon-acquire ID` : ID, crédit, licence, auteur, URL source, date, fichiers et SHA-256 présents dans le manifeste.
+- [ ] Aucun asset BioCartoon n'a été validé uniquement par classement de recherche ; cohérence biologique vérifiée visuellement.
+- [ ] Si un SVG est utilisé, la fidélité par rapport au PNG de référence est confirmée dans Manimble ; sinon fallback PNG.
+- [ ] Les animations destinées aux slides sont livrées en MP4, le GIF est dérivé et facultatif ; fichiers Python/ressources conservés.
+- [ ] L'agent signale l'absence de test local Manimble lorsque seul GitHub est accessible.
 ## J. Export
 
 - [ ] Résolution vérifiée.

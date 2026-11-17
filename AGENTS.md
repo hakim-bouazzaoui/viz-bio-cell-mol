@@ -2,15 +2,18 @@
 
 Instructions permanentes pour tout agent de code ou agent MCP travaillant dans ce dépôt.
 
-## 0. Workflow de travail
+## 0. PRIORITÉ OBLIGATOIRE — Manimble + BioCartoon, compatible tout agent
 
-- La réflexion scientifique, la préparation des cours, les storyboards et la documentation des visualisations se font d'abord directement dans le dépôt GitHub.
-- Un agent de code compatible peut intervenir lorsque le projet est prêt pour la création ou la modification des visualisations dans Blender.
-- Avant toute production Blender, respecter ce fichier, les manifestes scientifiques et les checklists du dépôt.
-- Décomposer chaque projet en composants graphiques statiques avant de construire ses animations.
-- Construire, revoir et valider un composant à la fois.
-- Après validation, enregistrer son fichier `.blend` dans `assets/` et l'indexer dans `assets/COMPOSANTS.md`.
-- Réutiliser un composant validé dans les animations. Ne pas le reconstruire sans raison documentée.
+**Avant toute intervention :** lire ce fichier, [`docs/AGENT_WORKFLOW.md`](docs/AGENT_WORKFLOW.md), [`docs/MANIMBLE_PRODUCTION_PLAYBOOK.md`](docs/MANIMBLE_PRODUCTION_PLAYBOOK.md) et les règles scientifiques applicables.
+
+1. **Animation scientifique, cours, diapositive, infographie pédagogique ou schéma 2D : commencer par Manimble / Manim Slides / Python.** Les fichiers `.py`, `order.txt`, `manim.cfg` et assets sont la source de vérité.
+2. **Recherche d'illustrations : chercher et réutiliser avant de recréer.** Manimble intègre BioCartoon et appelle `biocartoon search` / `biocartoon fetch`. Ne jamais implémenter un moteur de recherche concurrent.
+3. **Acquisition par ID :** la commande locale `scifig assets biocartoon-acquire <ID>` (alias `vizbio`) utilise la CLI officielle, valide les fichiers et écrit crédits, licence, source, date et SHA-256. Elle récupère le PNG de référence et le SVG éventuel ; seul Manimble peut en contrôler ensuite l'équivalence visuelle.
+4. **Livraison : MP4 pour animation**, GIF dérivé du MP4 si réellement utile, SVG/PNG pour statique ; l'export PPTX de Manimble ne reproduit pas les animations Manim natives.
+5. **Blender/Blender MCP, Molecular Nodes, VMD, Geometry Nodes, MCell** restent disponibles lorsque la 3D, des structures réelles ou la simulation le justifient. Ne pas altérer les composants 3D existants validés.
+6. **Agents sans exception :** ChatGPT, Claude, Claude Code, Codex, Hermes, Gemini et tout autre LLM ayant accès au dépôt appliquent les mêmes instructions versionnées. Aucune mémoire, connexion MCP, installation ou autorisation locale n'est implicite ; documenter ce qui n'a pas réellement été exécuté.
+
+Cette priorité concerne les **nouveaux supports pédagogiques et diaporamas**. Les fichiers `.blend` des projets historiques restent leurs propres sources éditables ; aucune migration destructrice n'est imposée.
 
 ## 1. Finalité
 
@@ -51,7 +54,7 @@ configuré séparément par l'utilisateur.
 
 - L'accès GitHub donne accès aux fichiers autorisés du dépôt, pas aux services
   locaux ni aux données non versionnées.
-- Un serveur MCP, Blender, `bpy`, Molecular Nodes, CellBlender/MCell ou une
+- Manimble, Manim, BioCartoon CLI, FFmpeg, un serveur MCP, Blender, `bpy`, Molecular Nodes, CellBlender/MCell ou une
   base scientifique peut être utilisé seulement s'il est installé, connecté et
   autorisé dans l'environnement actif.
 - L'agent DOIT vérifier qu'une capacité est disponible avant de l'annoncer ou
@@ -115,6 +118,9 @@ Lire [`docs/OPTIONAL_VISUALIZATION_SKILLS.md`](docs/OPTIONAL_VISUALIZATION_SKILL
 
 L'agent peut :
 
+- créer et modifier un deck Manimble/Manim Slides en Python, avec builds et animations ;
+- acquérir des assets BioCartoon sélectionnés via la CLI officielle et conserver leur provenance ;
+- exporter MP4 et GIF quand les outils sont réellement disponibles ;
 - inspecter une scène Blender ;
 - créer ou modifier des objets ;
 - utiliser `bpy` ;
@@ -353,3 +359,16 @@ Préférer un manifeste comportant :
 Aucune donnée patient identifiable ne doit être introduite dans les scènes, prompts, scripts, textures, noms de fichiers ou métadonnées.
 
 Si un chemin sensible est visible dans l'environnement, ne pas l'explorer sans nécessité explicite.
+
+## 15. Règles techniques Manimble/BioCartoon
+
+- **Manimble est prioritaire pour les slides, figures pédagogiques 2D et animations séquentielles.** Préserver le deck Python comme livrable maître. Les effets sont codés avec `self.play()`, les étapes avec `self.next_slide()`.
+- **Tout agent, tout environnement :** lire [`docs/AGENT_WORKFLOW.md`](docs/AGENT_WORKFLOW.md) et [`docs/MANIMBLE_PRODUCTION_PLAYBOOK.md`](docs/MANIMBLE_PRODUCTION_PLAYBOOK.md). Un accès GitHub seul suffit à produire le code, mais pas à déclarer un rendu Mac validé.
+- **Dans Manimble** : modifier `MANIMBLE_DECK` (copie), pas `MANIMBLE_ORIGINAL_DECK` simultanément, ne pas lancer de rendu concurrent, vérifier les sous-dossiers éventuellement liés aux sources originales, puis **Save to Original** et `git diff` avant commit.
+- **BioCartoon** : le panneau intégré gère la recherche et le téléchargement via la CLI officielle. Le SVG est conservé uniquement si Manimble confirme la fidélité de son rendu ; sinon PNG. Crédit et licence restent attachés aux fichiers, mais doivent aussi être référencés dans les supports diffusés selon leurs conditions.
+- **Acquisition externe par ID** : `scifig assets biocartoon-acquire <ID>` est la CLI **de ce dépôt** (alias non conflictuel : `vizbio`) ; elle n'est pas celle du dépôt `scientific-figures`. Utiliser un environnement isolé. Elle ne remplace ni `biocartoon search`, ni les contrôles de fidélité vectorielle de Manimble.
+- **Traçabilité et sécurité** : conserver ID, auteur, collection, crédit, licence, URL source, SHA-256, date, état de revue scientifique ; ne pas accepter d'assets actifs ou écraser silencieusement des octets modifiés.
+- **Sorties** : MP4 H.264 prioritaire, GIF optionnel depuis MP4, PNG/SVG pour statique. Le PPTX natif conserve des builds comme diapositives mais pas les mouvements Manim.
+- **Conformité scientifique** : un pictogramme n'est pas une observation expérimentale ; classifier DATA/MODEL/ILLUSTRATION et revoir toute transformation explicative.
+
+**Ne pas modifier `scientific-figures` pour cette intégration.** Blender/MCell/Molecular Nodes demeurent disponibles et les composants validés ne sont jamais supprimés au titre d'une conversion Manimble.

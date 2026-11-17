@@ -389,3 +389,15 @@ Le storyboard doit être construit à partir de cette hiérarchie de preuves ava
 - [Manifeste des deux articles et des fichiers récupérés](../data/reference/manifests/md_sources_2016_2017.json) : DOI, URL, révision et empreintes SHA-256.
 - [Manifeste Stevens–JCVI-syn3A](../data/reference/manifests/martini_cell_stevens_2023.json) et [script d'audit de la composition](../scripts/audit_martini_syn3a_composition.py) : fichier source, révisions des outils et écarts de comptage.
 - [Modèle de manifeste pour une simulation](../data/reference/manifests/simulation_visualization_template.yaml) et [exemple de candidature Shen C3](../data/reference/manifests/shen_2017_c3_visualization_candidate.yaml) : provenance, limites et livrables avant production.
+
+---
+
+## 14. Manimble + BioCartoon — animation pédagogique 2D et ressources graphiques (examinés le 2026-11-17)
+
+- **Manimble** : [site/documentation](https://pachterlab.github.io/Manimble/), [GitHub](https://github.com/pachterlab/Manimble), [releases macOS](https://github.com/pachterlab/Manimble/releases), [architecture moteur Python et front-end Swift](https://github.com/pachterlab/Manimble/blob/main/docs/developers/architecture.md), [édition avec agents](https://github.com/pachterlab/Manimble/blob/main/docs/ai/agents.md), [format du deck](https://github.com/pachterlab/Manimble/blob/main/docs/reference/deck-format.md), [export](https://github.com/pachterlab/Manimble/blob/main/docs/sharing/export.md), [limites](https://github.com/pachterlab/Manimble/blob/main/docs/reference/limitations.md).
+- **BioCartoon** : [site/catalogue](https://biocartoon.com/), [CLI/catalogue et MCP](https://github.com/josephrich98/biocartoon), [éditeur desktop/web](https://github.com/josephrich98/biocartoon-app), [code MCP](https://github.com/josephrich98/biocartoon/blob/main/catalog/src/mcp.rs), [licences par collection et par icône](https://github.com/josephrich98/biocartoon/blob/main/NOTICE.md).
+- **Source intégration native** : [`BioCartoon.swift` de Manimble](https://github.com/pachterlab/Manimble/blob/main/apps/macos/Sources/Manimble/BioCartoon.swift) et [préparation SVG + fallback PNG](https://github.com/pachterlab/Manimble/blob/main/engine/manimble/svg_icon.py).
+- **Guide du dépôt** : [`MANIMBLE_BIOCARTOON_WORKFLOW.md`](MANIMBLE_BIOCARTOON_WORKFLOW.md), avec procédure macOS M2/8 Go, distinctions Blender/Manimble/BioCartoon, préservation des sources Python, crédit de chaque asset, tests et livrables.
+- **Exemple source** : [`examples/manimble_biocartoon/`](../examples/manimble_biocartoon/) (non encore rendu sur Mac).
+
+Ces ressources ne remplacent ni les données scientifiques primaires, ni Blender pour la 3D/simulation, ni `scientific-figures` pour la figure quantitative. Le catalogue et le CLI BioCartoon sont sous BSD-2-Clause, l'éditeur sous AGPLv3+ ; **les illustrations ont leurs licences propres**. Toute animation Manim destinée à PowerPoint doit être exportée en **MP4** pour conserver son mouvement.

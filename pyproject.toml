@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "viz-bio-cell-mol-tools"
+version = "0.1.0"
+description = "Portable tools for scientific visual assets and Manimble workflows"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+vizbio = "vizbio.cli:main"
+scifig = "vizbio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
