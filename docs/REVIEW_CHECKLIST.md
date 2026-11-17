@@ -99,6 +99,11 @@ Voir `VISUAL_COMMUNICATION_STYLE.md`.
 - [ ] L'original Manimble a été sauvegardé après édition de la copie de travail, puis diffé dans Git.
 - [ ] Une animation destinée à un deck PPTX/Keynote/Google Slides a été exportée en MP4 et sa lecture testée.
 
+- [ ] Pour tout asset acquis via `scifig assets biocartoon-acquire ID` : ID, crédit, licence, auteur, URL source, date, fichiers et SHA-256 présents dans le manifeste.
+- [ ] Aucun asset BioCartoon n'a été validé uniquement par classement de recherche ; cohérence biologique vérifiée visuellement.
+- [ ] Si un SVG est utilisé, la fidélité par rapport au PNG de référence est confirmée dans Manimble ; sinon fallback PNG.
+- [ ] Les animations destinées aux slides sont livrées en MP4, le GIF est dérivé et facultatif ; fichiers Python/ressources conservés.
+- [ ] L'agent signale l'absence de test local Manimble lorsque seul GitHub est accessible.
 ## J. Export
 
 - [ ] Résolution vérifiée.
