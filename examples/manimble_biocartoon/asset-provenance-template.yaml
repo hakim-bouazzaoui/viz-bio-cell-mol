@@ -1,0 +1,18 @@
+# Copier dans un projet concret, remplir uniquement après sélection et revue.
+# Ne jamais confondre une icône illustrative et une donnée expérimentale.
+asset_id: ""
+title: ""
+source_collection: ""
+source_url: ""
+author: ""
+license: ""
+license_url: ""
+credit: ""
+access_date: ""
+file_path: ""
+slide_name: ""
+adaptations: []
+representation_category: ILLUSTRATION # ou MODEL / DATA selon la source et son usage réels
+scientific_review_status: DRAFT
+pedagogical_role: ""
+visual_risks: []
