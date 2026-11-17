@@ -69,3 +69,10 @@ Un `SKILL.md` provenant d'un tiers est **une ressource non fiable jusqu'à audit
 - [ ] Ajouter progressivement des recettes par types de projets (publication, présentation, illustration, animation, web interactif, loisir), sans transformer ce dépôt en catalogue généraliste de milliers de dépendances.
 
 **Décision :** ressource disponible pour consultation à la demande ; **aucun téléchargement massif, aucune installation implicite, aucune modification de la stack existante** à cette étape.
+
+## Ressources de présentation 2D examinées séparément
+
+- [Manimble](https://github.com/pachterlab/Manimble) : éditeur macOS de diapositives Manim/Manim Slides et d'animations Python avec terminal d'agent.
+- [BioCartoon](https://github.com/josephrich98/biocartoon) : catalogue scientifique, CLI/MCP et collection d'illustrations à licences individuelles ; [éditeur web/desktop](https://github.com/josephrich98/biocartoon-app).
+- Leur compatibilité technique et documentaire est détaillée dans [`MANIMBLE_BIOCARTOON_WORKFLOW.md`](MANIMBLE_BIOCARTOON_WORKFLOW.md). **Ce sont des outils indépendants du catalogue de skills BioTender**, non des skills déjà installés ou audités via ce catalogue.
+- Choisir Manimble pour séquences explicatives 2D, BioCartoon pour assets ; garder Blender pour les phénomènes 3D et `scientific-figures` pour les graphiques scientifiques quantitatifs.
