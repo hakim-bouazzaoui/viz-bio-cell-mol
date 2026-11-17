@@ -4,7 +4,7 @@
 
 ## 1. Décision et limites
 
-Utiliser **Manimble en priorité pour les présentations et animations scientifiques 2D séquentielles**, et **BioCartoon comme source d'illustrations à vérifier une par une**. Les deux sont complémentaires : Manimble inclut déjà un navigateur BioCartoon via le CLI.
+**Manimble est le moteur par défaut pour toute nouvelle présentation, animation pédagogique ou figure explicative 2D**, avec code Python conservé comme source canonique, et **BioCartoon comme source d'illustrations à vérifier une par une**. Les deux sont complémentaires : Manimble inclut déjà un navigateur BioCartoon via le CLI.
 
 - **Manimble / Manim / Manim Slides** : diapositives Python éditables, animations `self.play(...)`, étapes `self.next_slide()`, présentation et exports.
 - **BioCartoon** : moteur de recherche d'illustrations, métadonnées, licences, SVG/PNG, bibliothèque web/desktop, CLI et MCP.
@@ -69,6 +69,37 @@ biocartoon fetch ID_VERIFIE --out assets/
 
 Le CLI est optionnel quand le panneau BioCartoon de Manimble suffit. **Ne pas télécharger des images automatiquement sur un simple score de recherche** et ne jamais publier d'assets du projet dans la bibliothèque BioCartoon sans décision explicite.
 
+### Acquisition automatisée par ID sélectionné (dans ce dépôt seulement)
+
+Après une recherche via le panneau Manimble ou `biocartoon search`, récupérer **uniquement l'icône retenue** avec le CLI **local de `viz-bio-cell-mol`**, sans développer un second index :
+
+```bash
+# Installer la commande locale dans son propre venv : ne pas écraser le scifig de scientific-figures
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+# Installer séparément la CLI officielle BioCartoon si elle n'est pas déjà présente
+biocartoon search 'ribosome' --icons --limit 15
+scifig assets biocartoon-acquire BA001505
+# Alias pour éviter toute collision entre projets :
+vizbio assets biocartoon-acquire BA001505
+```
+
+La commande exécute **`biocartoon get ID --json`** puis **`biocartoon fetch ID --png/--svg --out ... --json`** en arguments contrôlés (sans shell). Le PNG de référence est conservé. Le SVG n'est acquis que s'il est publié et passe les contrôles XML élémentaires ; en cas d'erreur/risque, l'acquisition automatique se rabat sur le PNG. **L'équivalence visuelle SVG/PNG est exclusivement contrôlée par Manimble**, pas par cette commande.
+
+Sorties : `.vizbio/assets/biocartoon/items/<ID>/...` et **`.vizbio/assets/biocartoon/manifest.json`**. Le manifeste associe ID, titre, collection, auteur, URL, crédit, licence, date, fichier/format et SHA-256, avec un statut `svg_fidelity` explicite et une revue scientifique en attente. Un changement d'octets existants est refusé sans `--force`. La commande ne recherche pas les icônes, ne les classe pas, ne les téléverse pas et n'installe pas de dépendance.
+
+Les téléchargements individuels sont ignorés par Git par défaut, tandis que le manifeste peut être versionné pour consigner les identifiants et les SHA-256. Pour une présentation portable, inclure explicitement les images utilisées dans le deck/package Manimble conformément à leurs licences.
+
+**Formats animés :** export **MP4** depuis Manimble. Pour une courte boucle ou un aperçu GIF :
+
+```bash
+python3 scripts/manimble/mp4_to_gif.py animation.mp4 -o preview.gif --width 720 --fps 12
+```
+
+Pour un rendu GIF fidèle, vérifier lisibilité, cadence et taille. Le GIF dérive du MP4, pas du code source. Voir [`MANIMBLE_PRODUCTION_PLAYBOOK.md`](MANIMBLE_PRODUCTION_PLAYBOOK.md) et [`AGENT_WORKFLOW.md`](AGENT_WORKFLOW.md).
+
+---
 ## 4. Licences et crédit scientifique — contrôle par icône
 
 **La licence du catalogue/éditeur n'est pas celle des images.** Chaque illustration conserve la licence de sa collection ou de son auteur :
