@@ -13,3 +13,14 @@
 Le texte du démonstrateur est une **illustration** d'une substitution d'une lettre dans une séquence ADN fictive, et non une séquence de patient ou un résultat biologique expérimental. Il ne revendique **aucune conséquence protéique ou pathogène**.
 
 **Attention** : Manimble travaille dans une copie de deck ; sauvegarder vers l'original avant de committer. Les objets d'animation sont codés dans `slides.py`, et une exportation PPTX seule ne conserve pas leur mouvement.
+
+## Acquisition CLI reproductible et multi-agent
+
+La recherche d'une icône se fait uniquement par le moteur officiel, soit dans le panneau BioCartoon de Manimble, soit avec `biocartoon search "DNA" --icons`. Après sélection et contrôle scientifique/licence de l'ID, utiliser dans le venv du dépôt :
+
+```bash
+scifig assets biocartoon-acquire BA001505
+# ou : vizbio assets biocartoon-acquire BA001505
+```
+
+Cette commande locale enregistre les fichiers et le manifeste SHA-256 sans effectuer de recherche. Intégrer ensuite le fichier dans le deck et vérifier son rendu effectif ; un SVG présent n'est pas automatiquement fidèle. **La commande ne garantit ni le rendu Manimble ni l'export MP4, qui exigent un test local.**
