@@ -353,3 +353,16 @@ Préférer un manifeste comportant :
 Aucune donnée patient identifiable ne doit être introduite dans les scènes, prompts, scripts, textures, noms de fichiers ou métadonnées.
 
 Si un chemin sensible est visible dans l'environnement, ne pas l'explorer sans nécessité explicite.
+
+## 15. Manimble et BioCartoon — voie 2D pour diapositives
+
+Pour les animations pédagogiques et présentations 2D, consulter impérativement [`docs/MANIMBLE_BIOCARTOON_WORKFLOW.md`](docs/MANIMBLE_BIOCARTOON_WORKFLOW.md) avant de choisir une implémentation.
+
+- **Ne pas imposer Blender** à une séquence de génétique, une chronologie, une annotation, un schéma de signalisation ou une explication de type PowerPoint qui serait plus claire avec Manimble/Manim Slides.
+- Manimble est un éditeur macOS de **code Python** ; les animations sont des `self.play(...)` en code, pas une timeline d'animations éditable graphiquement. L'app **intègre déjà BioCartoon** ; privilégier ce panneau à une nouvelle intégration ad hoc.
+- Pour un deck ouvert dans Manimble, l'agent travaille dans `MANIMBLE_DECK` (copie de travail), ne modifie pas simultanément `MANIMBLE_ORIGINAL_DECK`, laisse Manimble rendre, puis exige **Save to Original** avant commit Git. Rappeler les règles scientifiques et de confidentialité du dépôt : les instructions temporaires générées par l'app ne les remplacent pas.
+- Pour tout asset BioCartoon utilisé, vérifier visuellement son contenu et garder identifiant, collection, auteur, URL, date, licence, texte de crédit, adaptations et classification DATA/MODEL/ILLUSTRATION. Une recherche pertinente n'est pas une validation scientifique.
+- Ne jamais appliquer automatiquement la licence BSD du CLI à toutes les icônes : elles relèvent de licences distinctes (CC0/PD/CC BY/CC BY-SA/etc.). Respecter les attributions et contraintes de partage ; aucune importation massive ni publication externe implicite.
+- Ne pas promettre de SVG toujours éditable : Manimble vérifie les conversions SVG et peut utiliser le PNG de référence. Vérifier le rendu.
+- Pour conserver une **animation** dans PowerPoint, Keynote ou Google Slides, exporter en **MP4** et l'insérer comme vidéo. L'export PPTX natif de Manimble ne conserve pas les animations Manim.
+- Séparer le code et les manifestes des médias générés ; réaliser une revue scientifique, pédagogique, des licences, de la lecture MP4 et des versions réellement installées. **Ne pas déclarer Manimble installé ou testé sans constat local.**
