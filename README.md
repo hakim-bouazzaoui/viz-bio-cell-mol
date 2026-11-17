@@ -16,6 +16,17 @@ Le dépôt conserve sa spécialisation initiale en **biologie cellulaire/molécu
 
 **Nouvelle ressource optionnelle :** le [catalogue BioTender « Visualization »](https://github.com/BioTender-max/awesome-bio-agent-skills#visualization). Consulter [`docs/OPTIONAL_VISUALIZATION_SKILLS.md`](docs/OPTIONAL_VISUALIZATION_SKILLS.md) pour les familles de skills pertinentes, les critères de sélection par projet, les restrictions de sécurité/licence et leur articulation avec les outils existants. Il ne s'agit **ni d'une dépendance obligatoire, ni d'un catalogue à installer en bloc**.
 
+## Animation 2D et présentations : Manimble + BioCartoon
+
+Pour les **animations pédagogiques de diapositives** (génétique, biologie cellulaire, mécanismes moléculaires, voies de signalisation), utiliser **[Manimble](https://pachterlab.github.io/Manimble/)** avec **[BioCartoon](https://biocartoon.com/)** lorsqu'une composition 2D séquentielle est plus adaptée qu'une scène Blender. Manimble utilise Manim et Manim Slides, peut être piloté par Codex/Claude Code et contient déjà un panneau de recherche BioCartoon.
+
+- **Guide détaillé et limites** : [`docs/MANIMBLE_BIOCARTOON_WORKFLOW.md`](docs/MANIMBLE_BIOCARTOON_WORKFLOW.md) — architecture réelle, intégration, licences par icône, installation macOS, export MP4/PPTX, QC.
+- **Démonstrateur source à tester sur Mac** : [`examples/manimble_biocartoon/`](examples/manimble_biocartoon/) — deck Python 16:9 avec animations simples et modèle de provenance.
+- **PowerPoint** : exporter les animations Manimble en **MP4** pour les intégrer aux slides ; une exportation PPTX seule ne conserve pas leur mouvement.
+- **Statut** : ressources documentées et exemple source ajouté, **pas de test de rendu local** ni d'installation effectuée dans cette opération.
+
+Blender/Molecular Nodes/MCell restent les outils des représentations 3D et simulations ; `scientific-figures` reste prioritaire pour les figures quantitatives de publication. Choisir la méthode selon le besoin, sans imposer la 3D.
+
 ## Objectif
 
 Construire une bibliothèque de scènes, composants et workflows réutilisables permettant d'expliquer visuellement :
@@ -56,7 +67,7 @@ Voir [`docs/VISUAL_COMMUNICATION_STYLE.md`](docs/VISUAL_COMMUNICATION_STYLE.md).
 | Composant | Rôle |
 |---|---|
 | Blender 5.1+ | Modélisation 3D, animation, caméra, matériaux, éclairage, compositing, rendu |
-| Blender MCP Server | Interface entre Codex/Astra et Blender ; accès contrôlé à Blender et à son API Python `bpy` |
+| Manimble (optionnel, 2D/slides) | Animation de diapositives Manim/Manim Slides et édition Python/canvas sur macOS |\n| BioCartoon (optionnel) | Recherche et insertion d'illustrations scientifiques avec licences et crédits par asset |\n| Blender MCP Server | Interface entre Codex/Astra et Blender ; accès contrôlé à Blender et à son API Python `bpy` |
 | GPT-6 Astra via Codex | Orchestration : transforme un storyboard en opérations Blender, inspecte et modifie les scènes, automatise les variantes |
 | Molecular Nodes | Import et représentation de structures moléculaires, PDB/mmCIF, trajectoires MD, cartes de densité et autres données structurales |
 | VMD → Blender | Voie optionnelle pour préparer dans VMD une structure PDB ou une trajectoire, puis importer la géométrie dans Blender pour la styliser et l'animer |
@@ -136,7 +147,7 @@ Exports
 - [`docs/PROMPT_LIBRARY.md`](docs/PROMPT_LIBRARY.md) — prompts de travail pour Astra/Codex.
 - [`docs/REVIEW_CHECKLIST.md`](docs/REVIEW_CHECKLIST.md) — contrôle avant export/publication.
 - [`docs/RESOURCES.md`](docs/RESOURCES.md) — ressources officielles et scientifiques.
-- [`docs/OPTIONAL_VISUALIZATION_SKILLS.md`](docs/OPTIONAL_VISUALIZATION_SKILLS.md) — compétences de visualisation externes optionnelles, utilisables au cas par cas selon projet professionnel, scientifique ou personnel.
+- [`docs/MANIMBLE_BIOCARTOON_WORKFLOW.md`](docs/MANIMBLE_BIOCARTOON_WORKFLOW.md) — création de diapositives animées 2D, insertion d'icônes scientifiques et export pour PowerPoint.\n- [`docs/OPTIONAL_VISUALIZATION_SKILLS.md`](docs/OPTIONAL_VISUALIZATION_SKILLS.md) — compétences de visualisation externes optionnelles, utilisables au cas par cas selon projet professionnel, scientifique ou personnel.
 - [`docs/DECISIONS.md`](docs/DECISIONS.md) — journal daté des décisions et des choix encore ouverts.
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) — séquence de mise en place et premiers démonstrateurs.
 - [`AGENTS.md`](AGENTS.md) — règles de fonctionnement pour Codex/Astra.
