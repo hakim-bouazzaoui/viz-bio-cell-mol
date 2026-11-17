@@ -83,3 +83,8 @@ data/reference/supplements/
 logs/
 cache/
 tmp/
+
+# Manimble example: generated caches and animation builds, never the deck source
+examples/manimble_biocartoon/deck/media/
+examples/manimble_biocartoon/deck/slides/
+examples/manimble_biocartoon/deck/.manimble/
