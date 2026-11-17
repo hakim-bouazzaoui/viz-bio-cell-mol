@@ -1,40 +1,54 @@
 # Architecture et workflow
 
-## 1. Architecture générale
+## 1. Architecture générale — Manimble en premier
 
 ```text
-Utilisateur / enseignant
-        │
-        │ objectifs pédagogiques + mécanisme à expliquer
-        ▼
-GPT-6 Astra dans Codex
-        │
-        │ planification / scripts / commandes MCP
-        ▼
-Blender MCP Server
-        │
-        ▼
-Blender 5.1+
- ├── bpy
- ├── Geometry Nodes
- ├── Molecular Nodes
- ├── CellBlender
- ├── animation
- ├── matériaux
- ├── caméra
- └── rendu
-        │
-        ▼
-Validation scientifique + pédagogique
-        │
-        ▼
-PNG / MP4 / WebM / PowerPoint
+Utilisateur → objectif pédagogique + sources vérifiées + storyboard
+                          ↓
+Tout agent/LLM capable d'éditer du Python (ChatGPT, Claude, Hermes, Codex, etc.)
+                          ↓
+Inventaire des éléments existants → BioCartoon officiel + bibliothèque validée
+                          ↓
+Manimble / Manim / Manim Slides (deck Python, builds, animations 2D)
+          │                       │
+          │         3D réelle ou simulation indispensable ?
+          │                       ↓
+          │            Blender / Molecular Nodes / MCell
+          │                       ↓
+          └──────────────── PNG / MP4 ────────────────┘
+                          ↓
+Revue scientifique, provenance/licences, QC visuel
+                          ↓
+Sources Python + assets → MP4 principal / GIF optionnel / SVG/PNG / PDF/PPTX
 ```
 
-Le MCP ne remplace pas Blender. Il fournit à l'agent une interface permettant d'agir sur Blender.
+**Manimble est le moteur par défaut des nouveaux cours, schémas et animations explicatives** ; l'agent n'a pas besoin du Blender MCP pour les produire. Blender et son MCP restent des outils spécialisés. L'agent contrôle le code source ; Manimble gère l'édition visuelle et les rendus lorsqu'il est disponible.
+
+**Recherche et acquisition d'icônes :** le sélecteur Manimble utilise directement `biocartoon search` et `biocartoon fetch`. Il vérifie visuellement la conversion SVG et conserve PNG si nécessaire. Pour récupérer un ID déjà sélectionné de manière traçable hors du panneau, utiliser le `scifig assets biocartoon-acquire <ID>` **local au dépôt** (alias `vizbio`) ; ne jamais réimplémenter les mécanismes de recherche BioCartoon.
 
 ## 2. Rôle de chaque couche
 
+### Manimble / Manim / Manim Slides — composant central
+
+- deck d'animation comme **code Python standard** (`common.py`, `slides.py`, `order.txt`, `manim.cfg`) ;
+- création et réordonnancement de diapositives, objets, textes, mathématiques et plots ;
+- animations `self.play`, builds `self.next_slide`, contrôle graphique par canvas et édition par un agent ;
+- export MP4 H.264 destiné aux slides ; GIF éventuel dérivé du MP4 ; export PPTX/PDF sans animations natives ;
+- copie de travail dans l'application Mac : `MANIMBLE_DECK` puis **Save to Original**, sans édition simultanée de l'original.
+
+### BioCartoon officiel — bibliothèque de ressources
+
+- rechercher via `biocartoon search` ou le sélecteur intégré à Manimble, sans dupliquer son index ;
+- examiner la source, la représentation, la licence, l'auteur et le crédit avant de retenir un asset ;
+- acquérir via le panneau Manimble (validation visuelle SVG/PNG) ou `scifig assets biocartoon-acquire ID` (format et provenance, vérification visuelle restant à faire) ;
+- ne pas attribuer à une icône illustrative la valeur probante d'une donnée scientifique.
+
+### Agents LLM indépendants des fournisseurs
+
+- ChatGPT, Claude, Claude Code, Hermes, Codex, Gemini, autres outils : **mêmes sources et règles dans Git** ;
+- pas d'hypothèse d'accès local, de MCP installé, de secrets ou de mémoire de conversation ;
+- création, modification et contrôle statique du code ; rendu seulement si les outils sont réellement disponibles ;
+- consignes opérationnelles : [`AGENT_WORKFLOW.md`](AGENT_WORKFLOW.md), [`MANIMBLE_PRODUCTION_PLAYBOOK.md`](MANIMBLE_PRODUCTION_PLAYBOOK.md), [`../AGENTS.md`](../AGENTS.md).
 ### Blender
 
 Responsable de :
@@ -148,7 +162,7 @@ Pour les autres méthodes de calcul, suivre le [choix des méthodes](METHODES_DE
 
 ## 3. Choisir la représentation avant de construire
 
-Blender est l'outil de production, mais la 3D n'est pas une obligation.
+**Manimble est l'outil de production par défaut pour une présentation animée**, mais l'animation n'est pas obligatoire. Blender est réservé aux besoins 3D/simulation non couverts en 2D.
 
 Pour chaque information à transmettre, choisir la représentation minimale suffisante :
 
@@ -251,16 +265,18 @@ Pour chaque plan :
 
 Avant de créer un composant :
 
-1. chercher dans `assets/` ;
-2. réutiliser si possible ;
-3. étendre un Node Group générique ;
-4. créer un nouvel asset seulement si nécessaire.
+1. chercher dans `assets/` **et via le moteur officiel BioCartoon** (`biocartoon search` ou panneau Manimble) ;
+2. examiner la représentation, la licence et les crédits ; acquérir l'ID sélectionné avec la CLI locale traçable si nécessaire ;
+3. réutiliser si possible un SVG/PNG/une scène validée, sans reconstruire l'image ;
+4. pour un vrai besoin 3D, étendre un Node Group validé ; sinon créer un nouvel asset seulement si aucune ressource ne convient.
 
 Consulter `assets/COMPOSANTS.md`. Un composant `VALIDATED` est la référence graphique commune. Un composant `DRAFT` peut servir à un prototype, mais il exige encore une revue avant sa réutilisation générale.
 
 ### Étape F — construction
 
-Ordre recommandé :
+**Pour une présentation/animation 2D :** commencer par créer un deck Manimble en Python ; importer les icônes existantes, déclarer les objets explicitement et les animer dans `self.play()` avec des étapes `self.next_slide()`. Passer au parcours Blender ci-dessous **uniquement si la 3D ou une simulation est justifiée**.
+
+Ordre recommandé pour une scène 3D Blender :
 
 1. géométrie principale ;
 2. Molecular Nodes si nécessaire ;
@@ -278,17 +294,18 @@ Les effets décoratifs ne sont pas une étape obligatoire.
 
 Pour un nouveau cours :
 
-1. découper le contenu en composants visuels statiques ;
-2. construire un composant à la fois ;
-3. valider la morphologie, la lisibilité et le style ;
-4. enregistrer le `.blend` dans `assets/` et mettre `assets/COMPOSANTS.md` à jour ;
-5. construire ensuite les plans animés en réutilisant ces composants.
+1. rechercher d'abord les icônes et illustrations existantes (BioCartoon et assets locaux) ;
+2. pour les éléments sans ressource fiable, découper le contenu en composants visuels statiques ;
+3. construire un composant à la fois ;
+4. valider la morphologie, la lisibilité et le style ;
+5. enregistrer le `.blend` pour les composants Blender ou le SVG/PNG et ses métadonnées pour les assets 2D ;
+6. construire ensuite les plans animés **en Python avec Manimble** en réutilisant ces composants.
 
 L'animation peut créer un composant spécifique si aucun asset validé ne couvre le besoin. Ce composant repasse alors par le même cycle de validation avant une réutilisation générale.
 
-### Étape G — intervention Astra/MCP
+### Étape G — intervention de l'agent (tout LLM)
 
-Les demandes à Astra doivent être explicites.
+Les demandes aux agents doivent être explicites. Préférer des modifications du deck Python et de l'animation Manimble pour les slides ; utiliser Blender MCP seulement si le plan 3D le nécessite.
 
 Mauvais :
 
