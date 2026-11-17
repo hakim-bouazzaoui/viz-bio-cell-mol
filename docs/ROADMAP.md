@@ -138,3 +138,17 @@ Créer progressivement des fonctions/scripts stables :
 - `audit_visual_complexity`
 
 Ne pas développer une surcouche MCP spécifique avant d'avoir identifié les opérations réellement répétitives.
+
+## Phase complémentaire — Manimble + BioCartoon (slides animées 2D)
+
+- [x] Lire architecture/code/doc Manimble, fonctionnement de l'éditeur, copie de travail, animation et exports.
+- [x] Lire catalogue/CLI/MCP BioCartoon, éditeur, licences et mécanisme d'intégration native à Manimble.
+- [x] Documenter le routage 2D/slides vs Blender vs `scientific-figures` et créer un deck Python témoin.
+- [ ] **Sur Mac M2/8 Go** : installation Manimble signée, vérification des versions/commandes et premier lancement.
+- [ ] Ouvrir et rendre `examples/manimble_biocartoon/deck` à 720p puis 1080p ; constater performances.
+- [ ] Insérer une icône BioCartoon choisie, consigner crédits/licence, vérifier fallback SVG/PNG.
+- [ ] Exporter MP4 et importer dans PowerPoint ; évaluer lisibilité, codec et effets réels.
+- [ ] Vérifier `Save to Original`, Git diff, packaging et contrôle `manimbler --check`.
+- [ ] Valider scientifiquement un premier module de cours réel avant publication d'un composant réutilisable.
+
+**Procédure** : [`MANIMBLE_BIOCARTOON_WORKFLOW.md`](MANIMBLE_BIOCARTOON_WORKFLOW.md). Aucun test Mac n'est annoncé comme accompli.
