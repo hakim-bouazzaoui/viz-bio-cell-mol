@@ -137,3 +137,18 @@ Créer une scène de test comportant :
 6. séparément, un modèle CellBlender/MCell minimal de réaction-diffusion.
 
 Ne pas mélanger toutes les briques dans le premier test.
+
+## Nouveau parcours prioritaire (2026-11-17) — Manimble + BioCartoon
+
+Pour créer des diapositives ou animations pédagogiques 2D, **Manimble/Manim Slides est prioritaire** sur Blender MCP. Sur macOS M2/8 Go, installer l'application Manimble depuis ses releases officielles, puis vérifier versions et fonctionnalités. Les performances et exports restent à tester sur cette machine.
+
+Le projet fournit une CLI locale d'acquisition par ID BioCartoon. Pour éviter une collision avec la CLI `scifig` de `scientific-figures`, **utiliser un venv propre au dépôt**, ou l'alias `vizbio` :
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+vizbio assets biocartoon-acquire --help
+```
+
+La CLI officielle `biocartoon` doit exister séparément (voir [`MANIMBLE_PRODUCTION_PLAYBOOK.md`](MANIMBLE_PRODUCTION_PLAYBOOK.md)). L'installation du projet ne télécharge aucune icône, ne lance pas de moteur de recherche alternatif et n'installe pas Blender.
