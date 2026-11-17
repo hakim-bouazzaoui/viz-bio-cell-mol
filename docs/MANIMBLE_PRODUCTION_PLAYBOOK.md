@@ -60,6 +60,29 @@ Conserver **une déclaration explicite par objet**, des arguments littéraux et 
 
 Ne pas importer l'intégralité du catalogue pour une seule figure. Ne pas prendre un SVG source comme preuve d'exactitude scientifique.
 
+### Insérer l'asset acquis dans Manim / Manimble
+
+Une acquisition dans `.vizbio/assets/biocartoon/items/` ne déplace **pas automatiquement** l'image dans un deck. Pour rendre le projet Manimble autonome, copier **le fichier retenu** dans le dossier `deck/` (ou un asset local empaqueté avec le projet), en conservant son ID et le manifeste de provenance. Le plus simple reste d'utiliser directement le panneau BioCartoon de Manimble, qui réalise déjà insertion, contrôle visuel SVG et copie des fichiers.
+
+Pour un PNG vérifié et présent à côté de `slides.py` :
+
+```python
+from pathlib import Path
+from manim import *
+from manim_slides import Slide
+
+class CellStructure(Slide):
+    def construct(self):
+        icon_path = Path(__file__).resolve().parent / 'BA001505.png'
+        icon = ImageMobject(str(icon_path)).set_height(2.5).move_to((2.8, 0, 0))
+        caption = Text('Illustration : vérifier la signification et les crédits', font_size=26).move_to((0, -2.5, 0))
+        self.play(FadeIn(icon), FadeIn(caption), run_time=0.8)
+```
+
+Pour un SVG **déjà contrôlé visuellement contre son PNG de référence**, remplacer `ImageMobject(str(icon_path))` par `SVGMobject(str(icon_path))` et adapter l'extension en `.svg`. Si Manimble détecte un rendu SVG discordant, rester en PNG plutôt que forcer le vectoriel.
+
+Le nom `BA001505` ci-dessus est uniquement un **exemple d'identifiant de la documentation BioCartoon** : ne pas prétendre que l'image existe dans le deck tant qu'elle n'a pas été réellement acquise et copiée. Conserver les informations de crédit/licence dans le manifeste et le support distribué.
+
 ## 4. Modifier une diapositive avec n'importe quel agent
 
 - Préparer un storyboard et découper l'explication en builds significatifs ; garder une idée centrale par étape.
