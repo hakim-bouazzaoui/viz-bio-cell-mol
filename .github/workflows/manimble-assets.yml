@@ -1,0 +1,41 @@
+name: Manimble source and BioCartoon asset checks
+
+on:
+  pull_request:
+    paths:
+      - "src/vizbio/**"
+      - "tests/test_biocartoon_acquire.py"
+      - "pyproject.toml"
+      - "examples/manimble_biocartoon/**"
+      - ".github/workflows/manimble-assets.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/vizbio/**"
+      - "tests/test_biocartoon_acquire.py"
+      - "pyproject.toml"
+      - "examples/manimble_biocartoon/**"
+      - ".github/workflows/manimble-assets.yml"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install only the local portable tooling
+        run: python -m pip install -e .
+      - name: Compile Python sources
+        run: python -m compileall -q src tests/test_biocartoon_acquire.py examples/manimble_biocartoon/deck
+      - name: Test acquisition using simulated official CLI, no network assets
+        run: python -m unittest discover -s tests -p test_biocartoon_acquire.py -v
+      - name: Check local CLI help
+        run: |
+          scifig assets biocartoon-acquire --help
+          vizbio assets biocartoon-acquire --help
