@@ -1,5 +1,15 @@
 # Journal des décisions
 
+## 2026-11-17 — Manimble et BioCartoon pour les cours animés
+
+1. **Manimble devient une voie recommandée, optionnelle, pour les animations de diapositives 2D** et la préparation de supports de cours scientifiques. Les animations s'écrivent en Python/Manim Slides et peuvent être éditées avec l'aide d'un agent dans la copie de travail Manimble.
+2. **BioCartoon devient une bibliothèque candidate d'illustrations** ; Manimble possède déjà un navigateur intégré qui utilise le CLI BioCartoon. Pas de second connecteur à développer par défaut.
+3. **Blender/Molecular Nodes/MCell restent prioritaires** lorsque la géométrie 3D, la biologie structurale ou une simulation véritable sont requises ; `scientific-figures` reste la voie des figures quantitatives de publication.
+4. Pour PowerPoint, le mouvement Manim est conservé par **export MP4 à insérer**, pas par l'export PPTX classique. Les icônes ne sont pas nécessairement éditables en vectoriel (SVG converti uniquement si fidèle, sinon PNG).
+5. Les licences sont **vérifiées et documentées par icône** : licence du CLI (BSD) et de l'éditeur (AGPL) différentes des licences des illustrations (CC0, PD, CC BY, CC BY-SA, etc.). Stocker l'identifiant, la provenance, le crédit et les adaptations réellement effectuées.
+6. Examen documentaire et code amont réalisé le 2026-11-17 ; **aucune installation sur le Mac ni rendu de bout en bout vérifiés**. La version de référence GitHub Manimble observée est v0.4.7 (2026-11-16) ; les versions locales seront enregistrées après test.
+7. Livrables de cette phase : [guide](MANIMBLE_BIOCARTOON_WORKFLOW.md) et [deck exemple à tester](../examples/manimble_biocartoon/). Ne pas modifier la bibliothèque Blender déjà validée par cette opération.
+
 ## 2026-11-15 — Skills optionnels de visualisation et ouverture à plusieurs usages
 
 1. Le dépôt `viz-bio-cell-mol` conserve son socle spécialisé en Blender, biologie cellulaire, génomique et animation pédagogique, mais peut aussi cadrer **d'autres visuels pour le travail ou les loisirs**. Aucun rendu 3D ou style scientifique n'est imposé par défaut aux demandes non biologiques.
