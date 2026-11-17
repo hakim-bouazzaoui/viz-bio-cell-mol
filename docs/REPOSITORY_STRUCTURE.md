@@ -82,3 +82,20 @@ Contrôles de cohérence des assets, métadonnées, scènes et rendus. Les tests
 ### `renders/`
 
 Sorties générées. Ignorées par Git par défaut.
+
+## Voie principale Manimble + BioCartoon (ajout 2026-11-17)
+
+```text
+src/vizbio/                 # CLI locale provider-neutral pour acquisition ciblée
+pyproject.toml             # commandes locales scifig et vizbio dans un venv isolé
+docs/AGENT_WORKFLOW.md     # contrat portable ChatGPT/Claude/Hermes/autres agents
+docs/MANIMBLE_PRODUCTION_PLAYBOOK.md
+docs/MANIMBLE_BIOCARTOON_WORKFLOW.md
+examples/manimble_biocartoon/deck/   # classes Python, manim.cfg, order.txt
+scripts/manimble/mp4_to_gif.py       # GIF optionnel depuis MP4
+tests/test_biocartoon_acquire.py     # contrôles hors réseau
+.vizbio/assets/biocartoon/manifest.json  # provenance traçable à versionner
+.vizbio/assets/biocartoon/items/         # téléchargements tiers, ignorés par défaut
+```
+
+**Manimble est désormais prioritaire pour les slides et animations pédagogiques 2D.** Les anciens dossiers Blender et leurs composants restent inchangés et servent aux besoins 3D. Le code et les manifestes sont prioritaires par rapport aux sorties MP4/GIF.
