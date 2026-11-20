@@ -2,6 +2,10 @@
 
 **Application au dépôt, 2026-09-27.** Une méthode de calcul fournit des résultats. Blender et SVG les rendent lisibles. Le rendu ne change pas la nature du résultat.
 
+## Parcours moléculaire et champ de ce pipeline
+
+Ce document concerne principalement la transformation **de résultats de calcul scientifique ou de simulation** en scènes Blender, SVG et animations. Pour un **rendu statique/animé de coordonnées protéiques, ADN, ARN et complexes PDB/mmCIF**, privilégier désormais l'outil externe [mol-blender](MOLECULAR_RENDERING.md), qui conserve son propre manifeste, ses styles et son runtime. Pour une vraie trajectoire MD, conserver ce pipeline spécialisé et Molecular Nodes/VMD ; mol-blender ne transforme pas une orbite caméra en simulation. Pour les modèles pédagogiques sans coordonnées, les anciens générateurs Blender/Geometry Nodes et Manimble restent valides.
+
 ## 1. Contrat avec le workflow existant
 
 Le dépôt construit d'abord un composant statique, puis une animation. Le composant passe par `DRAFT → REVIEW_READY → VALIDATED`. Un composant validé a un `.blend`, une fiche de métadonnées, un générateur si nécessaire et une entrée dans [`assets/COMPOSANTS.md`](../assets/COMPOSANTS.md). Une animation réutilise ce composant.
