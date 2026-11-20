@@ -10,7 +10,7 @@ Instructions permanentes pour tout agent de code ou agent MCP travaillant dans c
 2. **Recherche d'illustrations : chercher et réutiliser avant de recréer.** Manimble intègre BioCartoon et appelle `biocartoon search` / `biocartoon fetch`. Ne jamais implémenter un moteur de recherche concurrent.
 3. **Acquisition par ID :** la commande locale `scifig assets biocartoon-acquire <ID>` (alias `vizbio`) utilise la CLI officielle, valide les fichiers et écrit crédits, licence, source, date et SHA-256. Elle récupère le PNG de référence et le SVG éventuel ; seul Manimble peut en contrôler ensuite l'équivalence visuelle.
 4. **Livraison : MP4 pour animation**, GIF dérivé du MP4 si réellement utile, SVG/PNG pour statique ; l'export PPTX de Manimble ne reproduit pas les animations Manim natives.
-5. **Blender/Blender MCP, Molecular Nodes, VMD, Geometry Nodes, MCell** restent disponibles lorsque la 3D, des structures réelles ou la simulation le justifient. Ne pas altérer les composants 3D existants validés.
+5. **Pour les protéines, complexes et ADN/ARN disposant de coordonnées PDB/mmCIF fiables : mol-blender est prioritaire pour les rendus de structure**, via son exécutable officiel isolé (pas de copie du moteur). Molecular Nodes direct, VMD, Blender/Geometry Nodes et MCell restent disponibles pour édition 3D avancée, trajectoires et simulations. **Si l'objectif est un schéma simple sans coordonnées, conserver les générateurs Manimble/Geometry Nodes existants.** Ne pas altérer les composants déjà validés.
 6. **Agents sans exception :** ChatGPT, Claude, Claude Code, Codex, Hermes, Gemini et tout autre LLM ayant accès au dépôt appliquent les mêmes instructions versionnées. Aucune mémoire, connexion MCP, installation ou autorisation locale n'est implicite ; documenter ce qui n'a pas réellement été exécuté.
 
 Cette priorité concerne les **nouveaux supports pédagogiques et diaporamas**. Les fichiers `.blend` des projets historiques restent leurs propres sources éditables ; aucune migration destructrice n'est imposée.
@@ -231,7 +231,15 @@ Pour un variant :
 - ne pas déduire automatiquement un effet structural d'un simple changement d'acide aminé ;
 - ne pas représenter une perte/gain de fonction sans base scientifique adaptée au contexte.
 
-## 7. Molecular Nodes
+## 7. Structures moléculaires — mol-blender et Molecular Nodes
+
+Consulter **[docs/MOLECULAR_RENDERING.md](docs/MOLECULAR_RENDERING.md)** avant de générer protéine, ADN, ARN, ligand, complexe ou interface moléculaire. Pour un rendu fondé sur une structure expérimentale ou prédite adaptée, sélectionner `mol-blender` en premier : CLI amont externe, preset validé, contrôle des chaînes, résidus, ligands et orientation, manifeste source/rendu. Utiliser `vizbio molecules doctor` et `vizbio molecules render` si l'adaptateur local est disponible ; ne jamais confondre les tests hors réseau avec un rendu scientifique réussi. Aucun code tiers ou runtime n'est installé automatiquement.
+
+**Alternative légère permanente :** pour une double hélice illustrative, des codons, des séquences, un récepteur générique ou un modèle cellulaire pédagogique sans coordonnées, garder Manimble, BioCartoon et les composants Geometry Nodes/Blender déjà validés (`MODEL`). Ne pas fabriquer une fausse protéine atomistique pour éviter une erreur de mol-blender. Pour des scènes 3D composées complexes ou de véritables trajectoires MD, utiliser directement Molecular Nodes/VMD/Blender ; les animations de caméra de mol-blender ne sont pas des simulations.
+
+L'outil amont verrouille son propre runtime (Blender 5.0.1 et Molecular Nodes 4.5.10 dans la révision examinée), à maintenir **séparé** de Blender 5.1+ du projet. Il comporte des fichiers sous MIT et GPL-3.0-or-later. Les sessions PSE non fiables sont interdites ; tout modèle prédit doit être déclaré et les incertitudes documentées. Pas d'accès patient identifiable.
+
+### Molecular Nodes — accès direct avancé
 
 Préférer Molecular Nodes quand l'objet doit dériver de données de biologie structurale.
 
