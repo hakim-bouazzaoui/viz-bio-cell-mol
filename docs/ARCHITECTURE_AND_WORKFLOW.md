@@ -13,7 +13,7 @@ Manimble / Manim / Manim Slides (deck Python, builds, animations 2D)
           │                       │
           │         3D réelle ou simulation indispensable ?
           │                       ↓
-          │            Blender / Molecular Nodes / MCell
+          │         mol-blender (structure réelle) / Blender / MCell
           │                       ↓
           └──────────────── PNG / MP4 ────────────────┘
                           ↓
@@ -92,6 +92,14 @@ Utilisations prévues :
 - modification de scènes ;
 - automatisation de workflows.
 
+### mol-blender — voie privilégiée de rendu structural (optionnelle)
+
+**À privilégier pour une protéine, ADN, ARN, ligand ou complexe avec un PDB/mmCIF approprié** : importer les coordonnées réelles, cadrer les chaînes/résidus pertinents, sélectionner un style/preset, générer PNG et, si demandé, MP4 et `.blend`. Le projet **appelle la CLI amont** (directement ou via `vizbio molecules render`) ; il n'embarque ni son renderer, ni un nouveau moteur PyMOL/Molecular Nodes. Conserver `NAME.render/manifest.json` et ses hashes/paramètres.
+
+Le runtime amont Blender 5.0.1/Molecular Nodes 4.5.10 reste isolé de Blender 5.1+ du projet. N'utiliser que des sessions PSE de confiance. Un rendu de structure réelle ne suffit pas à prouver sa qualité scientifique : vérifier identifiant, isoforme, chaînes, domaines, ligands, incertitudes et géométrie. Les animations de présentation ne sont pas des trajectoires simulées. Voir [MOLECULAR_RENDERING.md](MOLECULAR_RENDERING.md).
+
+**Voie simple conservée :** sans coordonnées pertinentes ou pour expliquer un concept schématique (ADN en hélice générique, protéine transmembranaire symbolique, codon), utiliser d'abord Manimble, les assets existants ou Geometry Nodes/Blender (`MODEL`). Ne pas produire de fausse géométrie atomistique ni basculer silencieusement d'une voie à l'autre en cas d'échec.
+
 ### Molecular Nodes
 
 À utiliser pour les objets issus de biologie structurale :
@@ -104,6 +112,8 @@ Utilisations prévues :
 - trajectoires MD ;
 - cartes de densité ;
 - représentations atomiques, cartoon, surfaces, etc.
+
+Molecular Nodes utilisé **directement** reste préférable pour composer des scènes 3D libres, éditer des assemblages, manipuler de grandes structures ou exploiter des trajectoires non prises en charge par les presets mol-blender. Un ancien script Blender validé ne doit pas être remplacé si l'objet est pédagogique et qu'une structure réelle n'est pas requise.
 
 ### VMD → Blender
 
