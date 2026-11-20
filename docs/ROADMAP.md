@@ -1,5 +1,18 @@
 # Roadmap — priorité Manimble (2026-11-17)
 
+## Parcours moléculaire — adoption progressive (2026-11-20)
+
+- [x] Vérifier la CLI mol-blender, ses presets, les outputs/manifeste, les conditions de sécurité et les versions verrouillées Blender/Molecular Nodes.
+- [x] Documenter un **routage conditionnel** : structure PDB/mmCIF réelle → mol-blender ; modèle schématique simple → Manimble / Geometry Nodes / assets historiques ; trajectoires → outils de simulation/import appropriés.
+- [x] Ajouter un adaptateur local mince `vizbio molecules doctor/render` sans dépendance Python tierce ni copie du moteur amont, ainsi que ses tests offline.
+- [ ] Vérifier `mol-blender doctor` sur le Mac M2/8 Go, dans un environnement isolé de Blender 5.1+.
+- [ ] Effectuer un vrai rendu public `.cif`, comparer coordonnées/sélections et vérifier PNG, manifeste, `.blend`, performances et licences.
+- [ ] Tester l'insertion PNG/MP4 dans Manimble et la conservation de la provenance dans un vrai support.
+- [ ] Qualifier éventuellement les rendus GPU distants, sans déployer automatiquement de service Slurm.
+- [ ] Après contrôle, enregistrer un premier composant structurel en `REVIEW_READY`, puis `VALIDATED` après revue scientifique.
+
+**Aucun asset `.blend` ou générateur simplifié historique n'est supprimé ou remplacé.** Guide : [MOLECULAR_RENDERING.md](MOLECULAR_RENDERING.md).
+
 ## Priorité actuelle — slides/animation par code et ressources existantes
 
 - [x] Analyser les dépôts Manimble, BioCartoon (CLI/MCP, formats et licences) et leur intégration native.
