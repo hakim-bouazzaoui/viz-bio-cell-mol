@@ -28,7 +28,7 @@ if os.getenv("MOCK_FAILURE"):
     print("upstream failure", file=sys.stderr)
     sys.exit(6)
 target = pathlib.Path(args[args.index("-o") + 1])
-target.write_bytes(b"\\x89PNG\\r\\n\\x1a\\n" + b"test-data")
+target.write_bytes(bytes.fromhex("89504e470d0a1a0a") + b"test-data")
 if not os.getenv("MOCK_NO_MANIFEST"):
     upstream = target.with_suffix(".render")
     upstream.mkdir()
