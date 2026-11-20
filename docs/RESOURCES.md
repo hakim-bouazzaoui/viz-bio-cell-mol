@@ -49,6 +49,19 @@ Usage :
 
 ---
 
+## 1 bis. mol-blender — rendu structural prioritaire (ajout 2026-11-20)
+
+- [Galerie et explication](https://500.kim/resources/slop)
+- [Dépôt mol-blender, CLI officielle et presets](https://github.com/magnusbauer/mol_blender)
+- [Instructions d'agent/installation](https://github.com/magnusbauer/mol_blender/blob/main/AGENTS.md)
+- [Versions verrouillées](https://github.com/magnusbauer/mol_blender/blob/main/mol_blender/runtime.lock.json)
+- [Licences et dépendances](https://github.com/magnusbauer/mol_blender/blob/main/THIRD_PARTY_NOTICES.md)
+- [Procédure interne, routage et sécurité](MOLECULAR_RENDERING.md)
+
+Utiliser ce moteur pour le rendu d'une structure réelle PDB/mmCIF de protéines/ADN/ARN/complexes, avec manifestes de provenance et styles configurables. Le runtime Blender 5.0.1/Molecular Nodes 4.5.10 est **séparé** du Blender 5.1+ interne. Ne pas copier son code dans le dépôt ; ne pas exécuter de PSE non fiables. Conserver Manimble, Geometry Nodes et les générateurs existants pour les modèles schématiques simplifiés.
+
+---
+
 ## 2. Molecular Nodes
 
 ### Documentation
