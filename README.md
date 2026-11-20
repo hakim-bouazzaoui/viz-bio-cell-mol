@@ -14,6 +14,8 @@ Le dépôt conserve sa spécialisation initiale en **biologie cellulaire/molécu
 
 **Choisir l'outil selon la tâche**, en préservant les workflows Blender déjà validés. Pour les figures statistiques ou multipanneaux de publication, travailler de préférence avec le dépôt complémentaire [`scientific-figures`](https://github.com/hakim-bouazzaoui/scientific-figures) plutôt que d'en dupliquer le moteur. Pour les autres médias, sélectionner la méthode minimale suffisante (2D, vectoriel, 3D, animation, interactif).
 
+**Nouveau parcours moléculaire :** [mol-blender](https://github.com/magnusbauer/mol_blender) devient la voie privilégiée pour rendre une **structure réelle** de protéine, ADN, ARN, ligand ou complexe à partir de PDB/mmCIF. Il s'utilise dans un environnement Blender/Molecular Nodes **isolé**, via sa CLI officielle, éventuellement avec `vizbio molecules render` pour une vérification locale. Les modèles schématiques de séquence, double hélice, protéine générique et organites restent faits simplement avec Manimble ou Geometry Nodes, comme avant. Voir [le guide et les limites](docs/MOLECULAR_RENDERING.md). Aucune migration destructrice.
+
 **Nouvelle ressource optionnelle :** le [catalogue BioTender « Visualization »](https://github.com/BioTender-max/awesome-bio-agent-skills#visualization). Consulter [`docs/OPTIONAL_VISUALIZATION_SKILLS.md`](docs/OPTIONAL_VISUALIZATION_SKILLS.md) pour les familles de skills pertinentes, les critères de sélection par projet, les restrictions de sécurité/licence et leur articulation avec les outils existants. Il ne s'agit **ni d'une dépendance obligatoire, ni d'un catalogue à installer en bloc**.
 
 ## Priorité : Manimble + BioCartoon — animation et slides en Python
@@ -45,6 +47,19 @@ Construire une bibliothèque de scènes, composants et workflows réutilisables 
 
 Le projet privilégie la **fidélité scientifique**, la **clarté pédagogique**, la **réutilisabilité** et la **traçabilité**. L'IA assiste la production ; elle ne remplace pas la validation scientifique.
 
+## Rendu moléculaire avec provenance
+
+Le routage est explicite : **coordonnées scientifiques vérifiées → mol-blender** ; **concept simple sans coordonnées → Manimble ou anciens générateurs Blender/Geometry Nodes**. Aucune protéine atomique n'est inventée par défaut.
+
+```bash
+vizbio molecules doctor --mol-blender-bin /chemin/vers/mol-blender
+mkdir -p renders/molecules
+vizbio molecules render une-structure-publique.cif -o renders/molecules/proteine.png --rough \
+  --preset mint_sky_assembly --save-blend --mol-blender-bin /chemin/vers/mol-blender
+```
+
+Le fichier source `.cif` doit exister et le moteur tiers doit avoir été installé séparément et vérifié. Chaque rendu doit conserver le dossier amont `NAME.render/`, son manifeste, ses versions et les choix de sélection. **La CI ne réalise aucun rendu Blender réel**. Voir [le guide mol-blender](docs/MOLECULAR_RENDERING.md).
+
 ## Trouver les fichiers Blender et les PNG
 
 - Ouvrir [`assets/COMPOSANTS.md`](assets/COMPOSANTS.md) pour voir tous les composants publiés.
@@ -74,7 +89,8 @@ Voir [`docs/VISUAL_COMMUNICATION_STYLE.md`](docs/VISUAL_COMMUNICATION_STYLE.md).
 | **`scifig` local / `vizbio` (acquisition)** | Download ciblé par ID, vérification et manifestes SHA-256, sans recherche réimplémentée |
 | **Tout agent LLM disposant du dépôt** | ChatGPT, Claude, Claude Code, Hermes, Codex, autres : mêmes sources et instructions Git |
 | Blender 5.1+ / Blender MCP (spécialisé) | 3D réelle, scènes, caméra et rendu ; MCP optionnel |
-| Molecular Nodes / VMD | Protéines, structures PDB/mmCIF et trajectoires |
+| **mol-blender (optionnel, privilégié pour structures réelles)** | Rendus de protéines, ADN, ARN et complexes PDB/mmCIF, presets, PNG/MP4, manifeste et scène Blender éditable |
+| Molecular Nodes / VMD | Import avancé, composition de scènes et véritables trajectoires moléculaires |
 | Geometry Nodes | Composants 3D procéduraux |
 | MCell / CellBlender | Simulations spatiales de réactions-diffusion |
 | `scientific-figures` (dépôt distinct) | Figures quantitatives de publication ; non modifié |
