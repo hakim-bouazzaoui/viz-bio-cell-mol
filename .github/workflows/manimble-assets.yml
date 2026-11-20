@@ -1,10 +1,10 @@
-name: Manimble source and BioCartoon asset checks
+name: Portable visual tooling checks (BioCartoon and molecular adapter)
 
 on:
   pull_request:
     paths:
       - "src/vizbio/**"
-      - "tests/test_biocartoon_acquire.py"
+      - "tests/test_*.py"
       - "pyproject.toml"
       - "examples/manimble_biocartoon/**"
       - ".github/workflows/manimble-assets.yml"
@@ -12,7 +12,7 @@ on:
     branches: [main]
     paths:
       - "src/vizbio/**"
-      - "tests/test_biocartoon_acquire.py"
+      - "tests/test_*.py"
       - "pyproject.toml"
       - "examples/manimble_biocartoon/**"
       - ".github/workflows/manimble-assets.yml"
@@ -32,10 +32,12 @@ jobs:
       - name: Install only the local portable tooling
         run: python -m pip install -e .
       - name: Compile Python sources
-        run: python -m compileall -q src tests/test_biocartoon_acquire.py examples/manimble_biocartoon/deck
-      - name: Test acquisition using simulated official CLI, no network assets
-        run: python -m unittest discover -s tests -p test_biocartoon_acquire.py -v
+        run: python -m compileall -q src tests examples/manimble_biocartoon/deck
+      - name: Test official CLI adapters with simulated binaries, no network assets
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Check local CLI help
         run: |
           scifig assets biocartoon-acquire --help
           vizbio assets biocartoon-acquire --help
+          vizbio molecules doctor --help
+          vizbio molecules render --help
