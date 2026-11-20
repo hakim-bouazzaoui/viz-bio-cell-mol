@@ -1,5 +1,7 @@
 # Méthodes Blender pour l'illustration scientifique
 
+> **Mise à jour du routage (2026-11-20) :** les techniques Blender/Geometry Nodes ci-dessous restent valides pour les modèles `MODEL` (membranes, organites, protéines génériques). Pour les rendus de structures moléculaires réelles PDB/mmCIF, commencer désormais par [mol-blender](MOLECULAR_RENDERING.md) ; revenir à Molecular Nodes direct pour une composition/édition avancée ou à cette méthode simple si aucune coordonnée pertinente n'est nécessaire. Ne pas migrer les assets validés.
+
 ## Objectif
 
 Ce document transforme des tutoriels, la documentation Blender et les sources scientifiques en méthodes de production réutilisables. Les tutoriels servent à apprendre une technique. Ils ne définissent ni la morphologie correcte ni le style final du projet.
