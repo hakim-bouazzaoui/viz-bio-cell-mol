@@ -83,6 +83,9 @@ Lorsque plusieurs objets de tailles incompatibles sont montrés ensemble, utilis
 
 ## 4. Structures moléculaires
 
+Pour un rendu à partir de coordonnées fiables de protéine/ADN/ARN/complexe, **mol-blender est la première voie de rendu à évaluer** (PyMOL + Molecular Nodes dans son runtime séparé). Voir [MOLECULAR_RENDERING.md](MOLECULAR_RENDERING.md). Les coordonnées, sélections de chaînes/résidus, états biologiques et ligands sont soumis aux mêmes contrôles que dans Molecular Nodes direct. Pour un schéma de séquence, double hélice illustrative ou protéine générique, les anciennes voies Manimble/Geometry Nodes restent préférables : une jolie forme atomique générée sans fichier structural serait trompeuse. Un preset visuel n'est pas une preuve structurale ; une animation caméra n'est pas une dynamique moléculaire.
+
+
 Ordre de préférence :
 
 1. structure expérimentale adaptée au mécanisme étudié ;

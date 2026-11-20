@@ -6,7 +6,7 @@
 
 1. **Manimble + Manim Slides + Python** : présentation, diapositives, transitions, animations explicatives 2D, figures pédagogiques et supports destinés à PowerPoint. Conserver le deck comme code source, livrer **MP4** pour toute animation. Utiliser **GIF** seulement pour une courte boucle, sur demande ou si la plateforme destinataire n'accepte pas la vidéo.
 2. **Assets existants d'abord** : chercher dans les composants locaux puis dans la bibliothèque **BioCartoon** via le **moteur officiel** (`biocartoon search` ou le panneau intégré à Manimble), inspecter la proposition, vérifier licence et pertinence. Pour importer de façon contrôlée un asset sélectionné : `scifig assets biocartoon-acquire <ID>`, **commande locale de ce dépôt**, alias `vizbio`.
-3. **Blender / Molecular Nodes / MCell** : sélectionner pour 3D véritable, géométrie moléculaire issue de PDB/mmCIF, simulation, changement de point de vue 3D, ou besoin non couvert par Manimble. Préserver et réutiliser les assets Blender déjà validés. Export possible vers PNG/MP4 puis intégration au deck Python.
+3. **mol-blender pour une structure réelle de protéine, ADN, ARN ou complexe** : préférer les coordonnées PDB/mmCIF et le moteur externe avec ses presets/manifeste ; utiliser `vizbio molecules doctor/render` si disponible. Pour un **schéma sans coordonnées**, garder Manimble / Geometry Nodes / anciens assets. Pour une vraie trajectoire ou une composition 3D plus libre, utiliser Molecular Nodes direct, VMD, Blender ou MCell. Conserver PNG/MP4 pour montage dans Manimble, et la provenance de la structure.
 4. **`scientific-figures` (dépôt distinct)** : figures quantitatives de publication, statistiques, panneaux, métadonnées de manuscrit. **Ne pas y dupliquer la recherche BioCartoon ni modifier ce dépôt au titre de la présente intégration.**
 
 Le code Python, le manifeste, les sources scientifiques et les citations sont l'état canonique. MP4, GIF et PNG sont des dérivés. Un moteur de rendu choisi ne devient jamais une preuve scientifique.
@@ -19,6 +19,12 @@ Le code Python, le manifeste, les sources scientifiques et les citations sont l'
 4. `docs/SCIENTIFIC_VISUALIZATION_RULES.md`, `docs/VISUAL_COMMUNICATION_STYLE.md`, `docs/REVIEW_CHECKLIST.md`, storyboard et manifeste propres au projet.
 
 Ne pas faire dépendre ce protocole d'un historique de conversation, d'une mémoire propriétaire, de chemins utilisateur, de clés API, de modèles sous licence non documentée, de services médicaux ou d'un MCP particulier.
+
+## Choix moléculaire (obligatoire)
+
+Avant de générer une protéine, une chaîne d'ADN/ARN, un complexe ou une interaction, lire [MOLECULAR_RENDERING.md](MOLECULAR_RENDERING.md). Demander si le besoin est **une structure réelle à coordonnées** ou **une illustration schématique** : cela détermine le moteur, pas l'attrait d'une image 3D. Ne pas confondre une rotation caméra avec un mouvement biologique et ne pas déduire un effet structural d'un variant sans preuve.
+
+Les outils mol-blender, PyMOL et son runtime Blender verrouillé doivent être installés **séparément**. Sans accès à ce runtime, l'agent peut écrire les commandes et les sources, mais ne doit jamais prétendre avoir rendu une structure. `.pse` de confiance uniquement ; ne pas exécuter de code venu de sessions tierces. La CLI locale n'installe rien et n'effectue aucune recherche de structures.
 
 ## Trois situations d'exécution
 

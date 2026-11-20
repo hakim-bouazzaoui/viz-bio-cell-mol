@@ -1,5 +1,15 @@
 # Journal des décisions
 
+## 2026-11-20 — Rendu moléculaire mol-blender, sans suppression des modèles simples
+
+1. Pour les **protéines, ADN, ARN et complexes ayant des coordonnées adaptées** (PDB/mmCIF), essayer en premier [mol-blender](https://github.com/magnusbauer/mol_blender) : moteur amont PyMOL/Molecular Nodes, presets, PNG/MP4, `.blend` éditable et provenance `NAME.render/manifest.json`.
+2. `vizbio molecules doctor` et `vizbio molecules render` appellent **la CLI amont externe**. Pas de fork, duplication du renderer, installation implicite, recherche automatique de structures ni serveur MCP imposé.
+3. **Les anciennes voies simples sont maintenues et explicitement recommandées** pour ADN/ARN schématique, codons, protéines génériques et exemples pédagogiques sans structure source : Manimble/BioCartoon, Geometry Nodes, Blender et assets validés restent disponibles. Aucun remplacement destructeur.
+4. Molecular Nodes direct et VMD restent les voies nécessaires pour certaines scènes complexes ou trajectoires réelles ; MCell demeure réservé aux phénomènes réaction-diffusion. Les déplacements de caméra de mol-blender ne constituent pas une dynamique biologique.
+5. Runtime amont verrouillé Blender 5.0.1 + Molecular Nodes 4.5.10 **isolé** du Blender 5.1+ de ce dépôt. Licences mixtes MIT/GPL, sessions PyMOL PSE de confiance seulement, aucune donnée patient identifiable.
+6. CI = tests d'interface simulée et hors réseau ; **rendu réel Mac M2/8 Go non vérifié** jusqu'à exécution de `doctor` et d'un exemple PDB/mmCIF public. Ne pas présenter les mocks comme des résultats scientifiques.
+7. Guide canonique : [MOLECULAR_RENDERING.md](MOLECULAR_RENDERING.md).
+
 ## 2026-11-17 — Décision prioritaire : Manimble + BioCartoon, indépendante de l'agent
 
 1. **Manimble / Manim Slides / Python devient le moteur par défaut pour les nouveaux cours, figures explicatives, slides et animations 2D.** Le deck Python est le fichier maître ; le MP4 est le format animé prioritaire, le GIF un dérivé occasionnel.
