@@ -112,3 +112,51 @@ python3 scripts/manimble/mp4_to_gif.py animation.mp4 -o preview.gif --width 720 
 - [ ] Sources `*.py`, manifests et assets conservés, rendus considérés comme dérivés.
 
 **Ne jamais promettre un MP4, GIF ou SVG converti si l'agent n'a pas effectivement exécuté l'outil correspondant.**
+
+---
+
+## 7. Installation headless sur Mac Apple Silicon, parallélisation multi-agents (2 à 3 diapos max) et garde-fous anti-slop
+
+Lorsque l'agent dispose d'un terminal local sur macOS Apple Silicon (`arm64`), il peut installer, rendre, contrôler et exporter un diaporama complet **sans ouvrir `Manimble.app`**.
+
+### 7.1 Installation déterministe (`pycairo` / `xcb.h`, `cairosvg`, `pilcompat`)
+
+Sur macOS Homebrew, `cairo-xcb.h` inclut `<xcb/xcb.h>` dans `/opt/homebrew/include` (absent de `cairo.pc`). Passer `CFLAGS="-I/opt/homebrew/include"`, `LDFLAGS="-L/opt/homebrew/lib"` et `DYLD_FALLBACK_LIBRARY_PATH="/opt/homebrew/lib:/usr/local/lib"`, puis activer `manimble.pilcompat.install()` avant tout import de `manim` (`Pillow>=13` avec `manim==0.21.0`) :
+
+```bash
+uv venv --python 3.12 .mb_venv
+export PATH="$PWD/.mb_venv/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+export PKG_CONFIG_PATH="/opt/homebrew/lib/pkgconfig:/opt/homebrew/share/pkgconfig"
+export CFLAGS="-I/opt/homebrew/include"
+export LDFLAGS="-L/opt/homebrew/lib"
+export DYLD_FALLBACK_LIBRARY_PATH="/opt/homebrew/lib:/usr/local/lib"
+
+uv pip install --python .mb_venv/bin/python \
+  "biocartoon>=1.0.0" "manim==0.21.0" "manim-slides==5.7.0" \
+  Pillow python-pptx svgelements cairosvg matplotlib
+```
+
+Pour BioCartoon : lancer `biocartoon sync` une fois (sans pointer `BIOCARTOON_DB` vers un fichier inexistant), générer un PNG RGBA 768 px avec `cairosvg`, tester `manimble.svg_icon.prepare({"svg": ..., "png": ..., "out": ...})` (`IoU > 0.9, off < 0.03`), et **inspecter visuellement une planche-contact PNG** de tous les candidats avant de retenir les IDs dans `assets/biocartoon/CATALOG.md`.
+
+### 7.2 Rendu rapide sans film, export PDF 16:9 et PPTX éditable headless
+
+- **Rendu statique rapide (`< 1 s` par diapo)** : hors écriture vidéo (`write_to_movie=False`), `Slide.render()` échoue dans `manim_slides` (`Cannot merge an empty list of files!`). Appeler directement `manim.Scene.render(scene)` puis récupérer `scene.renderer.camera.get_image()`, et vérifier que tous les objets restent dans `[-config.frame_width/2, +config.frame_width/2] × [-config.frame_height/2, +config.frame_height/2]`.
+- **Export natif sans interface graphique** :
+  - PDF 16:9 haute définition : assembler les PNG 1920×1080 ordonnés avec Pillow à `resolution=144.0` (`960 × 540 pt`).
+  - PowerPoint `.pptx` éditable : instancier `manimble.core.Manimble(deck=..., python=..., cache=...)` et appeler `manimble.export.build_pptx(app, out_pptx, builds=False, editable=True)`.
+
+### 7.3 Parallélisation multi-agents (2 à 3 diapositives maximum par sous-agent)
+
+1. Découper `deck/` en modules indépendants (`s01_intro.py`, `s02_synthese.py`, `s03_qcm01.py`, ...) ordonnés par `deck/order.txt`, à raison de **2 à 3 diapositives maximum par sous-agent**.
+2. Verrouiller au préalable `deck/common.py`, le cahier des charges épuré (`SLIDE_SPEC.md`) et un test de rendu sur la diapositive la plus dense avant de lancer les sous-agents.
+3. Copier `.engine/manimble` et `.mb_venv` directement dans le workspace partagé (avec `media_dir` dans `/tmp/`) afin que tous les sous-agents rendent et inspectent visuellement leurs PNG dans le sandbox standard sans erreur de permission ni conflit de fichiers.
+
+### 7.4 Règles strictes Anti-LLM et Anti-Slop (bloquantes par analyse AST)
+
+Bloquer automatiquement avant rendu toute chaîne de caractères contenant :
+- tirets cadratins (`—`) ou demi-cadratins (`–`), points médians décoratifs (`·`), barres (`|`) ou flèches ASCII (`->`, `=>`) ;
+- références internes de travail sur les diapositives projetées (`[Poly ...]`, `[Oral ...]`) ;
+- sur-titres de section ou bandeaux méta (`CORRECTION OFFICIELLE`, `SYNTHÈSE OFFICIELLE`, `CHECKLIST`, `À vous (45 s)`, `Durée conseillée`, `Format séance`) ;
+- formules de coaching génériques (`À retenir`, `Piège`, `Astuce`, `Méthode`).
+
+Sur le plan visuel : fond blanc pur `#FFFFFF`, aucune mosaïque de cartes grises ni boîtes pastel rouges/vertes, tableaux **booktabs** sobres, captures officielles de cours conservées intactes sur les diapositives de réponse et schémas vectoriels Manim + BioCartoon réservés aux diapositives d'explication et de synthèse.
